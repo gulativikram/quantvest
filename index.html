@@ -392,7 +392,7 @@
   <!-- HIDDEN ADMIN SECTION (?admin=1 or Ctrl+Shift+A) -->
   <section id="hidden-admin-portal" class="admin-section">
     <h2 class="section-title" style="color:#f4f1e8;">Admin Desk (Restricted)</h2>
-    <p class="section-subtitle" style="color:#9eafb9;">Manage active subscribers, extend or delete access, and manage published stock recommendations.</p>
+    <p class="section-subtitle" style="color:#9eafb9;">Manage active subscribers, extend or delete access, publish stock recommendations, and review Contact Us leads.</p>
 
     <div class="admin-card">
       <form id="admin-auth-form" style="display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem;">
@@ -488,6 +488,31 @@
             </thead>
             <tbody id="admin-recs-tbody">
               <tr><td colspan="8" style="color:#94a3b8;">Loading recommendations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider" />
+
+        <!-- 5. Contact Us Leads -->
+        <div class="admin-header-row">
+          <h3 style="margin:0;">Leads (Contact Us Submissions)</h3>
+          <button type="button" id="refresh-leads-btn" class="btn-mini">Refresh Leads</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Received (IST)</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Inquiry Type</th>
+                <th>Message</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-leads-tbody">
+              <tr><td colspan="6" style="color:#94a3b8;">Loading leads...</td></tr>
             </tbody>
           </table>
         </div>
@@ -680,6 +705,7 @@
       }
       contactForm.reset();
       contactStatus.textContent = 'Thank you. Your inquiry has been recorded.';
+      if (document.getElementById('admin-controls')?.style.display === 'block') loadAdminLeads();
     });
 
     // 2. Subscriber login
@@ -746,6 +772,7 @@
     const adminMsg = document.getElementById('admin-msg');
     const usersTbody = document.getElementById('admin-users-tbody');
     const recsTbody = document.getElementById('admin-recs-tbody');
+    const leadsTbody = document.getElementById('admin-leads-tbody');
 
     const loadAdminUsers = async () => {
       usersTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">Loading users...</td></tr>';
@@ -820,6 +847,35 @@
         </tr>`).join('');
     };
 
+    const loadAdminLeads = async () => {
+      leadsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">Loading leads...</td></tr>';
+      const { data, error } = await supabase
+        .from('contact_inquiries')
+        .select('id, full_name, email, inquiry_type, message, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        leadsTbody.innerHTML = `<tr><td colspan="6" style="color:#fca5a5;">Error loading leads: ${escapeHtml(error.message)}</td></tr>`;
+        return;
+      }
+      if (!data.length) {
+        leadsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">No Contact Us leads recorded yet.</td></tr>';
+        return;
+      }
+
+      leadsTbody.innerHTML = data.map(l => `
+        <tr>
+          <td>${fmtIST(l.created_at)}</td>
+          <td><strong>${escapeHtml(l.full_name)}</strong></td>
+          <td><a href="mailto:${escapeHtml(l.email)}" style="color:var(--gold2);text-decoration:none;">${escapeHtml(l.email)}</a></td>
+          <td>${escapeHtml(l.inquiry_type)}</td>
+          <td style="max-width:340px;white-space:pre-wrap;">${escapeHtml(l.message)}</td>
+          <td>
+            <button class="btn-mini btn-mini-danger" data-delete-lead="${l.id}" data-name="${escapeHtml(l.full_name)}">Delete</button>
+          </td>
+        </tr>`).join('');
+    };
+
     const extendUserPass = async (id, currentExpiresIso, extraDays) => {
       const base = Math.max(Date.now(), new Date(currentExpiresIso).getTime());
       const newExpiry = new Date(base + extraDays * 86400000).toISOString();
@@ -870,14 +926,24 @@
       }
     });
 
+    leadsTbody?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !btn.dataset.deleteLead) return;
+      if (!confirm(`Delete lead from ${btn.dataset.name}?`)) return;
+      const { error } = await supabase.from('contact_inquiries').delete().eq('id', btn.dataset.deleteLead);
+      adminMsg.textContent = error ? error.message : `Deleted lead from ${btn.dataset.name}.`;
+      if (!error) loadAdminLeads();
+    });
+
     document.getElementById('refresh-users-btn')?.addEventListener('click', loadAdminUsers);
     document.getElementById('refresh-recs-btn')?.addEventListener('click', loadAdminRecs);
+    document.getElementById('refresh-leads-btn')?.addEventListener('click', loadAdminLeads);
 
     const syncAdminSession = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       adminControls.style.display = session ? 'block' : 'none';
       if (session) {
-        await Promise.all([loadAdminUsers(), loadAdminRecs()]);
+        await Promise.all([loadAdminUsers(), loadAdminRecs(), loadAdminLeads()]);
       }
     };
     syncAdminSession();
