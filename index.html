@@ -1231,14 +1231,16 @@
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
+    // SDK requires the project root URL (not /rest/v1/); REST endpoint is kept separately for reference/fetch.
     const SUPABASE_URL = 'https://arhcaiuyckiswcfcfnqs.supabase.co';
+    const SUPABASE_REST_URL = 'https://arhcaiuyckiswcfcfnqs.supabase.co/rest/v1/';
     const SUPABASE_ANON_KEY = 'sb_publishable_TcOgc-zrLPbUFyoYBLEwUw_iH4h25_3';
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const escapeHtml = (str = '') =>
       String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
-    // 1. Contact Us form -> Supabase contact_inquiries
+    // 1. Contact Us form -> Supabase REST endpoint (contact_inquiries)
     const contactForm = document.getElementById('contact-inquiry-form');
     const contactStatus = document.getElementById('contact-status');
     contactForm?.addEventListener('submit', async (e) => {
@@ -1250,9 +1252,19 @@
         inquiry_type: document.getElementById('subject').value,
         message: document.getElementById('contact-message').value.trim()
       };
-      const { error } = await supabase.from('contact_inquiries').insert(payload);
-      if (error) {
-        contactStatus.textContent = 'Submission failed: ' + error.message;
+      const res = await fetch(`${SUPABASE_REST_URL}contact_inquiries`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        contactStatus.textContent = 'Submission failed: ' + (errText || res.statusText);
         return;
       }
       contactForm.reset();
