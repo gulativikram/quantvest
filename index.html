@@ -139,8 +139,13 @@
     .stat p { text-transform:uppercase; font-size:.64rem; letter-spacing:1.8px; color:#9caeb9; }
 
     #our-team { background:var(--paper); }
-    .team-content { max-width:950px; margin:0 auto; }
-    .team-description { font-size:.98rem; color:#53616b; margin-bottom:1.8rem; line-height:1.8; }
+    .team-content { max-width:1040px; margin:0 auto; }
+    /* Photo left, text right layout for Principal Officer */
+    .team-layout { display:grid; grid-template-columns:320px 1fr; gap:2.75rem; align-items:start; margin-bottom:2.5rem; }
+    .team-photo-wrap { text-align:center; }
+    .team-photo-wrap img { max-width:100%; width:320px; border-radius:4px; box-shadow:0 15px 35px rgba(7,21,34,0.1); border-bottom:3px solid var(--gold); display:block; }
+    .team-text-wrap .team-description { font-size:.98rem; color:#53616b; margin-bottom:1.4rem; line-height:1.8; }
+    .team-text-wrap .team-description:last-child { margin-bottom:0; }
     .team-highlights { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1px; background:#d3d8d5; border:1px solid #d3d8d5; margin-top:2.5rem; }
     .highlight-card { background:#f5f6f3; padding:2.2rem; position:relative; overflow:hidden; transition:background .3s; }
     .highlight-card:after { content:""; position:absolute; left:0; top:0; width:3px; height:0; background:var(--gold); transition:height .45s ease; }
@@ -165,6 +170,16 @@
     .recs-table th { background:var(--navy); color:#fff; padding:.75rem; text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:1px; }
     .recs-table td { padding:.75rem; border-bottom:1px solid var(--line); }
 
+    /* Subscriber Live Screen Share Panel */
+    .live-share-panel { margin-top:1.75rem; border:1px solid var(--line); border-top:3px solid var(--gold); background:#f8fafc; padding:1.4rem; }
+    .live-share-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.8rem; margin-bottom:1rem; }
+    .live-badge { display:inline-flex; align-items:center; gap:.45rem; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:.25rem .65rem; border-radius:2px; }
+    .live-badge.on { background:rgba(16,185,129,.15); color:#047857; border:1px solid rgba(16,185,129,.4); }
+    .live-badge.off { background:#e2e8f0; color:#475569; border:1px solid #cbd5e1; }
+    .live-badge-dot { width:8px; height:8px; border-radius:50%; background:currentColor; }
+    .live-frame-wrap { width:100%; aspect-ratio:16/9; background:#071522; border:1px solid #cbd5e1; overflow:hidden; margin-top:.85rem; }
+    .live-frame-wrap iframe { width:100%; height:100%; border:0; }
+
     /* Admin Section (rendered only in separate #admin / ?view=admin tab) */
     .admin-section { display:none; background:var(--navy); color:#f5f4ef; }
     .admin-topbar { max-width:1160px; margin:0 auto 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-bottom:1.2rem; border-bottom:1px solid rgba(255,255,255,.1); }
@@ -188,6 +203,7 @@
     .btn-mini-danger:hover { background:#7f1d1d; color:#fff; border-color:#ef4444; }
     .admin-divider { border:0; border-top:1px solid rgba(255,255,255,.12); margin:2.2rem 0; }
     .admin-header-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.8rem; margin-bottom:.6rem; }
+    .admin-preview-video { width:100%; max-height:360px; background:#030b12; border:1px solid rgba(255,255,255,.16); margin-top:1rem; display:none; }
 
     /* Toggle Switch in Admin */
     .switch-wrap { display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; user-select:none; }
@@ -285,6 +301,8 @@
       .hero h1 { font-size:3rem; }
       .hero p { font-size:.93rem; }
       .strategy-grid { grid-template-columns:1fr; }
+      .team-layout { grid-template-columns:1fr; gap:1.75rem; }
+      .team-photo-wrap img { margin:0 auto; }
       .stat { border-right:0; border-bottom:1px solid rgba(255,255,255,.12); padding:1rem 0; }
       .stat:last-child { border-bottom:0; }
       .institutional-strip { gap:1.1rem; font-size:.52rem; }
@@ -403,15 +421,19 @@
     <h2 class="section-title">OUR PRINCIPAL OFFICER</h2>
     <p class="section-subtitle">Global Finance Professionals with Deep Expertise in Financial Risk Management</p>
     <div class="team-content">
-      <div style="text-align: center; margin-bottom: 2.5rem;">
-        <img src="Gemini_Generated_Image_1gs63g1gs63g1gs6.png" alt="Quant-vest Capital Team" style="max-width: 100%; width: 320px; border-radius: 4px; box-shadow: 0 15px 35px rgba(7,21,34,0.1); border-bottom: 3px solid var(--gold);">
+      <div class="team-layout">
+        <div class="team-photo-wrap">
+          <img src="Gemini_Generated_Image_1gs63g1gs63g1gs6.png" alt="Quant-vest Capital Principal Officer">
+        </div>
+        <div class="team-text-wrap">
+          <p class="team-description">
+            Mr Vikram Gulati (Our Principal Officer) is a Finance Professional with Expertise in the area of Financial Risk Management. Our Founders have over a decade of experience in the Finance Industry, having worked for Bulge Bracket Global Investment Banks like HSBC, Credit Suisse, RBS, and large Government-Owned Indian Banks. The team of experts are certified in the area of Risk Management and hold degrees in Finance, Engineering, and Risk Management. He holds advanced Global Risk certifications like Certificate in Quantitative Finance from Fitch London. In his earlier carrier he worked as Chief Risk Officer and Head of Risk Management in leading Scheduled Commercial Banks & NBFCs.
+          </p>
+          <p class="team-description">
+            His vision is to empower Investors with Quantitative Research & Advisory services with the Aim to Catalyse Returns from investing in Financial Markets that superseed Index Retuns based on Hybrid approach which incorporates traits of not only Value Investing but also leverages state-of-the-art cutting-edge Quantitative Models. Quantitative Models Aim to generate superior returns than index returns while keeping emphasis on Risk Management to ensure Capital Conservation.
+          </p>
+        </div>
       </div>
-      <p class="team-description">
-        Mr Vikram Gulati (Our Principal Officer) is a Finance Professional with Expertise in the area of Financial Risk Management. Our Founders have over a decade of experience in the Finance Industry, having worked for Bulge Bracket Global Investment Banks like HSBC, Credit Suisse, RBS, and large Government-Owned Indian Banks. The team of experts are certified in the area of Risk Management and hold degrees in Finance, Engineering, and Risk Management. He holds advanced Global Risk certifications like Certificate in Quantitative Finance from Fitch London. In his earlier carrier he worked as Chief Risk Officer and Head of Risk Management in leading Scheduled Commercial Banks & NBFCs.
-      </p>
-      <p class="team-description">
-        His vision is to empower Investors with Quantitative Research & Advisory services with the Aim to Catalyse Returns from investing in Financial Markets that superseed Index Retuns based on Hybrid approach which incorporates traits of not only Value Investing but also leverages state-of-the-art cutting-edge Quantitative Models. Quantitative Models Aim to generate superior returns than index returns while keeping emphasis on Risk Management to ensure Capital Conservation.
-      </p>
       <div class="team-highlights">
         <div class="highlight-card">
           <h3>Global Institutional Pedigree</h3>
@@ -451,7 +473,7 @@
   <!-- SUBSCRIBER LOGIN & STOCK RECOMMENDATIONS -->
   <section id="client-portal" class="portal-section reveal">
     <h2 class="section-title">Subscriber Research Portal</h2>
-    <p class="section-subtitle">Sign in with your Login ID and Password to view active stock recommendations during your subscription window.</p>
+    <p class="section-subtitle">Sign in with your Login ID and Password to view active stock recommendations and join live Trading Indicator screen-sharing sessions.</p>
     <div class="portal-card">
       <form id="subscriber-login-form" class="portal-grid">
         <div>
@@ -466,6 +488,26 @@
       </form>
       <div id="subscriber-status" class="portal-status">Enter your active subscription credentials to load calls.</div>
       <div id="subscriber-recs" style="overflow-x:auto;"></div>
+
+      <!-- LIVE TRADING INDICATOR SCREEN SHARE PANEL (Shown after login) -->
+      <div id="subscriber-live-share" class="live-share-panel" style="display:none;">
+        <div class="live-share-header">
+          <div>
+            <h3 style="font-size:1.05rem;color:var(--navy);margin-bottom:.2rem;">Live Trading Indicator Screen Share</h3>
+            <p id="sub-live-title" style="font-size:.86rem;color:#475569;">No active screen-sharing session right now.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;">
+            <span id="sub-live-badge" class="live-badge off"><span class="live-badge-dot"></span>Offline</span>
+            <button type="button" id="sub-refresh-live-btn" class="btn-secondary" style="color:var(--navy);border-color:#94a3b8;padding:.45rem .8rem;font-size:.68rem;">Refresh</button>
+          </div>
+        </div>
+        <div id="sub-live-actions" style="display:none;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;">
+          <a id="sub-live-open-link" href="#" target="_blank" rel="noopener" class="btn-cta" style="display:inline-block;">Open Session in New Tab</a>
+        </div>
+        <div id="sub-live-frame-wrap" class="live-frame-wrap" style="display:none;">
+          <iframe id="sub-live-iframe" allow="camera; microphone; fullscreen; display-capture; autoplay" title="Live Screen Share Session"></iframe>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -480,7 +522,7 @@
     </div>
 
     <h2 class="section-title" style="color:#f4f1e8;">Admin Desk (Restricted)</h2>
-    <p class="section-subtitle" style="color:#9eafb9;">Manage orders, active subscribers, extend or delete access, publish stock recommendations, and review Contact Us leads.</p>
+    <p class="section-subtitle" style="color:#9eafb9;">Manage orders, active subscribers, live OPS screen sharing, stock recommendations, and Contact Us leads.</p>
 
     <div class="admin-card">
       <form id="admin-auth-form" style="display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem;">
@@ -515,6 +557,33 @@
             </tbody>
           </table>
         </div>
+
+        <hr class="admin-divider" />
+
+        <!-- OPS Live Screen Share Desk for Trading Indicator Services -->
+        <div class="admin-header-row">
+          <h3 style="margin:0;">OPS Live Screen Sharing Desk (Trading Indicator Services)</h3>
+          <button type="button" id="refresh-live-btn" class="btn-mini">Sync Session</button>
+        </div>
+        <form id="ops-live-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-bottom:.75rem;">
+          <input id="ops-session-title" type="text" placeholder="Session Title (e.g. Live Nifty Indicator Walkthrough)" />
+          <input id="ops-room-url" type="url" placeholder="Meeting / Jitsi Room URL (https://meet.jit.si/...)" />
+          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
+            <button type="button" id="ops-gen-jitsi-btn" class="btn-mini" style="padding:.6rem .9rem;">Generate Instant Jitsi Room</button>
+            <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Save &amp; Broadcast Session</button>
+            <button type="button" id="ops-preview-start-btn" class="btn-secondary" style="cursor:pointer;">Start Local Screen Preview</button>
+            <button type="button" id="ops-preview-stop-btn" class="btn-mini btn-mini-danger" style="padding:.6rem .9rem;display:none;">Stop Preview</button>
+            <label class="switch-wrap" style="margin-left:auto;">
+              <input type="checkbox" id="ops-is-live" class="switch-input" />
+              <span class="switch-slider"></span>
+              <span class="switch-label" id="ops-live-label">Offline</span>
+            </label>
+          </div>
+        </form>
+        <p style="font-size:.78rem;color:#94a3b8;margin-bottom:.5rem;">
+          Tip: Click <strong>Generate Instant Jitsi Room</strong>, toggle the switch to <strong>Live</strong>, click <strong>Save &amp; Broadcast Session</strong>, then open the room link as OPS host to share your screen with subscribers.
+        </p>
+        <video id="ops-local-preview" class="admin-preview-video" autoplay muted playsinline></video>
 
         <hr class="admin-divider" />
 
@@ -744,6 +813,10 @@
           <input id="chk-name" type="text" required placeholder="Enter your full name" />
         </div>
         <div class="form-row">
+          <label for="chk-email">Email Address *</label>
+          <input id="chk-email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
           <label for="chk-mobile">Mobile Number *</label>
           <input id="chk-mobile" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98XXXXXXXX" />
         </div>
@@ -952,6 +1025,35 @@
     };
     let ordersCache = readLocalOrders();
 
+    // Live Screen Share storage (Supabase table `live_sessions` with localStorage fallback)
+    const LIVE_STORAGE_KEY = 'qv_live_session_v1';
+    const readLocalLive = () => {
+      try {
+        const raw = localStorage.getItem(LIVE_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { title: '', room_url: '', is_live: false };
+      } catch {
+        return { title: '', room_url: '', is_live: false };
+      }
+    };
+    const writeLocalLive = (session) => {
+      try { localStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(session)); } catch {}
+    };
+
+    const fetchLiveSession = async () => {
+      const { data, error } = await supabase
+        .from('live_sessions')
+        .select('id, title, room_url, is_live, updated_at')
+        .order('updated_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (error || !data) {
+        return readLocalLive();
+      }
+      writeLocalLive(data);
+      return data;
+    };
+
     // 0. Products & Services (Supabase table `products_services` with localStorage fallback)
     const PRODUCTS_STORAGE_KEY = 'qv_products_services_v1';
     const DEFAULT_PRODUCTS = [
@@ -1144,12 +1246,13 @@
       if (!activeCheckoutProduct) return;
 
       const fullName = document.getElementById('chk-name').value.trim();
+      const email = document.getElementById('chk-email').value.trim();
       const mobile = document.getElementById('chk-mobile').value.trim();
       const address = document.getElementById('chk-address').value.trim();
       const gps = document.getElementById('chk-gps').value.trim();
 
-      if (!fullName || !mobile || !address || !gps) {
-        checkoutError.textContent = 'Please complete name, mobile number, address, and GPS coordinates.';
+      if (!fullName || !email || !mobile || !address || !gps) {
+        checkoutError.textContent = 'Please complete name, email, mobile number, address, and GPS coordinates.';
         return;
       }
       checkoutError.textContent = '';
@@ -1166,6 +1269,7 @@
         product_id: String(activeCheckoutProduct.id),
         product_name: activeCheckoutProduct.name,
         customer_name: fullName,
+        customer_email: email,
         mobile_number: mobile,
         address,
         gps_coordinates: gps,
@@ -1202,6 +1306,7 @@
       document.getElementById('checkout-customer-summary').innerHTML = `
         <div class="gst-line"><span>Order ID</span><code>${escapeHtml(orderId)}</code></div>
         <div class="gst-line"><span>Subscriber</span><strong>${escapeHtml(fullName)} (${escapeHtml(mobile)})</strong></div>
+        <div class="gst-line"><span>Email</span><span>${escapeHtml(email)}</span></div>
         <div class="gst-line"><span>Address</span><span>${escapeHtml(address)}</span></div>
         <div class="gst-line"><span>GPS</span><code>${escapeHtml(gps)}</code></div>
         <div class="gst-line"><span>Base Fee</span><span>${fmtINR(base)}</span></div>
@@ -1318,6 +1423,7 @@
             <td><code>${escapeHtml(o.order_id)}</code><br><span style="color:#94a3b8;font-size:.73rem;">${fmtIST(o.created_at)}</span></td>
             <td>
               <strong>${escapeHtml(o.customer_name || '')}</strong><br>
+              ${o.customer_email ? `<span style="color:var(--gold2);font-size:.76rem;">${escapeHtml(o.customer_email)}</span><br>` : ''}
               <span style="color:#94a3b8;font-size:.76rem;">${escapeHtml(o.mobile_number || '')}</span><br>
               ${(() => {
                 const rawGps = (o.gps_coordinates || '').trim();
@@ -1360,6 +1466,129 @@
     });
 
     document.getElementById('refresh-orders-btn')?.addEventListener('click', loadAdminOrders);
+
+    // OPS Live Screen Share Desk (Admin)
+    const opsLiveForm = document.getElementById('ops-live-form');
+    const opsTitleInput = document.getElementById('ops-session-title');
+    const opsRoomInput = document.getElementById('ops-room-url');
+    const opsIsLiveToggle = document.getElementById('ops-is-live');
+    const opsLiveLabel = document.getElementById('ops-live-label');
+    const opsGenJitsiBtn = document.getElementById('ops-gen-jitsi-btn');
+    const opsPreviewStartBtn = document.getElementById('ops-preview-start-btn');
+    const opsPreviewStopBtn = document.getElementById('ops-preview-stop-btn');
+    const opsPreviewVideo = document.getElementById('ops-local-preview');
+    let localScreenStream = null;
+
+    const syncOpsLiveLabel = () => {
+      if (opsLiveLabel && opsIsLiveToggle) {
+        opsLiveLabel.textContent = opsIsLiveToggle.checked ? 'Live' : 'Offline';
+      }
+    };
+    opsIsLiveToggle?.addEventListener('change', syncOpsLiveLabel);
+
+    const loadAdminLiveSession = async () => {
+      const s = await fetchLiveSession();
+      if (opsTitleInput) opsTitleInput.value = s.title || '';
+      if (opsRoomInput) opsRoomInput.value = s.room_url || '';
+      if (opsIsLiveToggle) opsIsLiveToggle.checked = Boolean(s.is_live);
+      syncOpsLiveLabel();
+    };
+
+    opsGenJitsiBtn?.addEventListener('click', () => {
+      const slug = 'QuantVest-OPS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      opsRoomInput.value = `https://meet.jit.si/${slug}`;
+      if (!opsTitleInput.value.trim()) {
+        opsTitleInput.value = 'Live Trading Indicator Walkthrough';
+      }
+      adminMsg.textContent = 'Instant Jitsi Meet room generated. Toggle Live and click Save & Broadcast Session.';
+    });
+
+    opsLiveForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        id: 'default-ops-session',
+        title: opsTitleInput.value.trim() || 'Live Trading Indicator Session',
+        room_url: opsRoomInput.value.trim(),
+        is_live: Boolean(opsIsLiveToggle.checked),
+        updated_at: new Date().toISOString()
+      };
+      writeLocalLive(payload);
+      const { error } = await supabase.from('live_sessions').upsert(payload, { onConflict: 'id' });
+      adminMsg.textContent = error
+        ? 'Live session saved locally (create live_sessions table in Supabase to sync across devices).'
+        : (payload.is_live ? 'Live screen-sharing session is now broadcasting to subscribers.' : 'Live session set to Offline.');
+    });
+
+    opsPreviewStartBtn?.addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        adminMsg.textContent = 'Screen capture is not supported in this browser.';
+        return;
+      }
+      try {
+        localScreenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+        opsPreviewVideo.srcObject = localScreenStream;
+        opsPreviewVideo.style.display = 'block';
+        opsPreviewStopBtn.style.display = 'inline-block';
+        localScreenStream.getVideoTracks()[0].addEventListener('ended', () => {
+          opsPreviewVideo.srcObject = null;
+          opsPreviewVideo.style.display = 'none';
+          opsPreviewStopBtn.style.display = 'none';
+        });
+      } catch (err) {
+        adminMsg.textContent = 'Screen preview cancelled or denied.';
+      }
+    });
+
+    opsPreviewStopBtn?.addEventListener('click', () => {
+      if (localScreenStream) {
+        localScreenStream.getTracks().forEach(t => t.stop());
+        localScreenStream = null;
+      }
+      opsPreviewVideo.srcObject = null;
+      opsPreviewVideo.style.display = 'none';
+      opsPreviewStopBtn.style.display = 'none';
+    });
+
+    document.getElementById('refresh-live-btn')?.addEventListener('click', loadAdminLiveSession);
+
+    // Subscriber Live Screen Share Viewer
+    const renderSubscriberLiveShare = async () => {
+      const panel = document.getElementById('subscriber-live-share');
+      const titleEl = document.getElementById('sub-live-title');
+      const badgeEl = document.getElementById('sub-live-badge');
+      const actionsEl = document.getElementById('sub-live-actions');
+      const openLinkEl = document.getElementById('sub-live-open-link');
+      const frameWrapEl = document.getElementById('sub-live-frame-wrap');
+      const iframeEl = document.getElementById('sub-live-iframe');
+      if (!panel) return;
+
+      panel.style.display = 'block';
+      const s = await fetchLiveSession();
+      if (s.is_live && s.room_url) {
+        titleEl.textContent = s.title || 'Live Trading Indicator Screen Share';
+        badgeEl.className = 'live-badge on';
+        badgeEl.innerHTML = '<span class="live-badge-dot"></span>Live Now';
+        openLinkEl.href = s.room_url;
+        actionsEl.style.display = 'flex';
+        const isJitsi = /^https:\/\/meet\.jit\.si\//i.test(s.room_url);
+        if (isJitsi) {
+          iframeEl.src = s.room_url;
+          frameWrapEl.style.display = 'block';
+        } else {
+          iframeEl.src = 'about:blank';
+          frameWrapEl.style.display = 'none';
+        }
+      } else {
+        titleEl.textContent = 'No active screen-sharing session right now.';
+        badgeEl.className = 'live-badge off';
+        badgeEl.innerHTML = '<span class="live-badge-dot"></span>Offline';
+        actionsEl.style.display = 'none';
+        iframeEl.src = 'about:blank';
+        frameWrapEl.style.display = 'none';
+      }
+    };
+
+    document.getElementById('sub-refresh-live-btn')?.addEventListener('click', renderSubscriberLiveShare);
 
     // Admin Products Form & Table
     const adminProductsTbody = document.getElementById('admin-products-tbody');
@@ -1591,11 +1820,15 @@
 
       if (error) {
         subStatus.textContent = 'Invalid Login ID/password or subscription has expired.';
+        const livePanel = document.getElementById('subscriber-live-share');
+        if (livePanel) livePanel.style.display = 'none';
         return;
       }
 
       const clientLabel = data[0]?.client_name ? ` for ${escapeHtml(data[0].client_name)}` : '';
       subStatus.textContent = `Subscription active${clientLabel} · Valid until ${fmtIST(data[0]?.pass_expires_at)} IST`;
+
+      renderSubscriberLiveShare();
 
       if (!data.length || !data[0].symbol) {
         subRecs.innerHTML = '<p style="margin-top:1rem;">No active stock recommendations published yet.</p>';
@@ -1801,7 +2034,7 @@
       const { data: { session } } = await supabase.auth.getSession();
       adminControls.style.display = session ? 'block' : 'none';
       if (session) {
-        await Promise.all([loadAdminOrders(), loadAdminProducts(), loadAdminUsers(), loadAdminRecs(), loadAdminLeads()]);
+        await Promise.all([loadAdminOrders(), loadAdminLiveSession(), loadAdminProducts(), loadAdminUsers(), loadAdminRecs(), loadAdminLeads()]);
       }
     };
 
