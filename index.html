@@ -205,6 +205,116 @@
     .admin-header-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.8rem; margin-bottom:.6rem; }
     .admin-preview-video { width:100%; max-height:360px; background:#030b12; border:1px solid rgba(255,255,255,.16); margin-top:1rem; display:none; }
 
+    /* Admin Console Sidebar / Page Layout */
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .admin-sidebar {
+      background: #06111b;
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 1rem;
+      position: sticky;
+      top: 1.5rem;
+    }
+    .admin-sidebar-title {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #94a3b8;
+      padding: .35rem .75rem .75rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: .65rem;
+    }
+    .admin-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      padding: .75rem .85rem;
+      margin-bottom: .35rem;
+      font-family: var(--font-sans);
+      font-size: .84rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all .2s ease;
+    }
+    .admin-nav-btn:hover {
+      background: rgba(255,255,255,.06);
+      color: #fff;
+    }
+    .admin-nav-btn.active {
+      background: rgba(184,155,94,.16);
+      border-color: var(--gold);
+      color: var(--gold2);
+      font-weight: 600;
+    }
+    .admin-nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      font-size: .7rem;
+      font-weight: 700;
+      border-radius: 2px;
+      background: rgba(255,255,255,.08);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .admin-nav-btn.active .admin-nav-num {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .admin-main {
+      min-width: 0;
+    }
+    .admin-page {
+      display: none;
+      background: #091a29;
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 1.75rem;
+    }
+    .admin-page.active {
+      display: block;
+    }
+    .admin-page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    @media (max-width: 900px) {
+      .admin-shell {
+        grid-template-columns: 1fr;
+      }
+      .admin-sidebar {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem;
+      }
+      .admin-sidebar-title {
+        width: 100%;
+      }
+      .admin-nav-btn {
+        width: auto;
+        flex: 1 1 calc(50% - .4rem);
+        margin-bottom: 0;
+      }
+    }
+
     /* Toggle Switch in Admin */
     .switch-wrap { display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; user-select:none; }
     .switch-input { position:absolute; opacity:0; width:0; height:0; }
@@ -533,229 +643,290 @@
       </form>
 
       <div id="admin-controls" style="display:none;">
+        <div class="admin-shell">
 
-        <!-- Order Queue -->
-        <div class="admin-header-row">
-          <h3 style="margin:0;">Order Queue (Payment Verification)</h3>
-          <button type="button" id="refresh-orders-btn" class="btn-mini">Refresh Orders</button>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Customer</th>
-                <th>Product</th>
-                <th>Total (Incl. GST)</th>
-                <th>Payment Ref No</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-orders-tbody">
-              <tr><td colspan="7" style="color:#94a3b8;">Loading orders...</td></tr>
-            </tbody>
-          </table>
-        </div>
+          <!-- Left Sidebar Navigation (7 Pages) -->
+          <aside class="admin-sidebar" aria-label="Admin Sections">
+            <div class="admin-sidebar-title">Admin Console Pages</div>
+            <button type="button" class="admin-nav-btn active" data-admin-page="page-orders">
+              <span class="admin-nav-num">1</span> Order Queue
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-page="page-live">
+              <span class="admin-nav-num">2</span> OPS Live Screen Sharing
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-page="page-products">
+              <span class="admin-nav-num">3</span> Products &amp; Services Catalog
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-page="page-credentials">
+              <span class="admin-nav-num">4</span> Generate Client Credentials
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-page="page-users">
+              <span class="admin-nav-num">5</span> Active &amp; Existing Users
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-page="page-recs">
+              <span class="admin-nav-num">6</span> Publish Stock Recommendation
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-page="page-leads">
+              <span class="admin-nav-num">7</span> Leads (Contact Us)
+            </button>
+          </aside>
 
-        <hr class="admin-divider" />
+          <!-- Right Content Area (One Section Per Page) -->
+          <div class="admin-main">
 
-        <!-- OPS Live Screen Share Desk for Trading Indicator Services -->
-        <div class="admin-header-row">
-          <h3 style="margin:0;">OPS Live Screen Sharing Desk (Trading Indicator Services)</h3>
-          <button type="button" id="refresh-live-btn" class="btn-mini">Sync Session</button>
-        </div>
-        <form id="ops-live-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-bottom:.75rem;">
-          <input id="ops-session-title" type="text" placeholder="Session Title (e.g. Live Nifty Indicator Walkthrough)" />
-          <input id="ops-room-url" type="url" placeholder="Microsoft Teams Meeting URL (https://teams.microsoft.com/l/meetup-join/...)" />
-          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
-            <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Save &amp; Broadcast Session</button>
-            <button type="button" id="ops-preview-start-btn" class="btn-secondary" style="cursor:pointer;">Start Local Screen Preview</button>
-            <button type="button" id="ops-preview-stop-btn" class="btn-mini btn-mini-danger" style="padding:.6rem .9rem;display:none;">Stop Preview</button>
-            <label class="switch-wrap" style="margin-left:auto;">
-              <input type="checkbox" id="ops-is-live" class="switch-input" />
-              <span class="switch-slider"></span>
-              <span class="switch-label" id="ops-live-label">Offline</span>
-            </label>
+            <!-- (1) Order Queue -->
+            <div id="page-orders" class="admin-page active">
+              <div class="admin-header-row">
+                <h3 style="margin:0;">1. Order Queue (Payment Verification)</h3>
+                <button type="button" id="refresh-orders-btn" class="btn-mini">Refresh Orders</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Product</th>
+                      <th>Total (Incl. GST)</th>
+                      <th>Payment Ref No</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-orders-tbody">
+                    <tr><td colspan="7" style="color:#94a3b8;">Loading orders...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="admin-page-footer">
+                <span></span>
+                <button type="button" class="btn-mini" data-admin-jump="page-live">Next: OPS Live Screen Sharing →</button>
+              </div>
+            </div>
+
+            <!-- (2) OPS Live Screen Sharing -->
+            <div id="page-live" class="admin-page">
+              <div class="admin-header-row">
+                <h3 style="margin:0;">2. OPS Live Screen Sharing Desk (Trading Indicator Services)</h3>
+                <button type="button" id="refresh-live-btn" class="btn-mini">Sync Session</button>
+              </div>
+              <form id="ops-live-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-bottom:.75rem;">
+                <input id="ops-session-title" type="text" placeholder="Session Title (e.g. Live Nifty Indicator Walkthrough)" />
+                <input id="ops-room-url" type="url" placeholder="Microsoft Teams Meeting URL (https://teams.microsoft.com/l/meetup-join/...)" />
+                <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
+                  <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Save &amp; Broadcast Session</button>
+                  <button type="button" id="ops-preview-start-btn" class="btn-secondary" style="cursor:pointer;">Start Local Screen Preview</button>
+                  <button type="button" id="ops-preview-stop-btn" class="btn-mini btn-mini-danger" style="padding:.6rem .9rem;display:none;">Stop Preview</button>
+                  <label class="switch-wrap" style="margin-left:auto;">
+                    <input type="checkbox" id="ops-is-live" class="switch-input" />
+                    <span class="switch-slider"></span>
+                    <span class="switch-label" id="ops-live-label">Offline</span>
+                  </label>
+                </div>
+              </form>
+              <p style="font-size:.78rem;color:#94a3b8;margin-bottom:.5rem;">
+                Tip: Paste your <strong>Microsoft Teams meeting link</strong>, toggle the switch to <strong>Live</strong>, click <strong>Save &amp; Broadcast Session</strong>, and start your Teams call to share your screen with subscribers.
+              </p>
+              <video id="ops-local-preview" class="admin-preview-video" autoplay muted playsinline></video>
+              <div class="admin-page-footer">
+                <button type="button" class="btn-mini" data-admin-jump="page-orders">← Order Queue</button>
+                <button type="button" class="btn-mini" data-admin-jump="page-products">Next: Products &amp; Services Catalog →</button>
+              </div>
+            </div>
+
+            <!-- (3) Products & Services Catalog -->
+            <div id="page-products" class="admin-page">
+              <div class="admin-header-row">
+                <h3 style="margin:0;">3. Products &amp; Services Catalog</h3>
+                <button type="button" id="refresh-products-btn" class="btn-mini">Refresh Products</button>
+              </div>
+              <form id="product-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-bottom:.6rem;">
+                <input type="hidden" id="prod-id" />
+                <input id="prod-name" type="text" required placeholder="Product / Service Name" />
+                <select id="prod-category">
+                  <option value="Research Subscription">Research Subscription</option>
+                  <option value="Trading Indicator">Trading Indicator</option>
+                  <option value="Advisory Plan">Advisory Plan</option>
+                  <option value="Workshop / Report">Workshop / Report</option>
+                </select>
+                <input id="prod-price" type="number" min="0" step="0.01" required placeholder="Base Price (₹ INR, excl. 18% GST)" />
+                <input id="prod-billing" type="text" placeholder="Billing Cycle (e.g. / month, one-time)" />
+                <input id="prod-upi-id" type="text" required placeholder="Merchant UPI ID (e.g. quantvest@okicici)" style="grid-column:1/-1;" />
+                <textarea id="prod-desc" rows="2" placeholder="Short description & deliverables" style="grid-column:1/-1;"></textarea>
+                <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
+                  <button type="submit" id="prod-submit-btn" class="btn-cta" style="border:0;cursor:pointer;">Add Product</button>
+                  <button type="button" id="prod-cancel-edit-btn" class="btn-secondary" style="display:none;cursor:pointer;">Cancel Edit</button>
+                  <label class="switch-wrap" style="margin-left:auto;">
+                    <input type="checkbox" id="prod-active" class="switch-input" checked />
+                    <span class="switch-slider"></span>
+                    <span class="switch-label" id="prod-active-label">Active (Subscribe)</span>
+                  </label>
+                </div>
+              </form>
+              <div id="admin-upi-preview" class="admin-qr-preview" style="display:none;">
+                <img id="admin-upi-qr-img" alt="UPI QR Preview" />
+                <div style="font-size:.82rem;color:#cbd5e1;">
+                  <strong style="color:var(--gold2);">Auto-Generated UPI QR Preview (Incl. 18% GST)</strong><br>
+                  <span id="admin-upi-uri-text" style="word-break:break-all;color:#94a3b8;"></span>
+                </div>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Category</th>
+                      <th>Base + 18% GST</th>
+                      <th>UPI ID</th>
+                      <th>Storefront Switch</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-products-tbody">
+                    <tr><td colspan="6" style="color:#94a3b8;">Loading products...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="admin-page-footer">
+                <button type="button" class="btn-mini" data-admin-jump="page-live">← OPS Live Screen Sharing</button>
+                <button type="button" class="btn-mini" data-admin-jump="page-credentials">Next: Generate Client Credentials →</button>
+              </div>
+            </div>
+
+            <!-- (4) Generate Client Credentials -->
+            <div id="page-credentials" class="admin-page">
+              <h3>4. Generate Temporary Client Credentials</h3>
+              <form id="generate-pass-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem;">
+                <input id="pass-client-name" type="text" placeholder="Client Name" />
+                <input id="pass-days" type="number" min="1" max="365" value="30" required placeholder="Validity (days)" />
+                <select id="pass-tier">
+                  <option value="standard">Standard Tier</option>
+                  <option value="pro">Pro Tier</option>
+                </select>
+                <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Generate ID &amp; Password</button>
+              </form>
+              <div id="generated-pass-output" class="admin-output"></div>
+              <div class="admin-page-footer">
+                <button type="button" class="btn-mini" data-admin-jump="page-products">← Products &amp; Services Catalog</button>
+                <button type="button" class="btn-mini" data-admin-jump="page-users">Next: Active &amp; Existing Users →</button>
+              </div>
+            </div>
+
+            <!-- (5) Active & Existing Users -->
+            <div id="page-users" class="admin-page">
+              <div class="admin-header-row">
+                <h3 style="margin:0;">5. Active &amp; Existing Users</h3>
+                <button type="button" id="refresh-users-btn" class="btn-mini">Refresh Users</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Client Name</th>
+                      <th>Login ID</th>
+                      <th>Tier</th>
+                      <th>Valid Until (IST)</th>
+                      <th>Status</th>
+                      <th>Actions (Extend / Revoke / Delete)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-tbody">
+                    <tr><td colspan="6" style="color:#94a3b8;">Loading users...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="admin-page-footer">
+                <button type="button" class="btn-mini" data-admin-jump="page-credentials">← Generate Client Credentials</button>
+                <button type="button" class="btn-mini" data-admin-jump="page-recs">Next: Publish Stock Recommendation →</button>
+              </div>
+            </div>
+
+            <!-- (6) Publish Stock Recommendation (+ Published List) -->
+            <div id="page-recs" class="admin-page">
+              <h3>6. Publish Stock Recommendation</h3>
+              <form id="publish-rec-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;">
+                <input id="rec-symbol" type="text" required placeholder="Symbol (e.g. HDFCBANK)" />
+                <select id="rec-action">
+                  <option value="BUY">BUY</option>
+                  <option value="ACCUMULATE">ACCUMULATE</option>
+                  <option value="HOLD">HOLD</option>
+                  <option value="EXIT">EXIT</option>
+                </select>
+                <select id="rec-tier">
+                  <option value="standard">Standard Tier</option>
+                  <option value="pro">Pro Tier</option>
+                </select>
+                <input id="rec-entry" type="text" placeholder="Entry Zone (₹)" />
+                <input id="rec-target" type="number" step="0.01" placeholder="Target (₹)" />
+                <input id="rec-sl" type="number" step="0.01" placeholder="Stop Loss (₹)" />
+                <input id="rec-horizon" type="text" placeholder="Horizon (3–6M)" />
+                <input id="rec-rationale" type="text" placeholder="Research thesis" style="grid-column:1/-1;" />
+                <button type="submit" class="btn-submit" style="grid-column:1/-1;background:var(--gold);color:var(--navy);">Publish Recommendation</button>
+              </form>
+
+              <hr class="admin-divider" />
+
+              <div class="admin-header-row">
+                <h3 style="margin:0;">Recommendations Published to Users</h3>
+                <button type="button" id="refresh-recs-btn" class="btn-mini">Refresh Calls</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Symbol</th>
+                      <th>Action</th>
+                      <th>Tier</th>
+                      <th>Entry / Target / SL</th>
+                      <th>Horizon</th>
+                      <th>Published (IST)</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-recs-tbody">
+                    <tr><td colspan="8" style="color:#94a3b8;">Loading recommendations...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="admin-page-footer">
+                <button type="button" class="btn-mini" data-admin-jump="page-users">← Active &amp; Existing Users</button>
+                <button type="button" class="btn-mini" data-admin-jump="page-leads">Next: Leads (Contact Us) →</button>
+              </div>
+            </div>
+
+            <!-- (7) Leads (Contact Us Submissions) -->
+            <div id="page-leads" class="admin-page">
+              <div class="admin-header-row">
+                <h3 style="margin:0;">7. Leads (Contact Us Submissions)</h3>
+                <button type="button" id="refresh-leads-btn" class="btn-mini">Refresh Leads</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Received (IST)</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Inquiry Type</th>
+                      <th>Message</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-leads-tbody">
+                    <tr><td colspan="6" style="color:#94a3b8;">Loading leads...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="admin-page-footer">
+                <button type="button" class="btn-mini" data-admin-jump="page-recs">← Publish Stock Recommendation</button>
+                <span></span>
+              </div>
+            </div>
+
+            <div id="admin-msg" style="margin-top:1.1rem;color:var(--gold2);font-size:.9rem;"></div>
           </div>
-        </form>
-        <p style="font-size:.78rem;color:#94a3b8;margin-bottom:.5rem;">
-          Tip: Paste your <strong>Microsoft Teams meeting link</strong>, toggle the switch to <strong>Live</strong>, click <strong>Save &amp; Broadcast Session</strong>, and start your Teams call to share your screen with subscribers.
-        </p>
-        <video id="ops-local-preview" class="admin-preview-video" autoplay muted playsinline></video>
-
-        <hr class="admin-divider" />
-
-        <!-- 0. Products & Services CRUD + On/Off Toggle + UPI ID -->
-        <div class="admin-header-row">
-          <h3 style="margin:0;">Products &amp; Services Catalog (Add / Modify / Delete / On-Off &amp; UPI QR)</h3>
-          <button type="button" id="refresh-products-btn" class="btn-mini">Refresh Products</button>
         </div>
-        <form id="product-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-bottom:.6rem;">
-          <input type="hidden" id="prod-id" />
-          <input id="prod-name" type="text" required placeholder="Product / Service Name" />
-          <select id="prod-category">
-            <option value="Research Subscription">Research Subscription</option>
-            <option value="Trading Indicator">Trading Indicator</option>
-            <option value="Advisory Plan">Advisory Plan</option>
-            <option value="Workshop / Report">Workshop / Report</option>
-          </select>
-          <input id="prod-price" type="number" min="0" step="0.01" required placeholder="Base Price (₹ INR, excl. 18% GST)" />
-          <input id="prod-billing" type="text" placeholder="Billing Cycle (e.g. / month, one-time)" />
-          <input id="prod-upi-id" type="text" required placeholder="Merchant UPI ID (e.g. quantvest@okicici)" style="grid-column:1/-1;" />
-          <textarea id="prod-desc" rows="2" placeholder="Short description & deliverables" style="grid-column:1/-1;"></textarea>
-          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
-            <button type="submit" id="prod-submit-btn" class="btn-cta" style="border:0;cursor:pointer;">Add Product</button>
-            <button type="button" id="prod-cancel-edit-btn" class="btn-secondary" style="display:none;cursor:pointer;">Cancel Edit</button>
-            <label class="switch-wrap" style="margin-left:auto;">
-              <input type="checkbox" id="prod-active" class="switch-input" checked />
-              <span class="switch-slider"></span>
-              <span class="switch-label" id="prod-active-label">Active (Subscribe)</span>
-            </label>
-          </div>
-        </form>
-        <div id="admin-upi-preview" class="admin-qr-preview" style="display:none;">
-          <img id="admin-upi-qr-img" alt="UPI QR Preview" />
-          <div style="font-size:.82rem;color:#cbd5e1;">
-            <strong style="color:var(--gold2);">Auto-Generated UPI QR Preview (Incl. 18% GST)</strong><br>
-            <span id="admin-upi-uri-text" style="word-break:break-all;color:#94a3b8;"></span>
-          </div>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Base + 18% GST</th>
-                <th>UPI ID</th>
-                <th>Storefront Switch</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-products-tbody">
-              <tr><td colspan="6" style="color:#94a3b8;">Loading products...</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <hr class="admin-divider" />
-
-        <!-- 1. Generate Pass -->
-        <h3>Generate Temporary Client Credentials</h3>
-        <form id="generate-pass-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem;">
-          <input id="pass-client-name" type="text" placeholder="Client Name" />
-          <input id="pass-days" type="number" min="1" max="365" value="30" required placeholder="Validity (days)" />
-          <select id="pass-tier">
-            <option value="standard">Standard Tier</option>
-            <option value="pro">Pro Tier</option>
-          </select>
-          <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Generate ID & Password</button>
-        </form>
-        <div id="generated-pass-output" class="admin-output"></div>
-
-        <hr class="admin-divider" />
-
-        <!-- 2. Active Users & Details + Extend / Delete -->
-        <div class="admin-header-row">
-          <h3 style="margin:0;">Active & Existing Users</h3>
-          <button type="button" id="refresh-users-btn" class="btn-mini">Refresh Users</button>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Client Name</th>
-                <th>Login ID</th>
-                <th>Tier</th>
-                <th>Valid Until (IST)</th>
-                <th>Status</th>
-                <th>Actions (Extend / Revoke / Delete)</th>
-              </tr>
-            </thead>
-            <tbody id="admin-users-tbody">
-              <tr><td colspan="6" style="color:#94a3b8;">Loading users...</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <hr class="admin-divider" />
-
-        <!-- 3. Publish Stock Recommendation -->
-        <h3>Publish Stock Recommendation</h3>
-        <form id="publish-rec-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;">
-          <input id="rec-symbol" type="text" required placeholder="Symbol (e.g. HDFCBANK)" />
-          <select id="rec-action">
-            <option value="BUY">BUY</option>
-            <option value="ACCUMULATE">ACCUMULATE</option>
-            <option value="HOLD">HOLD</option>
-            <option value="EXIT">EXIT</option>
-          </select>
-          <select id="rec-tier">
-            <option value="standard">Standard Tier</option>
-            <option value="pro">Pro Tier</option>
-          </select>
-          <input id="rec-entry" type="text" placeholder="Entry Zone (₹)" />
-          <input id="rec-target" type="number" step="0.01" placeholder="Target (₹)" />
-          <input id="rec-sl" type="number" step="0.01" placeholder="Stop Loss (₹)" />
-          <input id="rec-horizon" type="text" placeholder="Horizon (3–6M)" />
-          <input id="rec-rationale" type="text" placeholder="Research thesis" style="grid-column:1/-1;" />
-          <button type="submit" class="btn-submit" style="grid-column:1/-1;background:var(--gold);color:var(--navy);">Publish Recommendation</button>
-        </form>
-
-        <hr class="admin-divider" />
-
-        <!-- 4. Published Recommendations List -->
-        <div class="admin-header-row">
-          <h3 style="margin:0;">Recommendations Published to Users</h3>
-          <button type="button" id="refresh-recs-btn" class="btn-mini">Refresh Calls</button>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Symbol</th>
-                <th>Action</th>
-                <th>Tier</th>
-                <th>Entry / Target / SL</th>
-                <th>Horizon</th>
-                <th>Published (IST)</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-recs-tbody">
-              <tr><td colspan="8" style="color:#94a3b8;">Loading recommendations...</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <hr class="admin-divider" />
-
-        <!-- 5. Contact Us Leads -->
-        <div class="admin-header-row">
-          <h3 style="margin:0;">Leads (Contact Us Submissions)</h3>
-          <button type="button" id="refresh-leads-btn" class="btn-mini">Refresh Leads</button>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Received (IST)</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Inquiry Type</th>
-                <th>Message</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-leads-tbody">
-              <tr><td colspan="6" style="color:#94a3b8;">Loading leads...</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div id="admin-msg" style="margin-top:1.25rem;color:var(--gold2);font-size:.9rem;"></div>
       </div>
     </div>
   </section>
@@ -2244,6 +2415,25 @@
       });
       adminMsg.textContent = error ? error.message : 'Stock recommendation published.';
       if (!error) { e.target.reset(); loadAdminRecs(); }
+    });
+
+    // Admin Console one-section-per-page navigation
+    const showAdminPage = (pageId) => {
+      document.querySelectorAll('#admin-controls .admin-page').forEach(p => {
+        p.classList.toggle('active', p.id === pageId);
+      });
+      document.querySelectorAll('#admin-controls .admin-nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.adminPage === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.querySelectorAll('#admin-controls .admin-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => showAdminPage(btn.dataset.adminPage));
+    });
+
+    document.querySelectorAll('#admin-controls [data-admin-jump]').forEach(btn => {
+      btn.addEventListener('click', () => showAdminPage(btn.dataset.adminJump));
     });
   </script>
 </body>
