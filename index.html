@@ -1051,6 +1051,8 @@
       try { localStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(session)); } catch {}
     };
 
+    let currentLiveMeetingUrl = '';
+
     const fetchLiveSession = async () => {
       const local = readLocalLive();
       const { data, error } = await supabase
@@ -1652,33 +1654,50 @@
       panel.style.display = 'block';
       const s = await fetchLiveSession();
       if (s.is_live && s.room_url) {
+        currentLiveMeetingUrl = s.room_url;
         titleEl.textContent = s.title || 'Live Trading Indicator Screen Share';
         badgeEl.className = 'live-badge on';
         badgeEl.innerHTML = '<span class="live-badge-dot"></span>Live Now';
         openLinkEl.removeAttribute('href');
-        openLinkEl.dataset.meetingUrl = s.room_url;
+        openLinkEl.removeAttribute('data-meeting-url');
+        delete openLinkEl.dataset.meetingUrl;
         actionsEl.style.display = 'flex';
         iframeEl.src = 'about:blank';
         frameWrapEl.style.display = 'none';
       } else {
+        currentLiveMeetingUrl = '';
         titleEl.textContent = 'No active screen-sharing session right now.';
         badgeEl.className = 'live-badge off';
         badgeEl.innerHTML = '<span class="live-badge-dot"></span>Offline';
         actionsEl.style.display = 'none';
+        openLinkEl.removeAttribute('href');
+        openLinkEl.removeAttribute('data-meeting-url');
+        delete openLinkEl.dataset.meetingUrl;
         iframeEl.src = 'about:blank';
         frameWrapEl.style.display = 'none';
       }
     };
 
     document.getElementById('sub-refresh-live-btn')?.addEventListener('click', renderSubscriberLiveShare);
-    document.getElementById('sub-live-open-link')?.addEventListener('click', (e) => {
+    document.getElementById('sub-live-open-link')?.addEventListener('click', async (e) => {
       e.preventDefault();
-      const targetUrl = e.currentTarget?.dataset?.meetingUrl || '';
-      if (!targetUrl) return;
-      const win = window.open('', '_blank', 'noopener');
+      let targetUrl = currentLiveMeetingUrl;
+      if (!targetUrl) {
+        const latest = await fetchLiveSession();
+        targetUrl = latest?.is_live ? (latest.room_url || '') : '';
+        currentLiveMeetingUrl = targetUrl;
+      }
+      if (!/^https:\/\//i.test(targetUrl)) return;
+      const win = window.open('about:blank', '_blank', 'noopener,noreferrer');
       if (win) {
         try { win.opener = null; } catch {}
-        win.location.replace(targetUrl);
+        try {
+          win.location.href = targetUrl;
+        } catch {
+          window.location.assign(targetUrl);
+        }
+      } else {
+        window.location.assign(targetUrl);
       }
     });
 
