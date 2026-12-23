@@ -502,7 +502,7 @@
           </div>
         </div>
         <div id="sub-live-actions" style="display:none;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;">
-          <a id="sub-live-open-link" href="#" target="_blank" rel="noopener" class="btn-cta" style="display:inline-block;">Open Session in New Tab</a>
+          <a id="sub-live-open-link" href="#" target="_blank" rel="noopener" class="btn-cta" style="display:inline-block;">Join Live</a>
         </div>
         <div id="sub-live-frame-wrap" class="live-frame-wrap" style="display:none;">
           <iframe id="sub-live-iframe" allow="camera; microphone; fullscreen; display-capture; autoplay" title="Live Screen Share Session"></iframe>
@@ -567,9 +567,8 @@
         </div>
         <form id="ops-live-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-bottom:.75rem;">
           <input id="ops-session-title" type="text" placeholder="Session Title (e.g. Live Nifty Indicator Walkthrough)" />
-          <input id="ops-room-url" type="url" placeholder="Meeting / Jitsi Room URL (https://meet.jit.si/...)" />
+          <input id="ops-room-url" type="url" placeholder="Microsoft Teams Meeting URL (https://teams.microsoft.com/l/meetup-join/...)" />
           <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
-            <button type="button" id="ops-gen-jitsi-btn" class="btn-mini" style="padding:.6rem .9rem;">Generate Instant Jitsi Room</button>
             <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Save &amp; Broadcast Session</button>
             <button type="button" id="ops-preview-start-btn" class="btn-secondary" style="cursor:pointer;">Start Local Screen Preview</button>
             <button type="button" id="ops-preview-stop-btn" class="btn-mini btn-mini-danger" style="padding:.6rem .9rem;display:none;">Stop Preview</button>
@@ -581,7 +580,7 @@
           </div>
         </form>
         <p style="font-size:.78rem;color:#94a3b8;margin-bottom:.5rem;">
-          Tip: Click <strong>Generate Instant Jitsi Room</strong>, toggle the switch to <strong>Live</strong>, click <strong>Save &amp; Broadcast Session</strong>, then open the room link as OPS host to share your screen with subscribers.
+          Tip: Paste your <strong>Microsoft Teams meeting link</strong>, toggle the switch to <strong>Live</strong>, click <strong>Save &amp; Broadcast Session</strong>, and start your Teams call to share your screen with subscribers.
         </p>
         <video id="ops-local-preview" class="admin-preview-video" autoplay muted playsinline></video>
 
@@ -1555,7 +1554,6 @@
     const opsRoomInput = document.getElementById('ops-room-url');
     const opsIsLiveToggle = document.getElementById('ops-is-live');
     const opsLiveLabel = document.getElementById('ops-live-label');
-    const opsGenJitsiBtn = document.getElementById('ops-gen-jitsi-btn');
     const opsPreviewStartBtn = document.getElementById('ops-preview-start-btn');
     const opsPreviewStopBtn = document.getElementById('ops-preview-stop-btn');
     const opsPreviewVideo = document.getElementById('ops-local-preview');
@@ -1576,21 +1574,17 @@
       syncOpsLiveLabel();
     };
 
-    opsGenJitsiBtn?.addEventListener('click', () => {
-      const slug = 'QuantVest-OPS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-      opsRoomInput.value = `https://meet.jit.si/${slug}`;
-      if (!opsTitleInput.value.trim()) {
-        opsTitleInput.value = 'Live Trading Indicator Walkthrough';
-      }
-      adminMsg.textContent = 'Instant Jitsi Meet room generated. Toggle Live and click Save & Broadcast Session.';
-    });
-
     opsLiveForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const roomUrl = opsRoomInput.value.trim();
+      if (roomUrl && !/^https:\/\//i.test(roomUrl)) {
+        adminMsg.textContent = 'Please enter a valid HTTPS Microsoft Teams meeting link.';
+        return;
+      }
       const payload = {
         id: 'default-ops-session',
         title: opsTitleInput.value.trim() || 'Live Trading Indicator Session',
-        room_url: opsRoomInput.value.trim(),
+        room_url: roomUrl,
         is_live: Boolean(opsIsLiveToggle.checked),
         updated_at: new Date().toISOString()
       };
@@ -1661,16 +1655,11 @@
         titleEl.textContent = s.title || 'Live Trading Indicator Screen Share';
         badgeEl.className = 'live-badge on';
         badgeEl.innerHTML = '<span class="live-badge-dot"></span>Live Now';
-        openLinkEl.href = s.room_url;
+        openLinkEl.removeAttribute('href');
+        openLinkEl.dataset.meetingUrl = s.room_url;
         actionsEl.style.display = 'flex';
-        const isJitsi = /^https:\/\/meet\.jit\.si\//i.test(s.room_url);
-        if (isJitsi) {
-          iframeEl.src = s.room_url;
-          frameWrapEl.style.display = 'block';
-        } else {
-          iframeEl.src = 'about:blank';
-          frameWrapEl.style.display = 'none';
-        }
+        iframeEl.src = 'about:blank';
+        frameWrapEl.style.display = 'none';
       } else {
         titleEl.textContent = 'No active screen-sharing session right now.';
         badgeEl.className = 'live-badge off';
@@ -1682,6 +1671,16 @@
     };
 
     document.getElementById('sub-refresh-live-btn')?.addEventListener('click', renderSubscriberLiveShare);
+    document.getElementById('sub-live-open-link')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetUrl = e.currentTarget?.dataset?.meetingUrl || '';
+      if (!targetUrl) return;
+      const win = window.open('', '_blank', 'noopener');
+      if (win) {
+        try { win.opener = null; } catch {}
+        win.location.replace(targetUrl);
+      }
+    });
 
     // Admin Products Form & Table
     const adminProductsTbody = document.getElementById('admin-products-tbody');
