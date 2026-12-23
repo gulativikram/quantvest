@@ -195,6 +195,7 @@
     .pill-active { background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.4); }
     .pill-expired { background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid rgba(239,68,68,.4); }
     .pill-revoked { background:rgba(245,158,11,.18); color:#fcd34d; border:1px solid rgba(245,158,11,.4); }
+    .pill-refunded { background:rgba(56,189,248,.18); color:#7dd3fc; border:1px solid rgba(56,189,248,.4); }
     .btn-mini { padding:.35rem .65rem; font-size:.7rem; font-weight:600; border:1px solid rgba(255,255,255,.25); background:#071522; color:#fff; cursor:pointer; margin-right:.3rem; margin-bottom:.25rem; text-transform:uppercase; letter-spacing:.6px; }
     .btn-mini:hover { border-color:var(--gold2); color:var(--gold2); }
     .btn-mini-confirm { background:#065f46; border-color:#10b981; color:#ecfdf5; }
@@ -1385,18 +1386,55 @@
     const ordersTbody = document.getElementById('admin-orders-tbody');
     const adminMsg = document.getElementById('admin-msg');
 
+    const DELETED_ORDERS_KEY = 'qv_deleted_orders_v1';
+    const readDeletedOrders = () => {
+      try {
+        const raw = localStorage.getItem(DELETED_ORDERS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+    const writeDeletedOrders = (list) => {
+      try { localStorage.setItem(DELETED_ORDERS_KEY, JSON.stringify(list)); } catch {}
+    };
+
     const fetchOrders = async () => {
+      const deletedSet = new Set(readDeletedOrders());
+      const localOrders = readLocalOrders().filter(o => !deletedSet.has(o.order_id));
+      const localMap = new Map(localOrders.map(o => [o.order_id, o]));
+
       const { data, error } = await supabase
         .from('orders')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) {
-        return readLocalOrders();
+        ordersCache = localOrders;
+        return ordersCache;
       }
-      const remote = data || [];
-      const localOnly = readLocalOrders().filter(lo => !remote.some(ro => ro.order_id === lo.order_id));
-      ordersCache = [...remote, ...localOnly];
+
+      const remote = (data || []).filter(ro => !deletedSet.has(ro.order_id));
+      const mergedMap = new Map();
+
+      for (const ro of remote) {
+        const lo = localMap.get(ro.order_id);
+        if (lo && lo.updated_at && (!ro.updated_at || new Date(lo.updated_at) > new Date(ro.updated_at))) {
+          mergedMap.set(ro.order_id, { ...ro, ...lo });
+        } else {
+          mergedMap.set(ro.order_id, { ...(lo || {}), ...ro });
+        }
+      }
+      for (const lo of localOrders) {
+        if (!mergedMap.has(lo.order_id)) {
+          mergedMap.set(lo.order_id, lo);
+        }
+      }
+
+      ordersCache = Array.from(mergedMap.values()).sort(
+        (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+      );
       writeLocalOrders(ordersCache);
       return ordersCache;
     };
@@ -1414,10 +1452,14 @@
         const status = o.status || 'PENDING_PAYMENT';
         const pillClass = status === 'CONFIRMED'
           ? 'pill-active'
-          : status === 'PAYMENT_SUBMITTED'
-            ? 'pill-revoked'
-            : 'pill-expired';
+          : status === 'REFUNDED'
+            ? 'pill-refunded'
+            : status === 'PAYMENT_SUBMITTED'
+              ? 'pill-revoked'
+              : 'pill-expired';
         const canConfirm = status !== 'CONFIRMED';
+        const canRefund = status === 'CONFIRMED' || status === 'PAYMENT_SUBMITTED';
+        const canFail = status !== 'FAILED' && status !== 'REFUNDED';
         return `
           <tr>
             <td><code>${escapeHtml(o.order_id)}</code><br><span style="color:#94a3b8;font-size:.73rem;">${fmtIST(o.created_at)}</span></td>
@@ -1438,10 +1480,10 @@
             <td>${o.payment_ref_no ? `<code>${escapeHtml(o.payment_ref_no)}</code>` : '<span style="color:#94a3b8;">Pending</span>'}</td>
             <td><span class="admin-pill ${pillClass}">${escapeHtml(status)}</span></td>
             <td>
-              ${canConfirm
-                ? `<button type="button" class="btn-mini btn-mini-confirm" data-confirm-order="${escapeHtml(o.order_id)}">Confirm Payment</button>`
-                : '<span style="color:#6ee7b7;font-size:.74rem;">Confirmed</span>'
-              }
+              ${canConfirm ? `<button type="button" class="btn-mini btn-mini-confirm" data-order-action="CONFIRMED" data-order-id="${escapeHtml(o.order_id)}">Confirm Payment</button>` : ''}
+              ${canRefund ? `<button type="button" class="btn-mini" data-order-action="REFUNDED" data-order-id="${escapeHtml(o.order_id)}">Refund</button>` : ''}
+              ${canFail ? `<button type="button" class="btn-mini btn-mini-danger" data-order-action="FAILED" data-order-id="${escapeHtml(o.order_id)}">Mark Failed</button>` : ''}
+              <button type="button" class="btn-mini btn-mini-danger" data-delete-order="${escapeHtml(o.order_id)}">Delete</button>
             </td>
           </tr>
         `;
@@ -1449,19 +1491,46 @@
     };
 
     ordersTbody?.addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-confirm-order]');
-      if (!btn) return;
-      const orderId = btn.dataset.confirmOrder;
-      const patch = {
-        status: 'CONFIRMED',
-        confirmed_at: new Date().toISOString()
-      };
-      const { error } = await supabase.from('orders').update(patch).eq('order_id', orderId);
-      if (error) {
-        ordersCache = ordersCache.map(o => o.order_id === orderId ? { ...o, ...patch } : o);
+      const delBtn = e.target.closest('[data-delete-order]');
+      if (delBtn) {
+        const orderId = delBtn.dataset.deleteOrder;
+        if (!confirm(`Delete order ${orderId} from the queue?`)) return;
+        const deleted = Array.from(new Set([orderId, ...readDeletedOrders()]));
+        writeDeletedOrders(deleted);
+        ordersCache = ordersCache.filter(o => o.order_id !== orderId);
         writeLocalOrders(ordersCache);
+        const { error } = await supabase.from('orders').delete().eq('order_id', orderId);
+        adminMsg.textContent = error
+          ? `Order ${orderId} removed from queue locally (DB delete pending RLS/policy).`
+          : `Order ${orderId} deleted from queue.`;
+        loadAdminOrders();
+        return;
       }
-      adminMsg.textContent = `Payment confirmed for order ${orderId}.`;
+
+      const btn = e.target.closest('[data-order-action]');
+      if (!btn) return;
+      const orderId = btn.dataset.orderId;
+      const nextStatus = btn.dataset.orderAction;
+      const nowIso = new Date().toISOString();
+      const patch = {
+        status: nextStatus,
+        updated_at: nowIso
+      };
+      if (nextStatus === 'CONFIRMED') patch.confirmed_at = nowIso;
+      if (nextStatus === 'REFUNDED') patch.refunded_at = nowIso;
+      if (nextStatus === 'FAILED') patch.failed_at = nowIso;
+
+      // Always persist locally as well so a missing optional timestamp column in Supabase never drops the status
+      ordersCache = ordersCache.map(o => o.order_id === orderId ? { ...o, ...patch } : o);
+      writeLocalOrders(ordersCache);
+
+      const { error } = await supabase.from('orders').update({ status: nextStatus, updated_at: nowIso }).eq('order_id', orderId);
+      const label = nextStatus === 'CONFIRMED'
+        ? `Payment confirmed for order ${orderId}.`
+        : nextStatus === 'REFUNDED'
+          ? `Order ${orderId} marked as refunded.`
+          : `Order ${orderId} marked as payment failed.`;
+      adminMsg.textContent = error ? `${label} (Saved locally; check Supabase RLS if needed.)` : label;
       loadAdminOrders();
     });
 
