@@ -140,7 +140,6 @@
 
     #our-team { background:var(--paper); }
     .team-content { max-width:1040px; margin:0 auto; }
-    /* Photo left, text right layout for Principal Officer */
     .team-layout { display:grid; grid-template-columns:320px 1fr; gap:2.75rem; align-items:start; margin-bottom:2.5rem; }
     .team-photo-wrap { text-align:center; }
     .team-photo-wrap img { max-width:100%; width:320px; border-radius:4px; box-shadow:0 15px 35px rgba(7,21,34,0.1); border-bottom:3px solid var(--gold); display:block; }
@@ -1012,6 +1011,7 @@
 
     // Orders storage (Supabase table `orders` with localStorage fallback)
     const ORDERS_STORAGE_KEY = 'qv_orders_v1';
+    const DELETED_ORDERS_KEY = 'qv_deleted_orders_v1';
     const readLocalOrders = () => {
       try {
         const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
@@ -1023,6 +1023,18 @@
     };
     const writeLocalOrders = (list) => {
       try { localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list)); } catch {}
+    };
+    const readDeletedOrders = () => {
+      try {
+        const raw = localStorage.getItem(DELETED_ORDERS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+    const writeDeletedOrders = (list) => {
+      try { localStorage.setItem(DELETED_ORDERS_KEY, JSON.stringify(list)); } catch {}
     };
     let ordersCache = readLocalOrders();
 
@@ -1041,6 +1053,7 @@
     };
 
     const fetchLiveSession = async () => {
+      const local = readLocalLive();
       const { data, error } = await supabase
         .from('live_sessions')
         .select('id, title, room_url, is_live, updated_at')
@@ -1049,10 +1062,25 @@
         .maybeSingle();
 
       if (error || !data) {
-        return readLocalLive();
+        return local;
       }
-      writeLocalLive(data);
-      return data;
+
+      const localTime = local?.updated_at ? new Date(local.updated_at).getTime() : 0;
+      const remoteTime = data?.updated_at ? new Date(data.updated_at).getTime() : 0;
+
+      if (local && localTime > remoteTime && local.room_url) {
+        return local;
+      }
+
+      const merged = {
+        id: data.id || local?.id || 'default-ops-session',
+        title: data.title || local?.title || '',
+        room_url: data.room_url || local?.room_url || '',
+        is_live: typeof data.is_live === 'boolean' ? data.is_live : Boolean(local?.is_live),
+        updated_at: data.updated_at || local?.updated_at || ''
+      };
+      writeLocalLive(merged);
+      return merged;
     };
 
     // 0. Products & Services (Supabase table `products_services` with localStorage fallback)
@@ -1386,20 +1414,6 @@
     const ordersTbody = document.getElementById('admin-orders-tbody');
     const adminMsg = document.getElementById('admin-msg');
 
-    const DELETED_ORDERS_KEY = 'qv_deleted_orders_v1';
-    const readDeletedOrders = () => {
-      try {
-        const raw = localStorage.getItem(DELETED_ORDERS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    };
-    const writeDeletedOrders = (list) => {
-      try { localStorage.setItem(DELETED_ORDERS_KEY, JSON.stringify(list)); } catch {}
-    };
-
     const fetchOrders = async () => {
       const deletedSet = new Set(readDeletedOrders());
       const localOrders = readLocalOrders().filter(o => !deletedSet.has(o.order_id));
@@ -1520,7 +1534,6 @@
       if (nextStatus === 'REFUNDED') patch.refunded_at = nowIso;
       if (nextStatus === 'FAILED') patch.failed_at = nowIso;
 
-      // Always persist locally as well so a missing optional timestamp column in Supabase never drops the status
       ordersCache = ordersCache.map(o => o.order_id === orderId ? { ...o, ...patch } : o);
       writeLocalOrders(ordersCache);
 
@@ -1582,10 +1595,21 @@
         updated_at: new Date().toISOString()
       };
       writeLocalLive(payload);
-      const { error } = await supabase.from('live_sessions').upsert(payload, { onConflict: 'id' });
-      adminMsg.textContent = error
-        ? 'Live session saved locally (create live_sessions table in Supabase to sync across devices).'
-        : (payload.is_live ? 'Live screen-sharing session is now broadcasting to subscribers.' : 'Live session set to Offline.');
+
+      const { data, error } = await supabase
+        .from('live_sessions')
+        .upsert(payload, { onConflict: 'id' })
+        .select('id, is_live, room_url')
+        .maybeSingle();
+
+      if (error || !data) {
+        adminMsg.textContent =
+          `Saved locally only. Supabase sync failed${error ? `: ${error.message}` : ' (0 rows returned — check live_sessions RLS)'}.`;
+        return;
+      }
+      adminMsg.textContent = payload.is_live
+        ? 'Live screen-sharing session is now broadcasting to subscribers.'
+        : 'Live session set to Offline.';
     });
 
     opsPreviewStartBtn?.addEventListener('click', async () => {
@@ -1898,6 +1922,18 @@
       subStatus.textContent = `Subscription active${clientLabel} · Valid until ${fmtIST(data[0]?.pass_expires_at)} IST`;
 
       renderSubscriberLiveShare();
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === LIVE_STORAGE_KEY) renderSubscriberLiveShare();
+      });
+      if (!window.__qvLiveChannelSubscribed) {
+        window.__qvLiveChannelSubscribed = true;
+        supabase
+          .channel('qv-live-sessions')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'live_sessions' }, () => {
+            renderSubscriberLiveShare();
+          })
+          .subscribe();
+      }
 
       if (!data.length || !data[0].symbol) {
         subRecs.innerHTML = '<p style="margin-top:1rem;">No active stock recommendations published yet.</p>';
