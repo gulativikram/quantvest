@@ -1058,27 +1058,19 @@
       const { data, error } = await supabase
         .from('live_sessions')
         .select('id, title, room_url, is_live, updated_at')
-        .order('updated_at', { ascending: false })
-        .limit(1)
+        .eq('id', 'default-ops-session')
         .maybeSingle();
 
       if (error || !data) {
         return local;
       }
 
-      const localTime = local?.updated_at ? new Date(local.updated_at).getTime() : 0;
-      const remoteTime = data?.updated_at ? new Date(data.updated_at).getTime() : 0;
-
-      if (local && localTime > remoteTime && local.room_url) {
-        return local;
-      }
-
       const merged = {
-        id: data.id || local?.id || 'default-ops-session',
-        title: data.title || local?.title || '',
-        room_url: data.room_url || local?.room_url || '',
-        is_live: typeof data.is_live === 'boolean' ? data.is_live : Boolean(local?.is_live),
-        updated_at: data.updated_at || local?.updated_at || ''
+        id: data.id || 'default-ops-session',
+        title: data.title || '',
+        room_url: data.room_url || '',
+        is_live: Boolean(data.is_live),
+        updated_at: data.updated_at || ''
       };
       writeLocalLive(merged);
       return merged;
