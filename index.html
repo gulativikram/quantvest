@@ -44,6 +44,11 @@
     body.admin-mode > :not(#hidden-admin-portal):not(script) { display: none !important; }
     body.admin-mode #hidden-admin-portal { display: block; min-height: 100vh; padding: 3.5rem 5.5% 5rem; }
 
+    /* Single-file Products & Services Tab Mode (#products or ?view=products) */
+    body.products-mode { background: var(--navy); }
+    body.products-mode > :not(#products-services):not(#upi-payment-modal):not(#trial-request-modal):not(script) { display: none !important; }
+    body.products-mode #products-services { display: block; min-height: 100vh; padding: 2.5rem 5.5% 5.5rem; }
+
     header {
       display:flex; justify-content:space-between; align-items:center;
       height:78px; padding:0 5.5%; background:rgba(7,21,34,.96);
@@ -345,19 +350,61 @@
     .btn-submit { width:100%; padding:1rem; background:var(--navy); color:var(--white); border:none; font-size:.72rem; font-weight:600; cursor:pointer; font-family:var(--font-sans); text-transform:uppercase; letter-spacing:1.4px; transition:background .3s; }
     .btn-submit:hover { background:#173349; }
 
-    /* Products & Services Section */
-    .products-section { background: var(--paper); }
+    /* Products & Services Section (Standalone #products / ?view=products Tab) */
+    .products-section {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: #f5f4ef;
+      isolation: isolate;
+    }
+    .products-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .products-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 20%, rgba(13,34,51,.35) 0%, rgba(7,21,34,.82) 78%);
+    }
+    .products-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .products-topbar {
+      max-width: 1160px;
+      margin: 0 auto 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .products-section .section-title { color: #f4f1e8; }
+    .products-section .section-subtitle { color: #9eafb9; }
     .products-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
-    .product-card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 30px rgba(7,21,34,.05); }
+    .product-card { background: rgba(255,255,255,.97); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 18px 42px rgba(0,0,0,.28); backdrop-filter: blur(4px); }
     .product-card.is-coming-soon { border-top-color: #94a3b8; opacity: .94; }
     .product-badge { display: inline-block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--navy); background: #f3efe4; padding: .25rem .6rem; margin-bottom: .85rem; }
     .product-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: .5rem; }
-    .product-price { font-size: 1.65rem; font-weight: 700; color: var(--primary-blue); margin: .6rem 0 1rem; font-family: var(--font-sans); }
-    .product-price span { font-size: .78rem; font-weight: 500; color: var(--steel); }
     .product-desc { font-size: .9rem; color: #53616b; line-height: 1.75; margin-bottom: 1.4rem; }
     .product-upi-meta { font-size: .75rem; color: var(--steel); margin-bottom: .9rem; word-break: break-all; }
+    .product-actions-stack { display: flex; flex-direction: column; gap: .6rem; }
     .btn-pay-upi { width: 100%; padding: .85rem 1rem; background: var(--navy); color: #fff; border: 0; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; transition: background .25s; }
     .btn-pay-upi:hover { background: #173349; }
+    .btn-free-trial { width: 100%; padding: .78rem 1rem; background: transparent; color: var(--navy); border: 1px solid var(--gold); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; transition: all .25s; }
+    .btn-free-trial:hover { background: var(--gold); color: var(--navy); }
     .btn-coming-soon { width: 100%; padding: .85rem 1rem; background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; cursor: not-allowed; }
 
     /* Checkout & UPI QR Payment Modal */
@@ -430,7 +477,7 @@
     <nav>
       <a href="#about-us">About Us</a>
       <a href="#our-team">Our Team</a>
-      <a href="#products-services">Products &amp; Services</a>
+      <a href="#products">Products &amp; Services</a>
       <a href="#careers">Careers</a>
       <a href="#client-portal">Client Login</a>
       <a href="#contact-us" class="btn-cta">Contact Us</a>
@@ -561,12 +608,24 @@
     </div>
   </section>
 
-  <!-- PRODUCTS & SERVICES -->
-  <section id="products-services" class="products-section reveal">
-    <h2 class="section-title">Products &amp; Services</h2>
-    <p class="section-subtitle">Quantitative research subscriptions, indicators, and advisory plans with GST-inclusive UPI QR checkout.</p>
-    <div id="products-grid" class="products-grid">
-      <div class="product-card"><p class="product-desc">Loading offerings...</p></div>
+  <!-- STANDALONE PRODUCTS & SERVICES TAB (#products or ?view=products) -->
+  <section id="products-services" class="products-section">
+    <canvas id="monte-carlo-canvas" class="products-bg-canvas" aria-hidden="true"></canvas>
+    <div class="products-bg-overlay" aria-hidden="true"></div>
+    <div class="products-inner">
+      <div class="products-topbar">
+        <a href="index.html" id="products-logo-home" class="logo-container">
+          <img src="LogoColorTextBelow.jpeg" alt="Quant-vest Capital Logo" class="logo-img" />
+          <span class="logo-text brand-font">Quant-vest Capital · Products &amp; Services</span>
+        </a>
+        <a href="index.html" id="products-back-home" class="btn-secondary">← Back to Homepage</a>
+      </div>
+
+      <h2 class="section-title">Products &amp; Services</h2>
+      <p class="section-subtitle">Quantitative research subscriptions, indicators, and advisory plans. Click Subscribe to view pricing and GST-inclusive UPI QR checkout.</p>
+      <div id="products-grid" class="products-grid">
+        <div class="product-card"><p class="product-desc">Loading offerings...</p></div>
+      </div>
     </div>
   </section>
 
@@ -753,10 +812,15 @@
                 <input id="prod-billing" type="text" placeholder="Billing Cycle (e.g. / month, one-time)" />
                 <input id="prod-upi-id" type="text" required placeholder="Merchant UPI ID (e.g. quantvest@okicici)" style="grid-column:1/-1;" />
                 <textarea id="prod-desc" rows="2" placeholder="Short description & deliverables" style="grid-column:1/-1;"></textarea>
-                <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
+                <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;">
                   <button type="submit" id="prod-submit-btn" class="btn-cta" style="border:0;cursor:pointer;">Add Product</button>
                   <button type="button" id="prod-cancel-edit-btn" class="btn-secondary" style="display:none;cursor:pointer;">Cancel Edit</button>
                   <label class="switch-wrap" style="margin-left:auto;">
+                    <input type="checkbox" id="prod-trial-enabled" class="switch-input" checked />
+                    <span class="switch-slider"></span>
+                    <span class="switch-label" id="prod-trial-label">3-Day Trial On</span>
+                  </label>
+                  <label class="switch-wrap">
                     <input type="checkbox" id="prod-active" class="switch-input" checked />
                     <span class="switch-slider"></span>
                     <span class="switch-label" id="prod-active-label">Active (Subscribe)</span>
@@ -778,12 +842,13 @@
                       <th>Category</th>
                       <th>Base + 18% GST</th>
                       <th>UPI ID</th>
+                      <th>3-Day Trial</th>
                       <th>Storefront Switch</th>
                       <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody id="admin-products-tbody">
-                    <tr><td colspan="6" style="color:#94a3b8;">Loading products...</td></tr>
+                    <tr><td colspan="7" style="color:#94a3b8;">Loading products...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1040,10 +1105,38 @@
     </div>
   </div>
 
+  <!-- 3 DAYS FREE TRIAL REQUEST MODAL -->
+  <div id="trial-request-modal" class="upi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title">
+    <div class="upi-modal">
+      <button type="button" class="upi-modal-close" id="trial-modal-close" aria-label="Close">&times;</button>
+      <div class="product-badge">3 Days Free Trial</div>
+      <h3 id="trial-modal-title">Start Your Free Trial</h3>
+      <p style="font-size:.86rem;color:#53616b;margin-bottom:.9rem;">Request 3-day complimentary access. No payment required.</p>
+      <form id="trial-request-form" class="checkout-form">
+        <div class="form-row">
+          <label for="trial-name">Full Name *</label>
+          <input id="trial-name" type="text" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-row">
+          <label for="trial-email">Email Address *</label>
+          <input id="trial-email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <label for="trial-mobile">Mobile Number *</label>
+          <input id="trial-mobile" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98XXXXXXXX" />
+        </div>
+        <div class="checkout-error" id="trial-error"></div>
+        <button type="submit" id="trial-submit-btn" class="btn-submit" style="background:var(--gold);color:var(--navy);">Request 3 Days Free Trial</button>
+      </form>
+      <div id="trial-confirmed-banner" class="payment-confirmed-banner" style="display:none;"></div>
+    </div>
+  </div>
+
   <footer>
     <nav>
       <a href="#about-us">About Us</a>
       <a href="#our-team">Our Team</a>
+      <a href="#products">Products &amp; Services</a>
       <a href="#careers">Careers</a>
       <a href="#client-portal">Client Login</a>
       <a href="#contact-us">Contact Us</a>
@@ -1124,6 +1217,135 @@
           else if (v.classList.contains('hero-video')) v.play().catch(() => {});
         });
       });
+
+      // Monte Carlo Geometric Brownian Motion background animation for Products & Services tab
+      const mcCanvas = document.getElementById('monte-carlo-canvas');
+      let mcRafId = null;
+      let mcRunning = false;
+
+      const startMonteCarlo = () => {
+        if (!mcCanvas || mcRunning) return;
+        const ctx = mcCanvas.getContext('2d');
+        if (!ctx) return;
+        mcRunning = true;
+
+        const resize = () => {
+          const rect = mcCanvas.parentElement?.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = Math.max(rect?.width || window.innerWidth, 320);
+          const h = Math.max(rect?.height || window.innerHeight, 480);
+          mcCanvas.width = w * dpr;
+          mcCanvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return { w, h };
+        };
+
+        let dims = resize();
+        const STEPS = 140;
+        const NUM_PATHS = 28;
+        const randn = () => {
+          let u = 0, v = 0;
+          while (u === 0) u = Math.random();
+          while (v === 0) v = Math.random();
+          return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+        };
+
+        const createPath = (index) => {
+          const drift = 0.0005 + (Math.random() - 0.35) * 0.0022;
+          const vol = 0.014 + Math.random() * 0.016;
+          const pts = [0];
+          for (let i = 1; i <= STEPS; i++) {
+            pts.push(pts[i - 1] + drift + vol * randn());
+          }
+          const isGold = index % 5 === 0;
+          const isCyan = index % 3 === 0 && !isGold;
+          return {
+            pts,
+            progress: Math.random() * STEPS * 0.6,
+            speed: 0.22 + Math.random() * 0.28,
+            color: isGold
+              ? 'rgba(210,187,131,0.52)'
+              : isCyan
+                ? 'rgba(98,199,213,0.42)'
+                : 'rgba(148,163,184,0.22)',
+            width: isGold ? 1.8 : isCyan ? 1.3 : 1
+          };
+        };
+
+        let paths = Array.from({ length: NUM_PATHS }, (_, i) => createPath(i));
+
+        const onResize = () => { dims = resize(); };
+        window.addEventListener('resize', onResize, { passive: true });
+
+        const drawFrame = () => {
+          if (!document.body.classList.contains('products-mode')) {
+            mcRunning = false;
+            window.removeEventListener('resize', onResize);
+            return;
+          }
+          const { w, h } = dims;
+          ctx.clearRect(0, 0, w, h);
+
+          // Subtle horizontal grid lines
+          ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+          ctx.lineWidth = 1;
+          for (let g = 1; g < 6; g++) {
+            const y = (h / 6) * g;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+          }
+
+          // Vertical baseline & origin dot
+          const baseY = h * 0.56;
+          const scaleY = h * 0.42;
+
+          for (let i = 0; i < paths.length; i++) {
+            const p = paths[i];
+            p.progress += p.speed;
+            if (p.progress > STEPS + 24) {
+              paths[i] = createPath(i);
+              continue;
+            }
+            const head = Math.min(Math.floor(p.progress), STEPS);
+            const alphaFade = p.progress > STEPS ? Math.max(0, 1 - (p.progress - STEPS) / 24) : 1;
+
+            ctx.save();
+            ctx.globalAlpha = alphaFade;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.width;
+            ctx.beginPath();
+            for (let s = 0; s <= head; s++) {
+              const x = (s / STEPS) * w;
+              const y = baseY - p.pts[s] * scaleY;
+              if (s === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Glowing head marker
+            const hx = (head / STEPS) * w;
+            const hy = baseY - p.pts[head] * scaleY;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(hx, hy, p.width > 1.5 ? 3 : 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          mcRafId = requestAnimationFrame(drawFrame);
+        };
+
+        mcRafId = requestAnimationFrame(drawFrame);
+      };
+
+      window.__startMonteCarloBg = startMonteCarlo;
+      window.__stopMonteCarloBg = () => {
+        if (mcRafId) cancelAnimationFrame(mcRafId);
+        mcRafId = null;
+        mcRunning = false;
+      };
     })();
   </script>
 
@@ -1249,6 +1471,7 @@
 
     // 0. Products & Services (Supabase table `products_services` with localStorage fallback)
     const PRODUCTS_STORAGE_KEY = 'qv_products_services_v1';
+    const TRIAL_OVERRIDES_KEY = 'qv_trial_overrides_v1';
     const DEFAULT_PRODUCTS = [
       {
         id: 'prod-quant-core',
@@ -1258,7 +1481,8 @@
         billing_cycle: 'per month',
         upi_id: 'quantvest@okicici',
         description: 'Curated Indian equity calls combining value screens, quantitative signals, and risk bands.',
-        is_active: true
+        is_active: true,
+        trial_enabled: true
       },
       {
         id: 'prod-algo-suite',
@@ -1268,9 +1492,26 @@
         billing_cycle: 'quarterly',
         upi_id: 'quantvest@okicici',
         description: 'Volatility-adjusted momentum and drawdown alerts built for disciplined execution.',
-        is_active: true
+        is_active: true,
+        trial_enabled: true
       }
     ];
+
+    const readTrialOverrides = () => {
+      try {
+        const raw = localStorage.getItem(TRIAL_OVERRIDES_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    };
+    const writeTrialOverride = (id, enabled) => {
+      try {
+        const map = readTrialOverrides();
+        map[String(id)] = Boolean(enabled);
+        localStorage.setItem(TRIAL_OVERRIDES_KEY, JSON.stringify(map));
+      } catch {}
+    };
 
     const buildUpiUri = ({ upiId, payeeName = 'Quant-vest Capital', amount, note }) => {
       const cleanUpi = (upiId || '').trim();
@@ -1307,19 +1548,39 @@
 
     let productsCache = readLocalProducts();
     let activeCheckoutProduct = null;
+    let activeTrialProduct = null;
     let activeOrder = null;
 
+    const applyTrialState = (items) => {
+      const overrides = readTrialOverrides();
+      return (items || []).map(p => ({
+        ...p,
+        trial_enabled: typeof p.trial_enabled === 'boolean'
+          ? p.trial_enabled
+          : (Object.prototype.hasOwnProperty.call(overrides, String(p.id)) ? overrides[String(p.id)] : true)
+      }));
+    };
+
     const fetchProducts = async () => {
-      const { data, error } = await supabase
+      let { data, error } = await supabase
         .from('products_services')
-        .select('id, name, category, price, billing_cycle, upi_id, description, is_active, created_at')
+        .select('id, name, category, price, billing_cycle, upi_id, description, is_active, trial_enabled, created_at')
         .order('created_at', { ascending: false });
 
       if (error) {
-        productsCache = readLocalProducts();
+        const fallback = await supabase
+          .from('products_services')
+          .select('id, name, category, price, billing_cycle, upi_id, description, is_active, created_at')
+          .order('created_at', { ascending: false });
+        data = fallback.data;
+        error = fallback.error;
+      }
+
+      if (error) {
+        productsCache = applyTrialState(readLocalProducts());
         return productsCache;
       }
-      productsCache = data || [];
+      productsCache = applyTrialState(data || []);
       writeLocalProducts(productsCache);
       return productsCache;
     };
@@ -1334,20 +1595,22 @@
       }
       productsGrid.innerHTML = items.map(p => {
         const isAvailable = p.is_active !== false;
-        const { base, total } = calcGstBreakdown(p.price);
+        const trialOn = p.trial_enabled !== false;
         return `
           <article class="product-card ${isAvailable ? '' : 'is-coming-soon'}">
             <div>
               <div class="product-badge">${escapeHtml(p.category || 'Advisory')}</div>
               <h3>${escapeHtml(p.name)}</h3>
-              <div class="product-price">${fmtINR(base)} <span>${escapeHtml(p.billing_cycle || '')} + 18% GST (${fmtINR(total)})</span></div>
               <p class="product-desc">${escapeHtml(p.description || '')}</p>
             </div>
             <div>
-              <div class="product-upi-meta">UPI ID: <code>${escapeHtml(p.upi_id || '')}</code></div>
+              <div class="product-upi-meta">Billing: <strong>${escapeHtml(p.billing_cycle || 'one-time')}</strong> · Pricing shown at Subscribe</div>
               ${
                 isAvailable
-                  ? `<button type="button" class="btn-pay-upi" data-subscribe-product="${escapeHtml(p.id)}">Subscribe</button>`
+                  ? `<div class="product-actions-stack">
+                      <button type="button" class="btn-pay-upi" data-subscribe-product="${escapeHtml(p.id)}">Subscribe</button>
+                      ${trialOn ? `<button type="button" class="btn-free-trial" data-trial-product="${escapeHtml(p.id)}">3 Days Free Trial</button>` : ''}
+                    </div>`
                   : `<button type="button" class="btn-coming-soon" disabled aria-disabled="true">Coming Soon</button>`
               }
             </div>
@@ -1365,6 +1628,81 @@
     const checkoutError = document.getElementById('checkout-error');
     const gpsInput = document.getElementById('chk-gps');
     const gpsStatus = document.getElementById('chk-gps-status');
+
+    // Trial Modal logic
+    const trialModal = document.getElementById('trial-request-modal');
+    const trialModalClose = document.getElementById('trial-modal-close');
+    const trialForm = document.getElementById('trial-request-form');
+    const trialError = document.getElementById('trial-error');
+    const trialSubmitBtn = document.getElementById('trial-submit-btn');
+    const trialBanner = document.getElementById('trial-confirmed-banner');
+
+    const openTrialModal = (product) => {
+      activeTrialProduct = product;
+      document.getElementById('trial-modal-title').textContent = `3 Days Free Trial · ${product.name}`;
+      trialError.textContent = '';
+      trialForm.reset();
+      trialForm.style.display = 'block';
+      trialSubmitBtn.disabled = false;
+      trialSubmitBtn.textContent = 'Request 3 Days Free Trial';
+      trialBanner.style.display = 'none';
+      trialModal?.classList.add('open');
+    };
+
+    trialModalClose?.addEventListener('click', () => trialModal?.classList.remove('open'));
+    trialModal?.addEventListener('click', (e) => { if (e.target === trialModal) trialModal.classList.remove('open'); });
+
+    trialForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeTrialProduct) return;
+      const fullName = document.getElementById('trial-name').value.trim();
+      const email = document.getElementById('trial-email').value.trim();
+      const mobile = document.getElementById('trial-mobile').value.trim();
+      if (!fullName || !email || !mobile) {
+        trialError.textContent = 'Please enter your name, email address, and mobile number.';
+        return;
+      }
+      trialError.textContent = '';
+      trialSubmitBtn.disabled = true;
+      trialSubmitBtn.textContent = 'Submitting Trial Request...';
+
+      const orderId = generateOrderId();
+      const trialPayload = {
+        order_id: orderId,
+        product_id: String(activeTrialProduct.id),
+        product_name: `${activeTrialProduct.name} (3-Day Free Trial)`,
+        customer_name: fullName,
+        customer_email: email,
+        mobile_number: mobile,
+        address: '3-Day Free Trial Request',
+        gps_coordinates: 'N/A',
+        base_amount: 0,
+        gst_amount: 0,
+        total_amount: 0,
+        upi_id: activeTrialProduct.upi_id || '',
+        status: 'TRIAL_REQUESTED',
+        created_at: new Date().toISOString()
+      };
+
+      const { error } = await supabase.from('orders').insert(trialPayload);
+      if (error) {
+        ordersCache = [trialPayload, ...ordersCache];
+        writeLocalOrders(ordersCache);
+      }
+
+      trialForm.style.display = 'none';
+      trialBanner.style.display = 'block';
+      trialBanner.innerHTML = `
+        <strong>3 Days Free Trial requested!</strong><br>
+        Reference ID: <code>${escapeHtml(orderId)}</code><br>
+        Product: <strong>${escapeHtml(activeTrialProduct.name)}</strong><br>
+        Our team will activate your trial credentials and share them on <strong>${escapeHtml(email)}</strong>.
+      `;
+
+      if (document.getElementById('admin-controls')?.style.display === 'block') {
+        loadAdminOrders();
+      }
+    });
 
     const autoCaptureGps = () => {
       if (!gpsInput || !gpsStatus) return;
@@ -1428,10 +1766,17 @@
     };
 
     productsGrid?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-subscribe-product]');
-      if (!btn) return;
-      const prod = productsCache.find(item => String(item.id) === String(btn.dataset.subscribeProduct));
-      if (prod && prod.is_active !== false) openCheckoutModal(prod);
+      const subBtn = e.target.closest('[data-subscribe-product]');
+      if (subBtn) {
+        const prod = productsCache.find(item => String(item.id) === String(subBtn.dataset.subscribeProduct));
+        if (prod && prod.is_active !== false) openCheckoutModal(prod);
+        return;
+      }
+      const trialBtn = e.target.closest('[data-trial-product]');
+      if (trialBtn) {
+        const prod = productsCache.find(item => String(item.id) === String(trialBtn.dataset.trialProduct));
+        if (prod && prod.is_active !== false && prod.trial_enabled !== false) openTrialModal(prod);
+      }
     });
 
     checkoutForm?.addEventListener('submit', async (e) => {
@@ -1630,7 +1975,7 @@
         const status = o.status || 'PENDING_PAYMENT';
         const pillClass = status === 'CONFIRMED'
           ? 'pill-active'
-          : status === 'REFUNDED'
+          : status === 'REFUNDED' || status === 'TRIAL_REQUESTED'
             ? 'pill-refunded'
             : status === 'PAYMENT_SUBMITTED'
               ? 'pill-revoked'
@@ -1872,6 +2217,8 @@
     const prodCancelEditBtn = document.getElementById('prod-cancel-edit-btn');
     const prodActiveCheckbox = document.getElementById('prod-active');
     const prodActiveLabel = document.getElementById('prod-active-label');
+    const prodTrialCheckbox = document.getElementById('prod-trial-enabled');
+    const prodTrialLabel = document.getElementById('prod-trial-label');
     const adminUpiPreview = document.getElementById('admin-upi-preview');
     const adminUpiQrImg = document.getElementById('admin-upi-qr-img');
     const adminUpiUriText = document.getElementById('admin-upi-uri-text');
@@ -1881,7 +2228,13 @@
         prodActiveLabel.textContent = prodActiveCheckbox.checked ? 'Active (Subscribe)' : 'Off (Coming Soon)';
       }
     };
+    const syncProdTrialLabel = () => {
+      if (prodTrialLabel && prodTrialCheckbox) {
+        prodTrialLabel.textContent = prodTrialCheckbox.checked ? '3-Day Trial On' : '3-Day Trial Off';
+      }
+    };
     prodActiveCheckbox?.addEventListener('change', syncProdActiveLabel);
+    prodTrialCheckbox?.addEventListener('change', syncProdTrialLabel);
 
     const updateAdminUpiPreview = () => {
       const upiId = document.getElementById('prod-upi-id')?.value.trim();
@@ -1904,16 +2257,17 @@
 
     const loadAdminProducts = async () => {
       if (!adminProductsTbody) return;
-      adminProductsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">Loading products...</td></tr>';
+      adminProductsTbody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">Loading products...</td></tr>';
       const list = await fetchProducts();
       renderPublicProducts(list);
 
       if (!list.length) {
-        adminProductsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">No products created yet.</td></tr>';
+        adminProductsTbody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No products created yet.</td></tr>';
         return;
       }
       adminProductsTbody.innerHTML = list.map(p => {
         const isOn = p.is_active !== false;
+        const trialOn = p.trial_enabled !== false;
         const { base, total } = calcGstBreakdown(p.price);
         return `
           <tr>
@@ -1921,6 +2275,13 @@
             <td>${escapeHtml(p.category || '')}</td>
             <td>${fmtINR(base)} <span style="color:#94a3b8;font-size:.74rem;">→ ${fmtINR(total)}</span></td>
             <td><code>${escapeHtml(p.upi_id || '')}</code></td>
+            <td>
+              <label class="switch-wrap">
+                <input type="checkbox" class="switch-input" data-toggle-trial="${escapeHtml(p.id)}" ${trialOn ? 'checked' : ''} />
+                <span class="switch-slider"></span>
+                <span class="switch-label">${trialOn ? 'On' : 'Off'}</span>
+              </label>
+            </td>
             <td>
               <label class="switch-wrap">
                 <input type="checkbox" class="switch-input" data-toggle-prod="${escapeHtml(p.id)}" ${isOn ? 'checked' : ''} />
@@ -1944,7 +2305,9 @@
       prodSubmitBtn.textContent = 'Add Product';
       prodCancelEditBtn.style.display = 'none';
       prodActiveCheckbox.checked = true;
+      prodTrialCheckbox.checked = true;
       syncProdActiveLabel();
+      syncProdTrialLabel();
       adminUpiPreview.style.display = 'none';
     };
 
@@ -1961,7 +2324,8 @@
         billing_cycle: document.getElementById('prod-billing').value.trim() || 'one-time',
         upi_id: document.getElementById('prod-upi-id').value.trim(),
         description: document.getElementById('prod-desc').value.trim() || null,
-        is_active: prodActiveCheckbox.checked
+        is_active: prodActiveCheckbox.checked,
+        trial_enabled: prodTrialCheckbox.checked
       };
 
       if (!payload.upi_id.includes('@')) {
@@ -1970,7 +2334,13 @@
       }
 
       if (id) {
-        const { error } = await supabase.from('products_services').update(payload).eq('id', id);
+        writeTrialOverride(id, payload.trial_enabled);
+        let { error } = await supabase.from('products_services').update(payload).eq('id', id);
+        if (error) {
+          const { trial_enabled, ...withoutTrial } = payload;
+          const retry = await supabase.from('products_services').update(withoutTrial).eq('id', id);
+          error = retry.error;
+        }
         if (error) {
           productsCache = productsCache.map(item => String(item.id) === id ? { ...item, ...payload } : item);
           writeLocalProducts(productsCache);
@@ -1979,9 +2349,16 @@
           adminMsg.textContent = 'Product updated.';
         }
       } else {
-        const { error } = await supabase.from('products_services').insert(payload);
+        let { error } = await supabase.from('products_services').insert(payload);
         if (error) {
-          productsCache = [{ id: 'local-' + Date.now(), ...payload }, ...productsCache];
+          const { trial_enabled, ...withoutTrial } = payload;
+          const retry = await supabase.from('products_services').insert(withoutTrial);
+          error = retry.error;
+        }
+        if (error) {
+          const newId = 'local-' + Date.now();
+          writeTrialOverride(newId, payload.trial_enabled);
+          productsCache = [{ id: newId, ...payload }, ...productsCache];
           writeLocalProducts(productsCache);
           adminMsg.textContent = 'Product added locally (Supabase table pending).';
         } else {
@@ -1994,6 +2371,21 @@
     });
 
     adminProductsTbody?.addEventListener('change', async (e) => {
+      const trialToggle = e.target.closest('[data-toggle-trial]');
+      if (trialToggle) {
+        const id = trialToggle.dataset.toggleTrial;
+        const nextTrial = trialToggle.checked;
+        writeTrialOverride(id, nextTrial);
+        productsCache = productsCache.map(item => String(item.id) === String(id) ? { ...item, trial_enabled: nextTrial } : item);
+        writeLocalProducts(productsCache);
+        const { error } = await supabase.from('products_services').update({ trial_enabled: nextTrial }).eq('id', id);
+        adminMsg.textContent = nextTrial
+          ? (error ? '3-Day Free Trial enabled (saved locally; add trial_enabled column to sync).' : '3-Day Free Trial enabled.')
+          : (error ? '3-Day Free Trial disabled (saved locally; add trial_enabled column to sync).' : '3-Day Free Trial disabled.');
+        loadAdminProducts();
+        return;
+      }
+
       const toggle = e.target.closest('[data-toggle-prod]');
       if (!toggle) return;
       const id = toggle.dataset.toggleProd;
@@ -2024,7 +2416,9 @@
         document.getElementById('prod-upi-id').value = prod.upi_id || '';
         document.getElementById('prod-desc').value = prod.description || '';
         prodActiveCheckbox.checked = prod.is_active !== false;
+        prodTrialCheckbox.checked = prod.trial_enabled !== false;
         syncProdActiveLabel();
+        syncProdTrialLabel();
         prodSubmitBtn.textContent = 'Save Changes';
         prodCancelEditBtn.style.display = 'inline-block';
         updateAdminUpiPreview();
@@ -2142,7 +2536,7 @@
         </table>`;
     });
 
-    // 3. Single-file Admin Tab Mode (#admin, ?view=admin, or Ctrl+Shift+A)
+    // 3. Single-file Tab Mode: Admin (#admin) & Products (#products)
     const ADMIN_URL = `${location.pathname}#admin`;
     const openAdminTab = () => window.open(ADMIN_URL, '_blank', 'noopener');
 
@@ -2330,10 +2724,26 @@
         location.hash === '#admin' ||
         params.get('view') === 'admin' ||
         params.get('admin') === '1';
+      const isProductsView =
+        !isAdminView && (
+          location.hash === '#products' ||
+          location.hash === '#products-services' ||
+          params.get('view') === 'products'
+        );
+
       document.body.classList.toggle('admin-mode', isAdminView);
+      document.body.classList.toggle('products-mode', isProductsView);
+
       if (isAdminView) {
+        window.__stopMonteCarloBg?.();
         window.scrollTo(0, 0);
         syncAdminSession();
+      } else if (isProductsView) {
+        window.scrollTo(0, 0);
+        fetchProducts().then(renderPublicProducts);
+        window.__startMonteCarloBg?.();
+      } else {
+        window.__stopMonteCarloBg?.();
       }
     };
 
