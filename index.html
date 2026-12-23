@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quant-vest Capital | Quantitative Investment & Risk Management</title>
+  <title>Quant-vest Capital | Quantitative Investment Research & Risk Management</title>
   <meta name="description" content="Quant-vest Capital combines value investing, quantitative models and disciplined risk management for Indian equities.">
   
-  <!-- Matching Serif & Sans-Serif Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,746 +22,277 @@
       --white: #ffffff;
       --font-serif: 'Cinzel', serif;
       --font-sans: 'Inter', sans-serif;
+      --ivory:#f5f4ef;
+      --paper:#fbfbf8;
+      --ink:#101820;
+      --navy:#071522;
+      --navy2:#0d2233;
+      --steel:#607080;
+      --line:#d9ddd9;
+      --gold:#b89b5e;
+      --gold2:#d2bb83;
+      --cyan:#62c7d5;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--paper); color:var(--ink); font-family:Inter,Arial,sans-serif; line-height:1.6; overflow-x:hidden; }
+    h1,h2,h3,.brand-font { font-family:Cinzel,Georgia,serif; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    /* Single-file Admin Tab Mode (#admin or ?view=admin) */
+    body.admin-mode { background: var(--navy); }
+    body.admin-mode > :not(#hidden-admin-portal):not(script) { display: none !important; }
+    body.admin-mode #hidden-admin-portal { display: block; min-height: 100vh; padding: 3.5rem 5.5% 5rem; }
 
-    body {
-      color: var(--text-dark);
-      background-color: var(--white);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .brand-font {
-      font-family: var(--font-serif);
-    }
-
-    /* Header & Nav */
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 6%;
-      background: rgba(11, 21, 54, 0.95);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
+      display:flex; justify-content:space-between; align-items:center;
+      height:78px; padding:0 5.5%; background:rgba(7,21,34,.96);
+      backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.09);
+      position:sticky; top:0; z-index:1000; transition:background .35s, height .35s, box-shadow .35s;
     }
-
-    .logo-container {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .logo-img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 4px;
-    }
-
-    .logo-text {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.5px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-    }
-
-    nav a {
-      margin-left: 2rem;
-      text-decoration: none;
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent-cyan);
-    }
+    header.scrolled { height:66px; background:rgba(7,21,34,.985); box-shadow:0 8px 30px rgba(0,0,0,.22); }
+    .logo-container { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .logo-img { height:40px; width:auto; object-fit:contain; border-radius:4px; }
+    .logo-text { font-family:Cinzel,Georgia,serif; font-size:1.12rem; font-weight:700; color:var(--white); letter-spacing:1.3px; }
+    nav { display:flex; align-items:center; }
+    nav a { margin-left:2rem; text-decoration:none; font-size:.78rem; font-weight:500; text-transform:uppercase; letter-spacing:1.4px; color:#dce3e8; transition:all .3s; }
+    nav a:hover { color:var(--gold2); }
 
     .btn-cta {
-      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-      color: var(--primary-blue) !important;
-      padding: 0.65rem 1.6rem;
-      border-radius: 4px;
-      font-weight: 700;
-      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
-      transition: transform 0.3s, box-shadow 0.3s !important;
+      background:var(--gold); color:#071522!important; border-radius:2px;
+      padding:.7rem 1.35rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:1.1px; font-size:.72rem; text-decoration:none;
+      transition:transform .3s, background .3s;
     }
-
-    .btn-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
-    }
-
-    /* Flashy Hero Section */
-    .hero {
-      position: relative;
-      min-height: 90vh;
-      background: linear-gradient(135deg, rgba(11, 21, 54, 0.92) 0%, rgba(15, 23, 42, 0.85) 100%),
-                  url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 6%;
-      color: var(--white);
-      overflow: hidden;
-    }
-
-    /* Ambient Glow Effects */
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -20%;
-      left: -10%;
-      width: 50vw;
-      height: 50vw;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, rgba(0,0,0,0) 70%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      max-width: 900px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      padding: 0.4rem 1.2rem;
-      background: rgba(0, 242, 254, 0.1);
-      border: 1px solid rgba(0, 242, 254, 0.3);
-      border-radius: 20px;
-      color: var(--accent-cyan);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-size: 3.2rem;
-      line-height: 1.25;
-      color: var(--white);
-      margin-bottom: 1.5rem;
-      font-weight: 700;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: #cbd5e1;
-      max-width: 750px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.8;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
+    .btn-cta:hover { background:#d1b675; transform:translateY(-1px); }
     .btn-secondary {
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: var(--white);
-      padding: 0.65rem 1.6rem;
-      border-radius: 4px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s;
+      border:1px solid #6e7d88; color:var(--white); border-radius:2px;
+      padding:.72rem 1.35rem; font-weight:600; text-decoration:none;
+      text-transform:uppercase; letter-spacing:1px; font-size:.72rem; transition:all .3s;
+      background:transparent;
     }
+    .btn-secondary:hover { background:rgba(255,255,255,.07); border-color:#dce3e8; }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--white);
+    .market-ticker {
+      height:34px; overflow:hidden; background:#030b12; color:#91a3ad;
+      display:flex; align-items:center; border-bottom:1px solid rgba(255,255,255,.08);
+      font:600 .61rem Inter,Arial,sans-serif; letter-spacing:1px; text-transform:uppercase;
     }
+    .ticker-track { display:flex; gap:3.4rem; white-space:nowrap; animation:ticker 28s linear infinite; }
+    .ticker-track b { color:#d6bf87; font-weight:600; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-    /* Common Layout Sections */
-    section {
-      padding: 5rem 6%;
+    .hero {
+      position:relative; min-height:calc(100vh - 78px); background:#06131f;
+      display:flex; justify-content:flex-start; align-items:center; padding:8rem 8%;
+      color:var(--white); overflow:hidden; isolation:isolate;
     }
+    .hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.18; filter:grayscale(1) contrast(1.3); mix-blend-mode:screen; z-index:-3; }
+    .hero::before { content:''; position:absolute; width:70vw; height:70vw; top:-45%; left:-25%; background:radial-gradient(circle,rgba(98,199,213,.12),transparent 66%); pointer-events:none; }
+    .hero::after { content:''; position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,rgba(4,15,25,.97) 0%,rgba(4,15,25,.79) 47%,rgba(4,15,25,.35) 100%); }
+    .hero-content { max-width:920px; text-align:left; position:relative; z-index:2; animation:heroIn 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-badge { display:inline-block; border-left:2px solid var(--gold); padding:.15rem 0 .15rem 1rem; color:#d6bf87; letter-spacing:2.2px; font-size:.68rem; text-transform:uppercase; font-weight:600; margin-bottom:1.5rem; }
+    .hero h1 { font-size:clamp(3.3rem,6.5vw,6.2rem); line-height:1.04; margin-bottom:1.5rem; letter-spacing:-1.5px; color:var(--white); }
+    .hero h1 span { color:#d2dce2; }
+    .hero p { margin:0 0 2.5rem; max-width:690px; font-size:1.04rem; color:#aebdc8; line-height:1.9; }
+    .hero-buttons { display:flex; justify-content:flex-start; gap:.9rem; flex-wrap:wrap; }
 
-    .section-title {
-      text-align: center;
-      font-size: 2.2rem;
-      margin-bottom: 1rem;
-      color: var(--primary-blue);
+    .institutional-strip {
+      display:flex; justify-content:center; gap:3rem; flex-wrap:wrap;
+      padding:1.05rem 7%; background:#0b1d2b; color:#9babb5;
+      border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08);
+      text-transform:uppercase; letter-spacing:1.5px; font-size:.61rem;
     }
+    .institutional-strip span::before { content:"◆"; color:var(--gold); margin-right:.55rem; font-size:.45rem; }
 
-    .section-subtitle {
-      text-align: center;
-      color: #475569;
-      max-width: 700px;
-      margin: 0 auto 3rem;
-      font-size: 1.05rem;
+    section { padding:6.5rem 7%; }
+    .section-title { text-align:center; font-size:2.45rem; letter-spacing:-.5px; color:var(--navy); position:relative; padding-bottom:1.15rem; margin-bottom:1rem; }
+    .section-title:after { content:""; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:42px; height:2px; background:var(--gold); }
+    .section-subtitle { text-align:center; max-width:700px; margin:0 auto 3rem; font-size:.9rem; letter-spacing:.3px; color:#687680; }
+
+    .reveal { opacity:0; transform:translateY(35px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    .strategy-section { background:linear-gradient(110deg,#06131f,#0c2233); padding-top:7rem; padding-bottom:7rem; }
+    .strategy-section .section-title { color:#f4f1e8; }
+    .strategy-section .section-subtitle { color:#9cabb5; }
+    .strategy-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.13); }
+    .strategy-card { background:rgba(255,255,255,.025); padding:2.5rem; min-height:290px; transition:.35s; }
+    .strategy-card:hover { background:rgba(255,255,255,.065); }
+    .strategy-icon { font-family:Georgia,serif; color:var(--gold2); font-size:1.5rem; margin-bottom:.8rem; }
+    .strategy-card h3 { color:#edf1f2; font-size:1.15rem; margin-bottom:.6rem; }
+    .strategy-card p { color:#9eafb9; font-size:.87rem; line-height:1.8; }
+    .strategy-card .meter { height:2px; background:#213442; margin-top:1.2rem; overflow:hidden; }
+    .strategy-card .meter span { display:block; height:100%; width:0; background:var(--gold2); transition:width 1.2s ease; }
+
+    .about-section { background:var(--ivory); }
+    .about-content { max-width:1080px; margin:0 auto; }
+    .about-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1px; background:#cfd4d1; border:1px solid #cfd4d1; margin-top:3rem; }
+    .about-card { background:var(--paper); padding:2.5rem; min-height:230px; position:relative; overflow:hidden; }
+    .about-card h3 { font-size:1.15rem; letter-spacing:.2px; margin-bottom:.6rem; color:var(--primary-blue); }
+    .about-card p { font-size:.9rem; color:#62707a; line-height:1.8; }
+
+    .stats-banner { background:var(--navy); padding:3.2rem 7%; display:flex; justify-content:space-around; text-align:center; flex-wrap:wrap; gap:2rem; position:relative; overflow:hidden; }
+    .stat { position:relative; z-index:1; min-width:180px; padding:0 3rem; border-right:1px solid rgba(255,255,255,.13); }
+    .stat:last-child { border-right:0; }
+    .stat h2 { font-family:Inter,Arial,sans-serif; font-size:2.25rem; font-weight:500; color:#e2c98f; letter-spacing:-1px; }
+    .stat p { text-transform:uppercase; font-size:.64rem; letter-spacing:1.8px; color:#9caeb9; }
+
+    #our-team { background:var(--paper); }
+    .team-content { max-width:950px; margin:0 auto; }
+    .team-description { font-size:.98rem; color:#53616b; margin-bottom:1.8rem; line-height:1.8; }
+    .team-highlights { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1px; background:#d3d8d5; border:1px solid #d3d8d5; margin-top:2.5rem; }
+    .highlight-card { background:#f5f6f3; padding:2.2rem; position:relative; overflow:hidden; transition:background .3s; }
+    .highlight-card:after { content:""; position:absolute; left:0; top:0; width:3px; height:0; background:var(--gold); transition:height .45s ease; }
+    .highlight-card:hover:after { height:100%; }
+    .highlight-card:hover { background:#fff; }
+    .highlight-card h3 { font-size:1.15rem; margin-bottom:.6rem; color:var(--primary-blue); }
+    .highlight-card p { font-size:.9rem; color:#62707a; line-height:1.8; }
+
+    .careers-section { background:var(--ivory); }
+    .careers-container { max-width:850px; margin:0 auto; background:#fff; padding:3.5rem; border-top:2px solid var(--gold); box-shadow:0 18px 45px rgba(8,20,30,.07); }
+    .careers-text { font-size:.95rem; color:#53616b; margin-bottom:1.5rem; line-height:1.8; }
+    .careers-email-box { border:1px solid #c8cec9; background:#f3f4f1; padding:1.2rem; display:inline-block; margin-top:1rem; font-weight:600; color:var(--primary-blue); font-size:.82rem; }
+
+    .portal-section { background:var(--ivory); }
+    .portal-card { max-width:980px; margin:0 auto; background:#fff; padding:2.5rem; border:1px solid var(--line); box-shadow:0 16px 40px rgba(7,21,34,.05); }
+    .portal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; align-items:end; }
+    .portal-card label { display:block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:var(--navy); margin-bottom:.4rem; }
+    .portal-card input, .portal-card select { width:100%; padding:.85rem; border:1px solid #cbd1ce; font-family:var(--font-sans); background:#fff; }
+    .portal-card input:focus, .portal-card select:focus { outline:none; border-color:var(--gold); }
+    .portal-status { margin-top:1.25rem; padding:.85rem 1rem; background:#f4f5f2; border-left:3px solid var(--gold); font-size:.9rem; color:#334155; }
+    .recs-table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:1.25rem; }
+    .recs-table th { background:var(--navy); color:#fff; padding:.75rem; text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:1px; }
+    .recs-table td { padding:.75rem; border-bottom:1px solid var(--line); }
+
+    /* Admin Section (rendered only in separate #admin / ?view=admin tab) */
+    .admin-section { display:none; background:var(--navy); color:#f5f4ef; }
+    .admin-topbar { max-width:1160px; margin:0 auto 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-bottom:1.2rem; border-bottom:1px solid rgba(255,255,255,.1); }
+    .admin-card { max-width:1160px; margin:0 auto; background:var(--navy2); padding:2.4rem; border:1px solid rgba(255,255,255,.14); }
+    .admin-card h3 { color:#e2c98f; font-size:1.15rem; margin-bottom:.9rem; }
+    .admin-card input, .admin-card select { width:100%; padding:.8rem; border:1px solid rgba(255,255,255,.18); background:#071522; color:#fff; font-family:var(--font-sans); }
+    .admin-output { margin:1.25rem 0; padding:1.1rem; background:#06111b; border-left:3px solid var(--gold); display:none; font-size:.9rem; }
+    .admin-table-wrap { overflow-x:auto; margin-top:1rem; }
+    .admin-table { width:100%; border-collapse:collapse; font-size:.84rem; color:#e2e8f0; }
+    .admin-table th { background:#06111b; color:#e2c98f; padding:.7rem; text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid rgba(255,255,255,.15); white-space:nowrap; }
+    .admin-table td { padding:.7rem; border-bottom:1px solid rgba(255,255,255,.1); vertical-align:middle; }
+    .admin-pill { display:inline-block; padding:.2rem .55rem; font-size:.7rem; font-weight:600; text-transform:uppercase; border-radius:2px; }
+    .pill-active { background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.4); }
+    .pill-expired { background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid rgba(239,68,68,.4); }
+    .pill-revoked { background:rgba(245,158,11,.18); color:#fcd34d; border:1px solid rgba(245,158,11,.4); }
+    .btn-mini { padding:.35rem .65rem; font-size:.7rem; font-weight:600; border:1px solid rgba(255,255,255,.25); background:#071522; color:#fff; cursor:pointer; margin-right:.3rem; margin-bottom:.25rem; text-transform:uppercase; letter-spacing:.6px; }
+    .btn-mini:hover { border-color:var(--gold2); color:var(--gold2); }
+    .btn-mini-confirm { background:#065f46; border-color:#10b981; color:#ecfdf5; }
+    .btn-mini-confirm:hover { background:#047857; color:#fff; }
+    .btn-mini-danger { border-color:rgba(239,68,68,.6); color:#fca5a5; }
+    .btn-mini-danger:hover { background:#7f1d1d; color:#fff; border-color:#ef4444; }
+    .admin-divider { border:0; border-top:1px solid rgba(255,255,255,.12); margin:2.2rem 0; }
+    .admin-header-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.8rem; margin-bottom:.6rem; }
+
+    /* Toggle Switch in Admin */
+    .switch-wrap { display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; user-select:none; }
+    .switch-input { position:absolute; opacity:0; width:0; height:0; }
+    .switch-slider {
+      position:relative; width:42px; height:22px; background:#334155;
+      border-radius:999px; transition:background .2s ease; flex-shrink:0;
     }
-
-    /* Section 1: About Us */
-    .about-section {
-      background: linear-gradient(135deg, var(--light-bg) 0%, #eef2f7 100%);
+    .switch-slider::after {
+      content:''; position:absolute; top:2px; left:2px; width:18px; height:18px;
+      border-radius:50%; background:#fff; transition:transform .2s ease;
     }
+    .switch-input:checked + .switch-slider { background:#10b981; }
+    .switch-input:checked + .switch-slider::after { transform:translateX(20px); }
+    .switch-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:#cbd5e1; }
 
-    .about-content {
-      max-width: 950px;
-      margin: 0 auto;
+    #contact-us { background:var(--paper); }
+    .contact-container { max-width:1000px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:3.5rem; }
+    .contact-info h3 { font-size:1.45rem; margin-bottom:1rem; color:var(--primary-blue); }
+    .contact-item { margin-bottom:1.4rem; }
+    .contact-item strong { display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:1.3px; color:#71808a; }
+    .contact-item p { font-size:.88rem; color:#53616b; }
+    .video-box { border-radius:0; box-shadow:0 25px 60px rgba(7,21,34,.14); border:1px solid #cbd1cf; overflow:hidden; background:#07102d; }
+    .video-box video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .contact-form .form-group { margin-bottom:1.2rem; }
+    .contact-form label { display:block; margin-bottom:.4rem; font-weight:600; font-size:.9rem; }
+    .contact-form input, .contact-form textarea, .contact-form select { width:100%; padding:1rem; border:1px solid #cbd1ce; font-family:var(--font-sans); outline:none; background:#fff; }
+    .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color:var(--gold); }
+    .btn-submit { width:100%; padding:1rem; background:var(--navy); color:var(--white); border:none; font-size:.72rem; font-weight:600; cursor:pointer; font-family:var(--font-sans); text-transform:uppercase; letter-spacing:1.4px; transition:background .3s; }
+    .btn-submit:hover { background:#173349; }
+
+    /* Products & Services Section */
+    .products-section { background: var(--paper); }
+    .products-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .product-card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 30px rgba(7,21,34,.05); }
+    .product-card.is-coming-soon { border-top-color: #94a3b8; opacity: .94; }
+    .product-badge { display: inline-block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--navy); background: #f3efe4; padding: .25rem .6rem; margin-bottom: .85rem; }
+    .product-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: .5rem; }
+    .product-price { font-size: 1.65rem; font-weight: 700; color: var(--primary-blue); margin: .6rem 0 1rem; font-family: var(--font-sans); }
+    .product-price span { font-size: .78rem; font-weight: 500; color: var(--steel); }
+    .product-desc { font-size: .9rem; color: #53616b; line-height: 1.75; margin-bottom: 1.4rem; }
+    .product-upi-meta { font-size: .75rem; color: var(--steel); margin-bottom: .9rem; word-break: break-all; }
+    .btn-pay-upi { width: 100%; padding: .85rem 1rem; background: var(--navy); color: #fff; border: 0; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; transition: background .25s; }
+    .btn-pay-upi:hover { background: #173349; }
+    .btn-coming-soon { width: 100%; padding: .85rem 1rem; background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; cursor: not-allowed; }
+
+    /* Checkout & UPI QR Payment Modal */
+    .upi-modal-backdrop { position: fixed; inset: 0; background: rgba(4,12,20,.78); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1.2rem; overflow-y: auto; }
+    .upi-modal-backdrop.open { display: flex; }
+    .upi-modal { background: #fff; color: var(--ink); max-width: 540px; width: 100%; border-top: 4px solid var(--gold); padding: 2rem; box-shadow: 0 24px 60px rgba(0,0,0,.35); position: relative; max-height: 92vh; overflow-y: auto; }
+    .upi-modal-close { position: absolute; top: .85rem; right: 1rem; background: none; border: 0; font-size: 1.4rem; cursor: pointer; color: var(--steel); }
+    .upi-modal h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: .35rem; }
+    .checkout-form .form-row { margin-bottom: .85rem; }
+    .checkout-form label { display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .9px; color: var(--navy); margin-bottom: .3rem; }
+    .checkout-form input, .checkout-form textarea { width: 100%; padding: .68rem .78rem; border: 1px solid #cbd1ce; font-family: var(--font-sans); font-size: .88rem; }
+    .checkout-form input:focus, .checkout-form textarea:focus { outline: none; border-color: var(--gold); }
+    .gps-row { display: flex; gap: .5rem; align-items: stretch; }
+    .gps-row input { flex: 1; }
+    .gst-summary { background: #f8fafc; border: 1px solid var(--line); padding: .85rem 1rem; margin: .85rem 0 1rem; font-size: .85rem; }
+    .gst-line { display: flex; justify-content: space-between; margin-bottom: .3rem; color: #334155; gap: .8rem; }
+    .gst-total { display: flex; justify-content: space-between; padding-top: .45rem; border-top: 1px solid #cbd5e1; font-weight: 700; color: var(--navy); font-size: .98rem; }
+    .upi-qr-box { display: flex; flex-direction: column; align-items: center; background: #f8f9fa; border: 1px solid var(--line); padding: 1.25rem; margin: 1.1rem 0; }
+    .upi-qr-box img { width: 220px; height: 220px; object-fit: contain; background: #fff; padding: 8px; border: 1px solid #e2e8f0; }
+    .upi-uri-box { font-size: .74rem; background: #f1f5f9; padding: .65rem .75rem; border-radius: 3px; word-break: break-all; color: #334155; margin-bottom: 1rem; }
+    .upi-modal-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .upi-modal-actions a, .upi-modal-actions button { flex: 1; text-align: center; padding: .75rem .9rem; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-radius: 2px; cursor: pointer; text-decoration: none; }
+    .upi-intent-btn { background: var(--gold); color: var(--navy); border: 0; }
+    .upi-copy-btn { background: var(--navy); color: #fff; border: 0; }
+    .checkout-error { color: #b91c1c; font-size: .8rem; margin-bottom: .65rem; min-height: 1.1em; }
+    .confirm-payment-box { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+    .payment-confirmed-banner { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: .85rem 1rem; border-radius: 3px; font-size: .86rem; margin-top: .75rem; }
+
+    /* Admin Products Form & Table */
+    .admin-card textarea { width: 100%; padding: .8rem; border: 1px solid rgba(255,255,255,.18); background: #071522; color: #fff; font-family: var(--font-sans); resize: vertical; }
+    .admin-card textarea:focus { outline: none; border-color: var(--gold); }
+    .admin-qr-preview { display: flex; align-items: center; gap: 1rem; background: #06111b; border: 1px solid rgba(255,255,255,.12); padding: .9rem 1rem; margin: .85rem 0 1rem; }
+    .admin-qr-preview img { width: 96px; height: 96px; background: #fff; padding: 4px; border-radius: 2px; }
+
+    footer { background:#06111b; color:var(--accent-grey); text-align:center; padding:3rem 7%; font-size:.85rem; border-top:1px solid rgba(255,255,255,.08); }
+    footer nav { justify-content:center; margin-bottom:1.2rem; }
+    footer nav a { color:var(--accent-grey); margin:0 1rem; font-size:.67rem; letter-spacing:1.4px; }
+    footer nav a:hover { color:var(--white); }
+
+    #cursorGlow { position:fixed; width:220px; height:220px; border-radius:50%; pointer-events:none; background:radial-gradient(circle,rgba(0,242,254,.09),transparent 65%); transform:translate(-50%,-50%); z-index:9999; opacity:0; }
+    .mobile-toggle { display:none; border:0; background:none; color:#fff; font-size:1.6rem; cursor:pointer; }
+
+    @keyframes heroIn { from{opacity:0; transform:translateY(25px) scale(.98)} to{opacity:1;transform:none} }
+    @media(max-width:800px){
+      .mobile-toggle { display:block; }
+      header { height:68px; }
+      header nav { position:absolute; left:4%; right:4%; top:100%; display:none; flex-direction:column; align-items:stretch; padding:1rem; background:#0b1536; border-radius:0 0 12px 12px; }
+      header nav.open { display:flex; }
+      nav a { margin:.6rem 0 !important; }
+      .hero { min-height:calc(100vh - 68px); padding:6rem 7%; }
+      .hero h1 { font-size:3rem; }
+      .hero p { font-size:.93rem; }
+      .strategy-grid { grid-template-columns:1fr; }
+      .stat { border-right:0; border-bottom:1px solid rgba(255,255,255,.12); padding:1rem 0; }
+      .stat:last-child { border-bottom:0; }
+      .institutional-strip { gap:1.1rem; font-size:.52rem; }
     }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .about-card {
-      background: var(--white);
-      padding: 2.2rem;
-      border-radius: 8px;
-      border-top: 4px solid var(--secondary-blue);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
-      transition: transform 0.3s;
-    }
-
-    .about-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .stats-banner {
-      background: linear-gradient(135deg, var(--primary-blue) 0%, #17244d 100%);
-      color: var(--white);
-      padding: 3.5rem 6%;
-      display: flex;
-      justify-content: space-around;
-      text-align: center;
-      flex-wrap: wrap;
-      gap: 2rem;
-      border-top: 1px solid rgba(0, 242, 254, 0.2);
-    }
-
-    .stat h2 {
-      font-size: 2.8rem;
-      color: var(--accent-cyan);
-    }
-
-    .stat p {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-      letter-spacing: 0.5px;
-    }
-
-    /* Section 2: Our Team */
-    .team-content {
-      max-width: 950px;
-      margin: 0 auto;
-    }
-
-    .team-description {
-      font-size: 1.05rem;
-      color: #334155;
-      margin-bottom: 1.8rem;
-      line-height: 1.8;
-    }
-
-    .team-highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-top: 2.5rem;
-    }
-
-    .highlight-card {
-      background: var(--light-bg);
-      border-radius: 8px;
-      padding: 2rem;
-      border-left: 4px solid var(--accent-blue);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-    }
-
-    .highlight-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.6rem;
-      color: var(--primary-blue);
-    }
-
-    /* Section 3: Careers */
-    .careers-section {
-      background: var(--light-bg);
-    }
-
-    .careers-container {
-      max-width: 850px;
-      margin: 0 auto;
-      background: var(--white);
-      padding: 3.5rem;
-      border-radius: 8px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-      border-top: 5px solid var(--primary-blue);
-    }
-
-    .careers-text {
-      font-size: 1.05rem;
-      color: #334155;
-      margin-bottom: 1.5rem;
-      line-height: 1.8;
-    }
-
-    .careers-email-box {
-      background: var(--light-bg);
-      padding: 1.2rem;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 1rem;
-      font-weight: 600;
-      color: var(--primary-blue);
-      border: 1px dashed var(--accent-blue);
-    }
-
-    /* Section 4: Contact Us */
-    .contact-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 3.5rem;
-    }
-
-    .contact-info h3 {
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
-      color: var(--primary-blue);
-    }
-
-    .contact-details {
-      margin-top: 1.5rem;
-    }
-
-    .contact-item {
-      margin-bottom: 1.4rem;
-    }
-
-    .contact-item strong {
-      display: block;
-      color: var(--primary-blue);
-      font-size: 0.95rem;
-    }
-
-    .contact-form .form-group {
-      margin-bottom: 1.2rem;
-    }
-
-    .contact-form label {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .contact-form input, 
-    .contact-form textarea,
-    .contact-form select {
-      width: 100%;
-      padding: 0.85rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-family: var(--font-sans);
-      outline: none;
-      transition: border-color 0.3s;
-    }
-
-    .contact-form input:focus, 
-    .contact-form textarea:focus,
-    .contact-form select:focus {
-      border-color: var(--accent-blue);
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 0.9rem;
-      background: var(--primary-blue);
-      color: var(--white);
-      border: none;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      transition: background 0.3s, transform 0.2s;
-    }
-
-    .btn-submit:hover {
-      background: var(--secondary-blue);
-      transform: translateY(-1px);
-    }
-
-    /* Footer */
-    footer {
-      background: #070d22;
-      color: var(--accent-grey);
-      text-align: center;
-      padding: 2.5rem 6%;
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-
-    footer nav {
-      justify-content: center;
-      margin-bottom: 1.2rem;
-    }
-
-    footer nav a {
-      color: var(--accent-grey);
-      margin: 0 1rem;
-    }
-
-    footer nav a:hover {
-      color: var(--white);
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.2rem;
-      }
-      .hero p {
-        font-size: 1rem;
-      }
-      header {
-        padding: 0.8rem 4%;
-      }
-      nav a {
-        margin-left: 1rem;
-        font-size: 0.85rem;
-      }
-    }
-  
-/* ===== Interactive / Motion Upgrade ===== */
-body { cursor: default; }
-header { transition: background .35s ease, padding .35s ease, box-shadow .35s ease; }
-header.scrolled { padding-top:.65rem; padding-bottom:.65rem; background:rgba(7,13,34,.97); box-shadow:0 10px 35px rgba(0,0,0,.28); }
-
-.hero { min-height: 92vh; isolation:isolate; }
-.hero-video {
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  opacity:.30; z-index:-3; filter:saturate(.75) contrast(1.1);
-}
-.hero::after {
-  content:""; position:absolute; inset:0; z-index:-2;
-  background:linear-gradient(180deg,rgba(5,11,30,.35),rgba(5,11,30,.88));
-}
-.hero-content { animation: heroIn 1.1s cubic-bezier(.2,.8,.2,1) both; }
-.hero-badge { animation:pulseGlow 2.8s ease-in-out infinite; }
-.hero h1 { text-shadow:0 8px 35px rgba(0,0,0,.35); }
-.hero-buttons a { position:relative; overflow:hidden; }
-.hero-buttons a::after {
-  content:""; position:absolute; width:20px; height:20px; border-radius:50%;
-  background:rgba(255,255,255,.35); transform:scale(0); opacity:0;
-  transition:transform .55s, opacity .55s; pointer-events:none;
-}
-.hero-buttons a:hover::after { transform:scale(12); opacity:1; }
-
-.reveal { opacity:0; transform:translateY(35px); transition:opacity .8s ease, transform .8s ease; }
-.reveal.visible { opacity:1; transform:none; }
-
-.about-card, .highlight-card, .careers-container {
-  position:relative; overflow:hidden;
-}
-.about-card::before, .highlight-card::before {
-  content:""; position:absolute; width:140px; height:140px; border-radius:50%;
-  right:-60px; top:-70px; background:rgba(0,242,254,.08);
-  transition:transform .45s ease;
-}
-.about-card:hover::before, .highlight-card:hover::before { transform:scale(2.2); }
-.about-card:hover, .highlight-card:hover {
-  transform:translateY(-10px) scale(1.015);
-  box-shadow:0 18px 45px rgba(11,21,54,.12);
-}
-
-.stats-banner { position:relative; overflow:hidden; }
-.stats-banner::before {
-  content:""; position:absolute; inset:-100px;
-  background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(0,242,254,.035) 41px 42px);
-  animation:moveGrid 18s linear infinite;
-}
-.stat { position:relative; z-index:1; min-width:180px; }
-.stat h2 { transition:transform .3s ease; }
-.stat:hover h2 { transform:scale(1.08); }
-
-.strategy-section { background:#07102d; color:#fff; }
-.strategy-section .section-title { color:#fff; }
-.strategy-section .section-subtitle { color:#b9c7dc; }
-.strategy-grid {
-  max-width:1100px; margin:0 auto; display:grid;
-  grid-template-columns:repeat(3,1fr); gap:1.4rem;
-}
-.strategy-card {
-  padding:2rem; border:1px solid rgba(255,255,255,.12); border-radius:14px;
-  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
-  backdrop-filter:blur(12px); transition:.35s; cursor:pointer;
-}
-.strategy-card:hover { transform:translateY(-8px); border-color:rgba(0,242,254,.55); }
-.strategy-icon { font-size:2rem; margin-bottom:.8rem; }
-.strategy-card p { color:#b9c7dc; }
-.strategy-card .meter { height:5px; background:#1b294e; border-radius:9px; margin-top:1.2rem; overflow:hidden; }
-.strategy-card .meter span { display:block; height:100%; width:0; background:linear-gradient(90deg,#00f2fe,#4facfe); transition:width 1.2s ease; }
-
-.video-section { background:linear-gradient(135deg,#f4f7fb,#eaf0f8); }
-.video-wrap {
-  max-width:1100px; margin:auto; display:grid; grid-template-columns:1.5fr 1fr;
-  gap:2rem; align-items:center;
-}
-.video-box {
-  position:relative; border-radius:18px; overflow:hidden; background:#07102d;
-  box-shadow:0 25px 60px rgba(7,13,34,.18);
-}
-.video-box video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
-.video-caption h3 { font-size:1.5rem; color:var(--primary-blue); margin-bottom:.7rem; }
-.video-caption p { color:#475569; margin-bottom:1rem; }
-.play-note { display:inline-flex; gap:.5rem; align-items:center; font-weight:700; color:#0b1536; }
-
-#cursorGlow {
-  position:fixed; width:220px; height:220px; border-radius:50%; pointer-events:none;
-  background:radial-gradient(circle,rgba(0,242,254,.09),transparent 65%);
-  transform:translate(-50%,-50%); z-index:9999; opacity:0;
-}
-.mobile-toggle { display:none; border:0; background:none; color:#fff; font-size:1.6rem; cursor:pointer; }
-
-@keyframes heroIn { from{opacity:0; transform:translateY(25px) scale(.98)} to{opacity:1;transform:none} }
-@keyframes pulseGlow { 0%,100%{box-shadow:0 0 0 rgba(0,242,254,0)} 50%{box-shadow:0 0 24px rgba(0,242,254,.2)} }
-@keyframes moveGrid { to{transform:translateX(120px)} }
-
-@media(max-width:800px) {
-  .mobile-toggle { display:block; }
-  header nav {
-    position:absolute; left:4%; right:4%; top:100%; display:none; flex-direction:column;
-    align-items:stretch; padding:1rem; background:#0b1536; border-radius:0 0 12px 12px;
-  }
-  header nav.open { display:flex; }
-  nav a { margin:.6rem 0 !important; }
-  .strategy-grid, .video-wrap { grid-template-columns:1fr; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .reveal { opacity:1; transform:none; }
-}
-
-  
-/* =========================================================
-   QUANT-VEST CAPITAL — INSTITUTIONAL PREMIUM SYSTEM
-   Inspired by the visual discipline of institutional finance,
-   without copying any third-party branding.
-   ========================================================= */
-:root{
-  --ivory:#f5f4ef;
-  --paper:#fbfbf8;
-  --ink:#101820;
-  --navy:#071522;
-  --navy2:#0d2233;
-  --steel:#607080;
-  --line:#d9ddd9;
-  --gold:#b89b5e;
-  --gold2:#d2bb83;
-  --cyan:#62c7d5;
-}
-body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
-h1,h2,h3,.brand-font{font-family:Cinzel,Georgia,serif}
-header{
-  height:78px;padding:0 5.5%;background:rgba(7,21,34,.96);
-  border-bottom:1px solid rgba(255,255,255,.09);box-shadow:none;
-}
-header.scrolled{height:66px;background:rgba(7,21,34,.985);box-shadow:0 8px 30px rgba(0,0,0,.22)}
-.logo-img{height:40px}
-.logo-text{font-family:Cinzel,Georgia,serif;font-size:1.12rem;letter-spacing:1.3px}
-nav a{font-size:.78rem;text-transform:uppercase;letter-spacing:1.4px;color:#dce3e8}
-nav a:hover{color:var(--gold2)}
-.btn-cta{
-  background:var(--gold);color:#071522!important;border-radius:2px;
-  padding:.7rem 1.35rem;box-shadow:none;text-transform:uppercase;
-  letter-spacing:1.1px;font-size:.72rem
-}
-.btn-cta:hover{background:#d1b675;transform:translateY(-1px);box-shadow:0 8px 22px rgba(184,155,94,.18)}
-
-.hero{
-  min-height:calc(100vh - 78px);background:#06131f;
-  justify-content:flex-start;padding:8rem 8%;align-items:center
-}
-.hero-video{opacity:.18;filter:grayscale(1) contrast(1.3);mix-blend-mode:screen}
-.hero::before{
-  width:70vw;height:70vw;top:-45%;left:-25%;
-  background:radial-gradient(circle,rgba(98,199,213,.12),transparent 66%);
-}
-.hero::after{background:linear-gradient(90deg,rgba(4,15,25,.97) 0%,rgba(4,15,25,.79) 47%,rgba(4,15,25,.35) 100%)}
-.hero-content{max-width:920px;text-align:left}
-.hero-badge{
-  border:0;border-left:2px solid var(--gold);border-radius:0;
-  padding:.15rem 0 .15rem 1rem;background:none;color:#d6bf87;
-  letter-spacing:2.2px;font-size:.68rem
-}
-.hero h1{
-  font-size:clamp(3.3rem,6.5vw,6.2rem);line-height:1.04;
-  margin-bottom:1.5rem;letter-spacing:-1.5px
-}
-.hero h1 span{
-  background:none;-webkit-text-fill-color:initial;color:#d2dce2
-}
-.hero p{
-  margin:0 0 2.5rem;max-width:690px;font-size:1.04rem;
-  color:#aebdc8;line-height:1.9
-}
-.hero-buttons{justify-content:flex-start;gap:.9rem}
-.btn-secondary{border-color:#6e7d88;border-radius:2px;padding:.72rem 1.35rem;text-transform:uppercase;letter-spacing:1px;font-size:.72rem}
-.btn-secondary:hover{background:rgba(255,255,255,.07);border-color:#dce3e8}
-
-section{padding:6.5rem 7%}
-.section-title{
-  font-size:2.45rem;letter-spacing:-.5px;color:var(--navy);
-  position:relative;padding-bottom:1.15rem
-}
-.section-title:after{
-  content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-  width:42px;height:2px;background:var(--gold)
-}
-.section-subtitle{font-size:.9rem;letter-spacing:.3px;color:#687680}
-.about-section{background:var(--ivory)}
-.about-content{max-width:1080px}
-.about-content>p{font-size:1.03rem!important;color:#43515b!important}
-.about-grid{gap:1px;background:#cfd4d1;border:1px solid #cfd4d1}
-.about-card{
-  background:var(--paper);border:0;border-top:0;border-radius:0;
-  padding:2.5rem;box-shadow:none;min-height:230px
-}
-.about-card h3,.highlight-card h3{font-size:1.15rem;letter-spacing:.2px}
-.about-card p,.highlight-card p{font-size:.9rem;color:#62707a;line-height:1.8}
-
-.stats-banner{
-  background:var(--navy);padding:3.2rem 7%;border:0
-}
-.stat{padding:0 3rem;border-right:1px solid rgba(255,255,255,.13)}
-.stat:last-child{border-right:0}
-.stat h2{font-family:Inter,Arial,sans-serif;font-size:2.25rem;font-weight:500;color:#e2c98f;letter-spacing:-1px}
-.stat p{text-transform:uppercase;font-size:.64rem;letter-spacing:1.8px;color:#9caeb9}
-
-#our-team{background:var(--paper)}
-.team-description{font-size:.98rem;color:#53616b}
-.team-highlights{gap:1px;background:#d3d8d5;border:1px solid #d3d8d5}
-.highlight-card{border:0;border-left:0;border-radius:0;background:#f5f6f3;box-shadow:none;padding:2.2rem}
-.highlight-card:after{
-  content:"";position:absolute;left:0;top:0;width:3px;height:0;background:var(--gold);
-  transition:height .45s ease
-}
-.highlight-card:hover:after{height:100%}
-.highlight-card:hover{transform:none;box-shadow:none;background:#fff}
-
-.strategy-section{
-  background:linear-gradient(110deg,#06131f,#0c2233);
-  padding-top:7rem;padding-bottom:7rem
-}
-.strategy-section .section-title{color:#f4f1e8}
-.strategy-section .section-subtitle{color:#9cabb5}
-.strategy-section .section-title:after{background:var(--gold)}
-.strategy-grid{gap:1px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.13)}
-.strategy-card{
-  background:rgba(255,255,255,.025);border:0;border-radius:0;
-  padding:2.5rem;min-height:290px
-}
-.strategy-card:hover{transform:none;background:rgba(255,255,255,.065);border-color:transparent}
-.strategy-icon{font-family:Georgia,serif;color:var(--gold2);font-size:1.5rem}
-.strategy-card h3{color:#edf1f2;font-size:1.15rem}
-.strategy-card p{color:#9eafb9;font-size:.87rem;line-height:1.8}
-.strategy-card .meter{background:#213442;border-radius:0;height:2px}
-.strategy-card .meter span{background:var(--gold2)}
-
-.video-section{background:#eef0ed}
-.video-wrap{max-width:1120px}
-.video-box{border-radius:0;box-shadow:0 25px 60px rgba(7,21,34,.14);border:1px solid #cbd1cf}
-.video-caption h3{font-size:1.7rem}
-.video-caption p{font-size:.93rem;line-height:1.9}
-.play-note{font-size:.68rem;text-transform:uppercase;letter-spacing:1.4px;color:#67757e}
-
-.careers-section{background:var(--ivory)}
-.careers-container{
-  border-radius:0;border-top:2px solid var(--gold);background:#fff;
-  box-shadow:0 18px 45px rgba(8,20,30,.07)
-}
-.careers-text{font-size:.95rem;color:#53616b}
-.careers-email-box{border:1px solid #c8cec9;border-radius:0;background:#f3f4f1;font-size:.82rem}
-
-#contact-us{background:var(--paper)}
-.contact-info h3{font-size:1.45rem}
-.contact-item strong{font-size:.72rem;text-transform:uppercase;letter-spacing:1.3px;color:#71808a}
-.contact-item p{font-size:.88rem;color:#53616b}
-.contact-form input,.contact-form textarea,.contact-form select{
-  border-radius:0;background:#fff;border:1px solid #cbd1ce;padding:1rem
-}
-.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--gold)}
-.btn-submit{
-  background:var(--navy);border-radius:0;text-transform:uppercase;
-  letter-spacing:1.4px;font-size:.72rem;padding:1rem
-}
-.btn-submit:hover{background:#173349}
-
-footer{background:#06111b;border-top:1px solid rgba(255,255,255,.08);padding:3rem 7%}
-footer nav a{font-size:.67rem;letter-spacing:1.4px}
-
-.institutional-strip{
-  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;
-  padding:1.05rem 7%;background:#0b1d2b;color:#9babb5;
-  border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);
-  text-transform:uppercase;letter-spacing:1.5px;font-size:.61rem
-}
-.institutional-strip span::before{content:"◆";color:var(--gold);margin-right:.55rem;font-size:.45rem}
-
-.market-ticker{
-  height:34px;overflow:hidden;background:#030b12;color:#91a3ad;
-  display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);
-  font:600 .61rem Inter,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase
-}
-.ticker-track{display:flex;gap:3.4rem;white-space:nowrap;animation:ticker 28s linear infinite}
-.ticker-track b{color:#d6bf87;font-weight:600}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-@media(max-width:800px){
-  header{height:68px}
-  .hero{min-height:calc(100vh - 68px);padding:6rem 7%}
-  .hero h1{font-size:3rem}
-  .hero p{font-size:.93rem}
-  .stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding:1rem 0}
-  .stat:last-child{border-bottom:0}
-  .institutional-strip{gap:1.1rem;font-size:.52rem}
-}
-
-</style>
+  </style>
 </head>
 <body>
 
-  <!-- Sticky Header Nav -->
   <header>
     <a href="#" class="logo-container">
       <img src="LogoColorTextBelow.jpeg" alt="Quant-vest Capital Logo" class="logo-img" />
@@ -772,7 +302,9 @@ footer nav a{font-size:.67rem;letter-spacing:1.4px}
     <nav>
       <a href="#about-us">About Us</a>
       <a href="#our-team">Our Team</a>
+      <a href="#products-services">Products &amp; Services</a>
       <a href="#careers">Careers</a>
+      <a href="#client-portal">Client Login</a>
       <a href="#contact-us" class="btn-cta">Contact Us</a>
     </nav>
   </header>
@@ -792,23 +324,18 @@ footer nav a{font-size:.67rem;letter-spacing:1.4px}
     </div>
   </div>
 
-
-  <!-- Flashy Hero Section -->
   <section class="hero">
     <video class="hero-video" autoplay muted loop playsinline preload="auto"><source src="./quantvest_market_animation.mp4" type="video/mp4"></video>
     <div class="hero-content">
       <div class="hero-badge">Algorithmic Precision & Risk Management</div>
       <h1>Data-Driven Alpha.<br><span>Institutional Execution.</span></h1>
-      <p>Combining time-tested value investing principles with high-frequency quantitative models to outperform index benchmark performance while enforcing strict capital protection.</p>
+      <p>Research that combines time-tested value investing principles with high-frequency quantitative models to outperform index benchmark performance while enforcing strict capital protection.</p>
       <div class="hero-buttons">
-        <a href="#about-us" class="btn-cta">Explore Portfolio Strategy</a>
+        <a href="#client-portal" class="btn-cta">Subscriber Login</a>
         <a href="#contact-us" class="btn-secondary">Request Consultation</a>
       </div>
     </div>
   </section>
-
-
-
 
   <div class="institutional-strip">
     <span>Fundamental Research</span>
@@ -818,7 +345,7 @@ footer nav a{font-size:.67rem;letter-spacing:1.4px}
   </div>
 
   <section class="strategy-section reveal" id="strategy">
-    <h2 class="section-title">Our Investment Engine</h2>
+    <h2 class="section-title">Our Research Approach</h2>
     <p class="section-subtitle">The Three Pillars of our Investment Approach.</p>
     <div class="strategy-grid">
       <div class="strategy-card" data-meter="88">
@@ -842,16 +369,13 @@ footer nav a{font-size:.67rem;letter-spacing:1.4px}
     </div>
   </section>
 
-  <!-- PAGE 1: ABOUT US -->
   <section id="about-us" class="about-section reveal">
     <h2 class="section-title">About Us</h2>
-    <p class="section-subtitle">Quant-vest Investment & Portfolio Management</p>
-    
+    <p class="section-subtitle">Quant-vest Investment & Portfolio Research</p>
     <div class="about-content">
-      <p style="text-align: center; color: #334155; margin-bottom: 2rem; font-size: 1.15rem; line-height: 1.8;">
-        Quant-vest is a Portfolio Management Firm that focuses on generating returns by investing in a diversified portfolio of high quality publicly listed Indian companies using a combination of Value Investing Approach along with Advanced Mathematical Models. Company's primary goal is to generate returns that superceed Index Returns while ensuring a robust Risk Management framework to protect Capital.
+      <p style="text-align: center; color: #334155; margin-bottom: 2rem; font-size: 1.03rem; line-height: 1.8;">
+        Quant-vest is a Research Firm that provides advisory services with the aim to catalyse returns for investors on capital deployed in a diversified portfolio of high quality publicly listed Indian companies using a combination of Value Investing Approach along with Advanced Mathematical Models. Company's primary goal is to provide valuable research that aim to generate returns that supersede Index Returns while ensuring a robust Risk Management framework to protect Capital.
       </p>
-
       <div class="about-grid">
         <div class="about-card">
           <h3>Value Investing Approach</h3>
@@ -869,39 +393,25 @@ footer nav a{font-size:.67rem;letter-spacing:1.4px}
     </div>
   </section>
 
-  <!-- High Impact Stats Banner -->
   <div class="stats-banner">
-    <div class="stat">
-      <h2>Growing</h2>
-      <p>Assets Under Advisory</p>
-    </div>
-    <div class="stat">
-      <h2>15+ Years</h2>
-      <p>Bulge Bracket Banking Experience</p>
-    </div>
-    <div class="stat">
-      <h2>99%</h2>
-      <p>Client Retention Rate</p>
-    </div>
+    <div class="stat"><h2>Growing</h2><p>Investors Under Advisory</p></div>
+    <div class="stat"><h2>15+ Years</h2><p>Bulge Bracket Banking Experience</p></div>
+    <div class="stat"><h2>99%</h2><p>Client Retention Rate</p></div>
   </div>
 
-  <!-- PAGE 2: OUR TEAM -->
   <section id="our-team" class="reveal">
-    <h2 class="section-title">Our Team</h2>
+    <h2 class="section-title">OUR PRINCIPAL OFFICER</h2>
     <p class="section-subtitle">Global Finance Professionals with Deep Expertise in Financial Risk Management</p>
-
     <div class="team-content">
-        
-   
-
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <img src="Gemini_Generated_Image_1gs63g1gs63g1gs6.png" alt="Quant-vest Capital Team" style="max-width: 100%; width: 320px; border-radius: 4px; box-shadow: 0 15px 35px rgba(7,21,34,0.1); border-bottom: 3px solid var(--gold);">
+      </div>
       <p class="team-description">
-        We are a team of Global Finance Professionals with Expertise in the area of Financial Risk Management. Our Founders have over a decade of experience in the Finance Industry, having worked for Bulge Bracket Global Investment Banks like HSBC, Credit Suisse, RBS, and large Government-Owned Indian Banks. The team of experts are certified in the area of Risk Management and hold degrees in Finance, Engineering, and Risk Management. Our team also holds advanced Global Risk certifications like CQF from London.
+        Mr Vikram Gulati (Our Principal Officer) is a Finance Professional with Expertise in the area of Financial Risk Management. Our Founders have over a decade of experience in the Finance Industry, having worked for Bulge Bracket Global Investment Banks like HSBC, Credit Suisse, RBS, and large Government-Owned Indian Banks. The team of experts are certified in the area of Risk Management and hold degrees in Finance, Engineering, and Risk Management. He holds advanced Global Risk certifications like Certificate in Quantitative Finance from Fitch London. In his earlier carrier he worked as Chief Risk Officer and Head of Risk Management in leading Scheduled Commercial Banks & NBFCs.
       </p>
-
       <p class="team-description">
-        The objective of the team is to generate Returns by investing in Financial Markets that superseed Index based on a Hybrid approach which incorporates traits of not only Value Investing but also leverages state-of-the-art cutting-edge Quantitative Models. Quantitative Models help in generation of superior returns than index returns while keeping Risk Management towards Capital Conservation as a Key Criterion.
+        His vision is to empower Investors with Quantitative Research & Advisory services with the Aim to Catalyse Returns from investing in Financial Markets that superseed Index Retuns based on Hybrid approach which incorporates traits of not only Value Investing but also leverages state-of-the-art cutting-edge Quantitative Models. Quantitative Models Aim to generate superior returns than index returns while keeping emphasis on Risk Management to ensure Capital Conservation.
       </p>
-
       <div class="team-highlights">
         <div class="highlight-card">
           <h3>Global Institutional Pedigree</h3>
@@ -919,221 +429,1474 @@ footer nav a{font-size:.67rem;letter-spacing:1.4px}
     </div>
   </section>
 
-  <!-- PAGE 3: CAREERS -->
+  <!-- PRODUCTS & SERVICES -->
+  <section id="products-services" class="products-section reveal">
+    <h2 class="section-title">Products &amp; Services</h2>
+    <p class="section-subtitle">Quantitative research subscriptions, indicators, and advisory plans with GST-inclusive UPI QR checkout.</p>
+    <div id="products-grid" class="products-grid">
+      <div class="product-card"><p class="product-desc">Loading offerings...</p></div>
+    </div>
+  </section>
+
   <section id="careers" class="careers-section reveal">
     <h2 class="section-title">Careers</h2>
-    <p class="section-subtitle">Shape the future of financial analytics and quantitative portfolio management.</p>
-
+    <p class="section-subtitle">Shape the future of Quantitative Research and Financial Analytics</p>
     <div class="careers-container">
-      <p class="careers-text">
-        We are looking for talented young Finance Professionals who are motivated enough to make a mark in the arena of High-End Financial Analytics and Portfolio Management. Individuals holding MBAs from Tier-1 MBA Colleges, or certifications in Risk like CQF, FRM, and PRM are invited to send their applications.
-      </p>
+      <p class="careers-text">We are looking for talented young Finance Professionals who are motivated enough to make a mark in the arena of Quantitative Research and Financial Analytics. Individuals holding MBAs from Tier-1 MBA Colleges, or certifications in Risk like CQF, FRM, and PRM are invited to send their applications.</p>
+      <p class="careers-text">Shortlisted candidates will be contacted for an interview.</p>
+      <div class="careers-email-box">Send Applications to: <span>careers@quantvest.in</span></div>
+    </div>
+  </section>
 
-      <p class="careers-text">
-        Shortlisted candidates will be contacted for an interview.
-      </p>
+  <!-- SUBSCRIBER LOGIN & STOCK RECOMMENDATIONS -->
+  <section id="client-portal" class="portal-section reveal">
+    <h2 class="section-title">Subscriber Research Portal</h2>
+    <p class="section-subtitle">Sign in with your Login ID and Password to view active stock recommendations during your subscription window.</p>
+    <div class="portal-card">
+      <form id="subscriber-login-form" class="portal-grid">
+        <div>
+          <label for="sub-login-id">Login ID</label>
+          <input id="sub-login-id" type="text" required placeholder="QV-XXXXXX" autocomplete="username" />
+        </div>
+        <div>
+          <label for="sub-password">Temporary Password</label>
+          <input id="sub-password" type="password" required placeholder="••••••••••••" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-submit">Unlock Recommendations</button>
+      </form>
+      <div id="subscriber-status" class="portal-status">Enter your active subscription credentials to load calls.</div>
+      <div id="subscriber-recs" style="overflow-x:auto;"></div>
+    </div>
+  </section>
 
-      <div class="careers-email-box">
-        Send Applications to: <span>careers@quantvest.in</span>
+  <!-- STANDALONE TAB ADMIN SECTION (#admin, ?view=admin, or Ctrl+Shift+A) -->
+  <section id="hidden-admin-portal" class="admin-section">
+    <div class="admin-topbar">
+      <div class="logo-container">
+        <img src="LogoColorTextBelow.jpeg" alt="Quant-vest Capital Logo" class="logo-img" />
+        <span class="logo-text brand-font">Quant-vest Capital · Admin Desk</span>
+      </div>
+      <a href="index.html" id="admin-back-home" class="btn-secondary">← Back to Homepage</a>
+    </div>
+
+    <h2 class="section-title" style="color:#f4f1e8;">Admin Desk (Restricted)</h2>
+    <p class="section-subtitle" style="color:#9eafb9;">Manage orders, active subscribers, extend or delete access, publish stock recommendations, and review Contact Us leads.</p>
+
+    <div class="admin-card">
+      <form id="admin-auth-form" style="display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem;">
+        <input id="admin-email" type="email" required placeholder="Admin Email" style="flex:1;min-width:200px;" />
+        <input id="admin-password" type="password" required placeholder="Admin Password" style="flex:1;min-width:200px;" />
+        <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Admin Sign In</button>
+        <button type="button" id="admin-logout-btn" class="btn-secondary" style="cursor:pointer;">Sign Out</button>
+      </form>
+
+      <div id="admin-controls" style="display:none;">
+
+        <!-- Order Queue -->
+        <div class="admin-header-row">
+          <h3 style="margin:0;">Order Queue (Payment Verification)</h3>
+          <button type="button" id="refresh-orders-btn" class="btn-mini">Refresh Orders</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Total (Incl. GST)</th>
+                <th>Payment Ref No</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <tr><td colspan="7" style="color:#94a3b8;">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider" />
+
+        <!-- 0. Products & Services CRUD + On/Off Toggle + UPI ID -->
+        <div class="admin-header-row">
+          <h3 style="margin:0;">Products &amp; Services Catalog (Add / Modify / Delete / On-Off &amp; UPI QR)</h3>
+          <button type="button" id="refresh-products-btn" class="btn-mini">Refresh Products</button>
+        </div>
+        <form id="product-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-bottom:.6rem;">
+          <input type="hidden" id="prod-id" />
+          <input id="prod-name" type="text" required placeholder="Product / Service Name" />
+          <select id="prod-category">
+            <option value="Research Subscription">Research Subscription</option>
+            <option value="Trading Indicator">Trading Indicator</option>
+            <option value="Advisory Plan">Advisory Plan</option>
+            <option value="Workshop / Report">Workshop / Report</option>
+          </select>
+          <input id="prod-price" type="number" min="0" step="0.01" required placeholder="Base Price (₹ INR, excl. 18% GST)" />
+          <input id="prod-billing" type="text" placeholder="Billing Cycle (e.g. / month, one-time)" />
+          <input id="prod-upi-id" type="text" required placeholder="Merchant UPI ID (e.g. quantvest@okicici)" style="grid-column:1/-1;" />
+          <textarea id="prod-desc" rows="2" placeholder="Short description & deliverables" style="grid-column:1/-1;"></textarea>
+          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
+            <button type="submit" id="prod-submit-btn" class="btn-cta" style="border:0;cursor:pointer;">Add Product</button>
+            <button type="button" id="prod-cancel-edit-btn" class="btn-secondary" style="display:none;cursor:pointer;">Cancel Edit</button>
+            <label class="switch-wrap" style="margin-left:auto;">
+              <input type="checkbox" id="prod-active" class="switch-input" checked />
+              <span class="switch-slider"></span>
+              <span class="switch-label" id="prod-active-label">Active (Subscribe)</span>
+            </label>
+          </div>
+        </form>
+        <div id="admin-upi-preview" class="admin-qr-preview" style="display:none;">
+          <img id="admin-upi-qr-img" alt="UPI QR Preview" />
+          <div style="font-size:.82rem;color:#cbd5e1;">
+            <strong style="color:var(--gold2);">Auto-Generated UPI QR Preview (Incl. 18% GST)</strong><br>
+            <span id="admin-upi-uri-text" style="word-break:break-all;color:#94a3b8;"></span>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Base + 18% GST</th>
+                <th>UPI ID</th>
+                <th>Storefront Switch</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody">
+              <tr><td colspan="6" style="color:#94a3b8;">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider" />
+
+        <!-- 1. Generate Pass -->
+        <h3>Generate Temporary Client Credentials</h3>
+        <form id="generate-pass-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem;">
+          <input id="pass-client-name" type="text" placeholder="Client Name" />
+          <input id="pass-days" type="number" min="1" max="365" value="30" required placeholder="Validity (days)" />
+          <select id="pass-tier">
+            <option value="standard">Standard Tier</option>
+            <option value="pro">Pro Tier</option>
+          </select>
+          <button type="submit" class="btn-cta" style="border:0;cursor:pointer;">Generate ID & Password</button>
+        </form>
+        <div id="generated-pass-output" class="admin-output"></div>
+
+        <hr class="admin-divider" />
+
+        <!-- 2. Active Users & Details + Extend / Delete -->
+        <div class="admin-header-row">
+          <h3 style="margin:0;">Active & Existing Users</h3>
+          <button type="button" id="refresh-users-btn" class="btn-mini">Refresh Users</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Client Name</th>
+                <th>Login ID</th>
+                <th>Tier</th>
+                <th>Valid Until (IST)</th>
+                <th>Status</th>
+                <th>Actions (Extend / Revoke / Delete)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody">
+              <tr><td colspan="6" style="color:#94a3b8;">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider" />
+
+        <!-- 3. Publish Stock Recommendation -->
+        <h3>Publish Stock Recommendation</h3>
+        <form id="publish-rec-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;">
+          <input id="rec-symbol" type="text" required placeholder="Symbol (e.g. HDFCBANK)" />
+          <select id="rec-action">
+            <option value="BUY">BUY</option>
+            <option value="ACCUMULATE">ACCUMULATE</option>
+            <option value="HOLD">HOLD</option>
+            <option value="EXIT">EXIT</option>
+          </select>
+          <select id="rec-tier">
+            <option value="standard">Standard Tier</option>
+            <option value="pro">Pro Tier</option>
+          </select>
+          <input id="rec-entry" type="text" placeholder="Entry Zone (₹)" />
+          <input id="rec-target" type="number" step="0.01" placeholder="Target (₹)" />
+          <input id="rec-sl" type="number" step="0.01" placeholder="Stop Loss (₹)" />
+          <input id="rec-horizon" type="text" placeholder="Horizon (3–6M)" />
+          <input id="rec-rationale" type="text" placeholder="Research thesis" style="grid-column:1/-1;" />
+          <button type="submit" class="btn-submit" style="grid-column:1/-1;background:var(--gold);color:var(--navy);">Publish Recommendation</button>
+        </form>
+
+        <hr class="admin-divider" />
+
+        <!-- 4. Published Recommendations List -->
+        <div class="admin-header-row">
+          <h3 style="margin:0;">Recommendations Published to Users</h3>
+          <button type="button" id="refresh-recs-btn" class="btn-mini">Refresh Calls</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Action</th>
+                <th>Tier</th>
+                <th>Entry / Target / SL</th>
+                <th>Horizon</th>
+                <th>Published (IST)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-recs-tbody">
+              <tr><td colspan="8" style="color:#94a3b8;">Loading recommendations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider" />
+
+        <!-- 5. Contact Us Leads -->
+        <div class="admin-header-row">
+          <h3 style="margin:0;">Leads (Contact Us Submissions)</h3>
+          <button type="button" id="refresh-leads-btn" class="btn-mini">Refresh Leads</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Received (IST)</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Inquiry Type</th>
+                <th>Message</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-leads-tbody">
+              <tr><td colspan="6" style="color:#94a3b8;">Loading leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="admin-msg" style="margin-top:1.25rem;color:var(--gold2);font-size:.9rem;"></div>
       </div>
     </div>
   </section>
 
-  <!-- PAGE 4: CONTACT US -->
   <section id="contact-us" class="reveal">
     <h2 class="section-title">Contact Us</h2>
-    <p class="section-subtitle">Connect with our institutional investment and quantitative advisory team.</p>
-
+    <p class="section-subtitle">Connect with our Team</p>
     <div class="contact-container">
       <div class="contact-info">
         <h3>Get in Touch</h3>
-        <p>Whether you are inquiring about our Portfolio Management Services or exploring career opportunities, our experts are available to guide you.</p>
-        
-        <!-- AI Assistant Video Block -->
+        <p>Whether you are inquiring about our Research Services to catalyse Portfolio Performance or exploring career opportunities, our experts are available to guide you.</p>
         <div class="video-box" style="margin: 2rem 0;">
-          <video width="100%" controls playsinline style="display: block;">
-            <source src="AI Assistant.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
+          <video width="100%" controls playsinline><source src="AI Assistant.mp4" type="video/mp4">Your browser does not support the video tag.</video>
         </div>
-
         <div class="contact-details">
-          <div class="contact-item">
-            <strong>Corporate Office</strong>
-            <p>Quant-vest Capital Advisory<br>Financial District, Mumbai / Delhi, India</p>
-          </div>
-          <div class="contact-item">
-            <strong>Direct Channels</strong>
-            <p>General: info@quantvest.in<br>Careers: careers@quantvest.in</p>
-          </div>
-          <div class="contact-item">
-            <strong>Business Hours</strong>
-            <p>Monday – Friday: 9:00 AM – 6:00 PM IST</p>
-          </div>
+          <div class="contact-item"><strong>Corporate Office</strong><p>Quant-vest Capital: Research & Advisory<br>Financial District, Mumbai / Delhi, India</p></div>
+          <div class="contact-item"><strong>Direct Channels</strong><p>General: info@quantvest.in<br>Careers: careers@quantvest.in</p></div>
+          <div class="contact-item"><strong>Business Hours</strong><p>Monday – Friday: 9:00 AM – 6:00 PM IST</p></div>
         </div>
       </div>
-
       <div class="contact-form">
-        <form onsubmit="event.preventDefault(); alert('Thank you. Your request has been sent to Quant-vest Capital.');">
-          <div class="form-group">
-            <label for="full-name">Full Name</label>
-            <input type="text" id="full-name" required placeholder="John Doe" />
-          </div>
-          <div class="form-group">
-            <label for="email-address">Email Address</label>
-            <input type="email" id="email-address" required placeholder="john@example.com" />
-          </div>
+        <form id="contact-inquiry-form">
+          <div class="form-group"><label for="full-name">Full Name</label><input type="text" id="full-name" required placeholder="John Doe" /></div>
+          <div class="form-group"><label for="email-address">Email Address</label><input type="email" id="email-address" required placeholder="john@example.com" /></div>
           <div class="form-group">
             <label for="subject">Inquiry Type</label>
             <select id="subject" required>
               <option value="">Select a category</option>
-              <option value="pms">Portfolio Management Services</option>
+              <option value="Indicators">Proprietary Trading Strategies & Indicators</option>
+              <option value="Research: Intraday/ Momentum Stocks">Research Reports</option>
               <option value="careers">Careers & Hiring</option>
               <option value="general">General Advisory</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="contact-message">Message</label>
-            <textarea id="contact-message" rows="4" required placeholder="How can our team assist you?"></textarea>
-          </div>
+          <div class="form-group"><label for="contact-message">Message</label><textarea id="contact-message" rows="4" required placeholder="How can our team assist you?"></textarea></div>
           <button type="submit" class="btn-submit">Submit Inquiry</button>
+          <div id="contact-status" style="margin-top:.85rem;font-size:.9rem;color:#334155;"></div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- CHECKOUT & UPI QR PAYMENT MODAL -->
+  <div id="upi-payment-modal" class="upi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="upi-modal-title">
+    <div class="upi-modal">
+      <button type="button" class="upi-modal-close" id="upi-modal-close" aria-label="Close">&times;</button>
+      <div class="product-badge" id="upi-modal-category">Subscription Checkout</div>
+      <h3 id="upi-modal-title">Checkout</h3>
+      <p style="font-size:.86rem;color:#53616b;" id="upi-modal-amount"></p>
+
+      <form id="checkout-details-form" class="checkout-form" style="margin-top:.9rem;">
+        <div class="form-row">
+          <label for="chk-name">Full Name *</label>
+          <input id="chk-name" type="text" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-row">
+          <label for="chk-mobile">Mobile Number *</label>
+          <input id="chk-mobile" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98XXXXXXXX" />
+        </div>
+        <div class="form-row">
+          <label for="chk-address">Billing / Delivery Address *</label>
+          <textarea id="chk-address" rows="2" required placeholder="House/Flat, Street, City, State, PIN"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="chk-gps">GPS Coordinates *</label>
+          <div class="gps-row">
+            <input id="chk-gps" type="text" readonly required placeholder="Auto-capturing GPS coordinates..." />
+          </div>
+          <small id="chk-gps-status" style="color:#64748b;font-size:.73rem;"></small>
+        </div>
+
+        <div class="gst-summary">
+          <div class="gst-line"><span>Course / Plan Fee (Base)</span><strong id="chk-base-fee">₹0.00</strong></div>
+          <div class="gst-line"><span>GST (18% Auto-Added)</span><strong id="chk-gst-fee">₹0.00</strong></div>
+          <div class="gst-total"><span>Total Payable (UPI QR)</span><span id="chk-total-fee">₹0.00</span></div>
+        </div>
+
+        <div class="checkout-error" id="checkout-error"></div>
+        <button type="submit" id="generate-qr-btn" class="btn-submit" style="background:var(--gold);color:var(--navy);">Create Order &amp; Generate UPI QR</button>
+      </form>
+
+      <div id="checkout-qr-section" style="display:none;">
+        <div class="gst-summary" id="checkout-customer-summary"></div>
+        <div class="upi-qr-box">
+          <img id="upi-qr-image" alt="UPI Payment QR Code" />
+          <small style="margin-top:.6rem;color:#475569;">Scan with GPay, PhonePe, Paytm, BHIM, or any UPI app (18% GST included)</small>
+        </div>
+        <div class="upi-uri-box">
+          <strong>UPI ID:</strong> <span id="upi-id-display"></span><br>
+          <strong>Intent URL:</strong> <span id="upi-uri-display"></span>
+        </div>
+        <div class="upi-modal-actions">
+          <a id="upi-intent-link" href="#" class="upi-intent-btn">Open UPI App</a>
+          <button type="button" id="upi-copy-btn" class="upi-copy-btn">Copy UPI ID</button>
+        </div>
+
+        <form id="payment-ref-form" class="confirm-payment-box checkout-form">
+          <div class="form-row">
+            <label for="payment-ref-no">Payment Ref No (UTR / Transaction ID) *</label>
+            <input id="payment-ref-no" type="text" required placeholder="Enter 12-digit UTR / UPI Ref No" />
+          </div>
+          <div class="checkout-error" id="payment-ref-error"></div>
+          <button type="submit" id="confirm-payment-btn" class="btn-submit">Confirm Payment Completion</button>
+          <div id="payment-confirmed-banner" class="payment-confirmed-banner" style="display:none;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <button class="mobile-toggle" aria-label="Open menu">☰</button>
     <nav>
       <a href="#about-us">About Us</a>
       <a href="#our-team">Our Team</a>
       <a href="#careers">Careers</a>
+      <a href="#client-portal">Client Login</a>
       <a href="#contact-us">Contact Us</a>
+      <a href="#admin" target="_blank" rel="noopener">Admin Desk</a>
     </nav>
     <p>&copy; 2026 Quant-vest Capital Advisory. All Rights Reserved.</p>
   </footer>
 
+  <script>
+    (() => {
+      const header = document.querySelector('header');
+      const toggle = document.querySelector('.mobile-toggle');
+      const nav = document.querySelector('header nav');
+      const glow = document.createElement('div');
+      glow.id = 'cursorGlow';
+      document.body.appendChild(glow);
 
-<script>
-(() => {
-  const header = document.querySelector('header');
-  const toggle = document.querySelector('.mobile-toggle');
-  const nav = document.querySelector('header nav');
-  const glow = document.createElement('div');
-  glow.id = 'cursorGlow';
-  document.body.appendChild(glow);
+      window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 30), {passive:true});
+      if (toggle) toggle.addEventListener('click', () => nav.classList.toggle('open'));
+      document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 30);
-  }, {passive:true});
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+        });
+      }, {threshold:.14});
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-  if (toggle) toggle.addEventListener('click', () => nav.classList.toggle('open'));
-  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+      document.querySelectorAll('.stat h2').forEach(el => {
+        const text = el.textContent.trim();
+        const match = text.match(/(\d+(?:\.\d+)?)/);
+        if (!match) return;
+        el.dataset.target = parseFloat(match[1]);
+        el.dataset.suffix = text.slice(match[0].length);
+        el.textContent = '0' + el.dataset.suffix;
+      });
+      const statObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          document.querySelectorAll('.stat h2[data-target]').forEach(el => {
+            if (el.dataset.done) return; el.dataset.done = '1';
+            const target = Number(el.dataset.target), suffix = el.dataset.suffix;
+            const start = performance.now(), duration = 1300;
+            const tick = now => {
+              const p = Math.min((now-start)/duration, 1);
+              el.textContent = Math.round(target * (1 - Math.pow(1-p, 3))) + suffix;
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+          statObserver.disconnect();
+        });
+      }, {threshold:.4});
+      const stats = document.querySelector('.stats-banner');
+      if (stats) statObserver.observe(stats);
 
-  // Scroll reveal
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
+      const meterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.querySelectorAll('.strategy-card').forEach(card => {
+            const span = card.querySelector('.meter span');
+            if (span) span.style.width = (card.dataset.meter || 85) + '%';
+          });
+          meterObserver.unobserve(entry.target);
+        });
+      }, {threshold:.25});
+      const strategy = document.querySelector('.strategy-grid');
+      if (strategy) meterObserver.observe(strategy);
+
+      if (window.matchMedia('(pointer:fine)').matches) {
+        window.addEventListener('mousemove', e => {
+          glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; glow.style.opacity = '.9';
+        }, {passive:true});
+      }
+      document.addEventListener('visibilitychange', () => {
+        document.querySelectorAll('video').forEach(v => {
+          if (document.hidden) v.pause();
+          else if (v.classList.contains('hero-video')) v.play().catch(() => {});
+        });
+      });
+    })();
+  </script>
+
+  <script id="quantvest-video-fix">
+    (function () {
+      function startVideos() {
+        document.querySelectorAll("video.hero-video").forEach(function (video) {
+          video.muted = true; video.setAttribute("muted", "");
+          video.playsInline = true; video.setAttribute("playsinline", "");
+          var p = video.play(); if (p && p.catch) p.catch(function () {});
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startVideos, {once:true});
+      else startVideos();
+      window.addEventListener("load", startVideos);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) startVideos(); });
+      document.addEventListener("click", startVideos, {once:true});
+    })();
+  </script>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://arhcaiuyckiswcfcfnqs.supabase.co';
+    const SUPABASE_REST_URL = 'https://arhcaiuyckiswcfcfnqs.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'sb_publishable_TcOgc-zrLPbUFyoYBLEwUw_iH4h25_3';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const GST_RATE = 0.18;
+
+    const escapeHtml = (str = '') =>
+      String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+    const fmtIST = (iso) =>
+      iso ? new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) : '-';
+
+    const fmtINR = (val) =>
+      `₹${Number(val || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    const calcGstBreakdown = (basePrice) => {
+      const base = Math.max(0, Number(basePrice || 0));
+      const gst = Number((base * GST_RATE).toFixed(2));
+      const total = Number((base + gst).toFixed(2));
+      return { base, gst, total };
+    };
+
+    const generateOrderId = () => {
+      const stamp = new Date().toISOString().slice(2, 10).replace(/-/g, '');
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const arr = new Uint8Array(6);
+      crypto.getRandomValues(arr);
+      const rand = Array.from(arr, b => chars[b % chars.length]).join('');
+      return `QV-ORD-${stamp}-${rand}`;
+    };
+
+    // Orders storage (Supabase table `orders` with localStorage fallback)
+    const ORDERS_STORAGE_KEY = 'qv_orders_v1';
+    const readLocalOrders = () => {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+    const writeLocalOrders = (list) => {
+      try { localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list)); } catch {}
+    };
+    let ordersCache = readLocalOrders();
+
+    // 0. Products & Services (Supabase table `products_services` with localStorage fallback)
+    const PRODUCTS_STORAGE_KEY = 'qv_products_services_v1';
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-quant-core',
+        name: 'Quant Core Equity Research',
+        category: 'Research Subscription',
+        price: 4999,
+        billing_cycle: 'per month',
+        upi_id: 'quantvest@okicici',
+        description: 'Curated Indian equity calls combining value screens, quantitative signals, and risk bands.',
+        is_active: true
+      },
+      {
+        id: 'prod-algo-suite',
+        name: 'Systematic Indicator Suite',
+        category: 'Trading Indicator',
+        price: 11999,
+        billing_cycle: 'quarterly',
+        upi_id: 'quantvest@okicici',
+        description: 'Volatility-adjusted momentum and drawdown alerts built for disciplined execution.',
+        is_active: true
+      }
+    ];
+
+    const buildUpiUri = ({ upiId, payeeName = 'Quant-vest Capital', amount, note }) => {
+      const cleanUpi = (upiId || '').trim();
+      const params = new URLSearchParams({
+        pa: cleanUpi,
+        pn: payeeName,
+        cu: 'INR'
+      });
+      if (Number(amount) > 0) params.set('am', Number(amount).toFixed(2));
+      if (note) params.set('tn', note.slice(0, 60));
+      return `upi://pay?${params.toString()}`;
+    };
+
+    const buildUpiQrUrl = (upiUri) =>
+      `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=${encodeURIComponent(upiUri)}`;
+
+    const readLocalProducts = () => {
+      try {
+        const raw = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+          return [...DEFAULT_PRODUCTS];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_PRODUCTS];
+      } catch {
+        return [...DEFAULT_PRODUCTS];
+      }
+    };
+
+    const writeLocalProducts = (list) => {
+      try { localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(list)); } catch {}
+    };
+
+    let productsCache = readLocalProducts();
+    let activeCheckoutProduct = null;
+    let activeOrder = null;
+
+    const fetchProducts = async () => {
+      const { data, error } = await supabase
+        .from('products_services')
+        .select('id, name, category, price, billing_cycle, upi_id, description, is_active, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        productsCache = readLocalProducts();
+        return productsCache;
+      }
+      productsCache = data || [];
+      writeLocalProducts(productsCache);
+      return productsCache;
+    };
+
+    const productsGrid = document.getElementById('products-grid');
+    const renderPublicProducts = (list) => {
+      if (!productsGrid) return;
+      const items = list || [];
+      if (!items.length) {
+        productsGrid.innerHTML = '<div class="product-card"><p class="product-desc">No products or services listed right now.</p></div>';
+        return;
+      }
+      productsGrid.innerHTML = items.map(p => {
+        const isAvailable = p.is_active !== false;
+        const { base, total } = calcGstBreakdown(p.price);
+        return `
+          <article class="product-card ${isAvailable ? '' : 'is-coming-soon'}">
+            <div>
+              <div class="product-badge">${escapeHtml(p.category || 'Advisory')}</div>
+              <h3>${escapeHtml(p.name)}</h3>
+              <div class="product-price">${fmtINR(base)} <span>${escapeHtml(p.billing_cycle || '')} + 18% GST (${fmtINR(total)})</span></div>
+              <p class="product-desc">${escapeHtml(p.description || '')}</p>
+            </div>
+            <div>
+              <div class="product-upi-meta">UPI ID: <code>${escapeHtml(p.upi_id || '')}</code></div>
+              ${
+                isAvailable
+                  ? `<button type="button" class="btn-pay-upi" data-subscribe-product="${escapeHtml(p.id)}">Subscribe</button>`
+                  : `<button type="button" class="btn-coming-soon" disabled aria-disabled="true">Coming Soon</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    // Checkout & UPI QR Modal logic
+    const upiModal = document.getElementById('upi-payment-modal');
+    const upiModalClose = document.getElementById('upi-modal-close');
+    const upiCopyBtn = document.getElementById('upi-copy-btn');
+    const checkoutForm = document.getElementById('checkout-details-form');
+    const checkoutQrSection = document.getElementById('checkout-qr-section');
+    const checkoutError = document.getElementById('checkout-error');
+    const gpsInput = document.getElementById('chk-gps');
+    const gpsStatus = document.getElementById('chk-gps-status');
+
+    const autoCaptureGps = () => {
+      if (!gpsInput || !gpsStatus) return;
+      if (!navigator.geolocation) {
+        gpsInput.readOnly = false;
+        gpsInput.placeholder = 'Enter Latitude, Longitude (e.g. 28.5921, 77.0460)';
+        gpsStatus.textContent = 'Geolocation unavailable. Enter coordinates manually.';
+        return;
+      }
+      gpsStatus.textContent = 'Auto-capturing GPS coordinates...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          gpsInput.value = `${lat}, ${lng}`;
+          gpsInput.readOnly = false;
+          gpsStatus.textContent = `Auto-captured (±${Math.round(pos.coords.accuracy)}m accuracy)`;
+        },
+        () => {
+          gpsInput.readOnly = false;
+          gpsInput.placeholder = 'Enter Latitude, Longitude (e.g. 28.5921, 77.0460)';
+          gpsStatus.textContent = 'Location permission denied or timed out. Enter coordinates manually.';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    };
+    const paymentRefForm = document.getElementById('payment-ref-form');
+    const paymentRefInput = document.getElementById('payment-ref-no');
+    const paymentRefError = document.getElementById('payment-ref-error');
+    const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+    const paymentConfirmedBanner = document.getElementById('payment-confirmed-banner');
+
+    const openCheckoutModal = (product) => {
+      activeCheckoutProduct = product;
+      activeOrder = null;
+      const { base, gst, total } = calcGstBreakdown(product.price);
+
+      document.getElementById('upi-modal-category').textContent = product.category || 'Subscription Checkout';
+      document.getElementById('upi-modal-title').textContent = product.name;
+      document.getElementById('upi-modal-amount').textContent =
+        `Billing Cycle: ${product.billing_cycle || 'one-time'} · 18% GST auto-applied on QR generation`;
+
+      document.getElementById('chk-base-fee').textContent = fmtINR(base);
+      document.getElementById('chk-gst-fee').textContent = fmtINR(gst);
+      document.getElementById('chk-total-fee').textContent = fmtINR(total);
+
+      checkoutError.textContent = '';
+      paymentRefError.textContent = '';
+      paymentRefForm.reset();
+      confirmPaymentBtn.disabled = false;
+      confirmPaymentBtn.textContent = 'Confirm Payment Completion';
+      paymentConfirmedBanner.style.display = 'none';
+      if (gpsInput) {
+        gpsInput.value = '';
+        gpsInput.readOnly = true;
+      }
+      checkoutForm.style.display = 'block';
+      checkoutQrSection.style.display = 'none';
+      upiModal?.classList.add('open');
+      autoCaptureGps();
+    };
+
+    productsGrid?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-subscribe-product]');
+      if (!btn) return;
+      const prod = productsCache.find(item => String(item.id) === String(btn.dataset.subscribeProduct));
+      if (prod && prod.is_active !== false) openCheckoutModal(prod);
+    });
+
+    checkoutForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeCheckoutProduct) return;
+
+      const fullName = document.getElementById('chk-name').value.trim();
+      const mobile = document.getElementById('chk-mobile').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+      const gps = document.getElementById('chk-gps').value.trim();
+
+      if (!fullName || !mobile || !address || !gps) {
+        checkoutError.textContent = 'Please complete name, mobile number, address, and GPS coordinates.';
+        return;
+      }
+      checkoutError.textContent = '';
+
+      const generateBtn = document.getElementById('generate-qr-btn');
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'Creating Order...';
+
+      const orderId = generateOrderId();
+      const { base, gst, total } = calcGstBreakdown(activeCheckoutProduct.price);
+
+      const orderPayload = {
+        order_id: orderId,
+        product_id: String(activeCheckoutProduct.id),
+        product_name: activeCheckoutProduct.name,
+        customer_name: fullName,
+        mobile_number: mobile,
+        address,
+        gps_coordinates: gps,
+        base_amount: base,
+        gst_amount: gst,
+        total_amount: total,
+        upi_id: activeCheckoutProduct.upi_id || '',
+        status: 'PENDING_PAYMENT',
+        created_at: new Date().toISOString()
+      };
+
+      let savedOrder = { ...orderPayload };
+      const { data: inserted, error: dbErr } = await supabase
+        .from('orders')
+        .insert(orderPayload)
+        .select()
+        .single();
+
+      if (!dbErr && inserted) {
+        savedOrder = inserted;
+      } else {
+        ordersCache = [savedOrder, ...ordersCache];
+        writeLocalOrders(ordersCache);
+      }
+
+      activeOrder = savedOrder;
+
+      const uri = buildUpiUri({
+        upiId: activeCheckoutProduct.upi_id,
+        amount: total,
+        note: `${orderId} - ${activeCheckoutProduct.name}`
+      });
+
+      document.getElementById('checkout-customer-summary').innerHTML = `
+        <div class="gst-line"><span>Order ID</span><code>${escapeHtml(orderId)}</code></div>
+        <div class="gst-line"><span>Subscriber</span><strong>${escapeHtml(fullName)} (${escapeHtml(mobile)})</strong></div>
+        <div class="gst-line"><span>Address</span><span>${escapeHtml(address)}</span></div>
+        <div class="gst-line"><span>GPS</span><code>${escapeHtml(gps)}</code></div>
+        <div class="gst-line"><span>Base Fee</span><span>${fmtINR(base)}</span></div>
+        <div class="gst-line"><span>GST (18%)</span><span>${fmtINR(gst)}</span></div>
+        <div class="gst-total"><span>QR Payable Amount</span><span>${fmtINR(total)}</span></div>
+      `;
+
+      document.getElementById('upi-qr-image').src = buildUpiQrUrl(uri);
+      document.getElementById('upi-id-display').textContent = activeCheckoutProduct.upi_id || '';
+      document.getElementById('upi-uri-display').textContent = uri;
+      document.getElementById('upi-intent-link').href = uri;
+      upiCopyBtn.dataset.upi = activeCheckoutProduct.upi_id || '';
+      upiCopyBtn.textContent = 'Copy UPI ID';
+
+      generateBtn.disabled = false;
+      generateBtn.textContent = 'Create Order & Generate UPI QR';
+      checkoutForm.style.display = 'none';
+      checkoutQrSection.style.display = 'block';
+
+      if (document.getElementById('admin-controls')?.style.display === 'block') {
+        loadAdminOrders();
       }
     });
-  }, {threshold:.14});
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-  // Animated stat counters
-  document.querySelectorAll('.stat h2').forEach(el => {
-    const text = el.textContent.trim();
-    const match = text.match(/(\d+(?:\.\d+)?)/);
-    if (!match) return;
-    const target = parseFloat(match[1]);
-    const suffix = text.slice(match[0].length);
-    el.dataset.target = target;
-    el.dataset.suffix = suffix;
-    el.textContent = '0' + suffix;
-  });
+    paymentRefForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeOrder) return;
+      const refNo = paymentRefInput.value.trim();
+      if (!refNo) {
+        paymentRefError.textContent = 'Please enter a valid Payment Ref No (UTR / Transaction ID).';
+        return;
+      }
+      paymentRefError.textContent = '';
+      confirmPaymentBtn.disabled = true;
+      confirmPaymentBtn.textContent = 'Submitting Reference...';
 
-  const statObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      document.querySelectorAll('.stat h2[data-target]').forEach(el => {
-        if (el.dataset.done) return;
-        el.dataset.done = '1';
-        const target = Number(el.dataset.target), suffix = el.dataset.suffix;
-        const start = performance.now(), duration = 1300;
-        const tick = now => {
-          const p = Math.min((now-start)/duration, 1);
-          const eased = 1 - Math.pow(1-p, 3);
-          el.textContent = Math.round(target*eased) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+      const updateFields = {
+        payment_ref_no: refNo,
+        status: 'PAYMENT_SUBMITTED',
+        payment_submitted_at: new Date().toISOString()
+      };
+
+      const matchCol = activeOrder.id ? 'id' : 'order_id';
+      const matchVal = activeOrder.id || activeOrder.order_id;
+      const { error } = await supabase.from('orders').update(updateFields).eq(matchCol, matchVal);
+
+      if (error) {
+        ordersCache = ordersCache.map(o => o.order_id === activeOrder.order_id ? { ...o, ...updateFields } : o);
+        writeLocalOrders(ordersCache);
+      }
+
+      activeOrder = { ...activeOrder, ...updateFields };
+      confirmPaymentBtn.textContent = 'Ref Submitted (Awaiting Admin)';
+      paymentConfirmedBanner.style.display = 'block';
+      paymentConfirmedBanner.innerHTML = `
+        <strong>Payment reference recorded!</strong><br>
+        Order ID: <code>${escapeHtml(activeOrder.order_id)}</code><br>
+        Payment Ref No: <code>${escapeHtml(refNo)}</code><br>
+        Status: <strong>Awaiting Admin Confirmation</strong>
+      `;
+
+      if (document.getElementById('admin-controls')?.style.display === 'block') {
+        loadAdminOrders();
+      }
+    });
+
+    upiModalClose?.addEventListener('click', () => upiModal?.classList.remove('open'));
+    upiModal?.addEventListener('click', (e) => { if (e.target === upiModal) upiModal.classList.remove('open'); });
+    upiCopyBtn?.addEventListener('click', async () => {
+      const val = upiCopyBtn.dataset.upi || '';
+      try { await navigator.clipboard.writeText(val); upiCopyBtn.textContent = 'Copied!'; }
+      catch { upiCopyBtn.textContent = val; }
+    });
+
+    // Admin Order Queue
+    const ordersTbody = document.getElementById('admin-orders-tbody');
+    const adminMsg = document.getElementById('admin-msg');
+
+    const fetchOrders = async () => {
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        return readLocalOrders();
+      }
+      const remote = data || [];
+      const localOnly = readLocalOrders().filter(lo => !remote.some(ro => ro.order_id === lo.order_id));
+      ordersCache = [...remote, ...localOnly];
+      writeLocalOrders(ordersCache);
+      return ordersCache;
+    };
+
+    const loadAdminOrders = async () => {
+      if (!ordersTbody) return;
+      ordersTbody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">Loading orders...</td></tr>';
+      const list = await fetchOrders();
+      if (!list.length) {
+        ordersTbody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No orders in queue yet.</td></tr>';
+        return;
+      }
+
+      ordersTbody.innerHTML = list.map(o => {
+        const status = o.status || 'PENDING_PAYMENT';
+        const pillClass = status === 'CONFIRMED'
+          ? 'pill-active'
+          : status === 'PAYMENT_SUBMITTED'
+            ? 'pill-revoked'
+            : 'pill-expired';
+        const canConfirm = status !== 'CONFIRMED';
+        return `
+          <tr>
+            <td><code>${escapeHtml(o.order_id)}</code><br><span style="color:#94a3b8;font-size:.73rem;">${fmtIST(o.created_at)}</span></td>
+            <td>
+              <strong>${escapeHtml(o.customer_name || '')}</strong><br>
+              <span style="color:#94a3b8;font-size:.76rem;">${escapeHtml(o.mobile_number || '')}</span><br>
+              ${(() => {
+                const rawGps = (o.gps_coordinates || '').trim();
+                const match = rawGps.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+                if (!match) return `<span style="color:#64748b;font-size:.72rem;">GPS: ${escapeHtml(rawGps || '-')}</span>`;
+                const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(`${match[1]},${match[2]}`)}`;
+                return `<a href="${mapsUrl}" target="_blank" rel="noopener" style="color:var(--gold2);font-size:.73rem;text-decoration:underline;">View on Google Maps (${escapeHtml(match[1])}, ${escapeHtml(match[2])})</a>`;
+              })()}
+            </td>
+            <td>${escapeHtml(o.product_name || '')}</td>
+            <td>${fmtINR(o.total_amount)}</td>
+            <td>${o.payment_ref_no ? `<code>${escapeHtml(o.payment_ref_no)}</code>` : '<span style="color:#94a3b8;">Pending</span>'}</td>
+            <td><span class="admin-pill ${pillClass}">${escapeHtml(status)}</span></td>
+            <td>
+              ${canConfirm
+                ? `<button type="button" class="btn-mini btn-mini-confirm" data-confirm-order="${escapeHtml(o.order_id)}">Confirm Payment</button>`
+                : '<span style="color:#6ee7b7;font-size:.74rem;">Confirmed</span>'
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    ordersTbody?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-confirm-order]');
+      if (!btn) return;
+      const orderId = btn.dataset.confirmOrder;
+      const patch = {
+        status: 'CONFIRMED',
+        confirmed_at: new Date().toISOString()
+      };
+      const { error } = await supabase.from('orders').update(patch).eq('order_id', orderId);
+      if (error) {
+        ordersCache = ordersCache.map(o => o.order_id === orderId ? { ...o, ...patch } : o);
+        writeLocalOrders(ordersCache);
+      }
+      adminMsg.textContent = `Payment confirmed for order ${orderId}.`;
+      loadAdminOrders();
+    });
+
+    document.getElementById('refresh-orders-btn')?.addEventListener('click', loadAdminOrders);
+
+    // Admin Products Form & Table
+    const adminProductsTbody = document.getElementById('admin-products-tbody');
+    const productForm = document.getElementById('product-form');
+    const prodIdInput = document.getElementById('prod-id');
+    const prodSubmitBtn = document.getElementById('prod-submit-btn');
+    const prodCancelEditBtn = document.getElementById('prod-cancel-edit-btn');
+    const prodActiveCheckbox = document.getElementById('prod-active');
+    const prodActiveLabel = document.getElementById('prod-active-label');
+    const adminUpiPreview = document.getElementById('admin-upi-preview');
+    const adminUpiQrImg = document.getElementById('admin-upi-qr-img');
+    const adminUpiUriText = document.getElementById('admin-upi-uri-text');
+
+    const syncProdActiveLabel = () => {
+      if (prodActiveLabel && prodActiveCheckbox) {
+        prodActiveLabel.textContent = prodActiveCheckbox.checked ? 'Active (Subscribe)' : 'Off (Coming Soon)';
+      }
+    };
+    prodActiveCheckbox?.addEventListener('change', syncProdActiveLabel);
+
+    const updateAdminUpiPreview = () => {
+      const upiId = document.getElementById('prod-upi-id')?.value.trim();
+      const name = document.getElementById('prod-name')?.value.trim() || 'Quant-vest Product';
+      const price = document.getElementById('prod-price')?.value;
+      if (!upiId || !upiId.includes('@')) {
+        if (adminUpiPreview) adminUpiPreview.style.display = 'none';
+        return;
+      }
+      const { total } = calcGstBreakdown(price);
+      const uri = buildUpiUri({ upiId, amount: total, note: `${name} (incl. 18% GST)` });
+      adminUpiQrImg.src = buildUpiQrUrl(uri);
+      adminUpiUriText.textContent = uri;
+      adminUpiPreview.style.display = 'flex';
+    };
+
+    ['prod-upi-id', 'prod-name', 'prod-price'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updateAdminUpiPreview);
+    });
+
+    const loadAdminProducts = async () => {
+      if (!adminProductsTbody) return;
+      adminProductsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">Loading products...</td></tr>';
+      const list = await fetchProducts();
+      renderPublicProducts(list);
+
+      if (!list.length) {
+        adminProductsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">No products created yet.</td></tr>';
+        return;
+      }
+      adminProductsTbody.innerHTML = list.map(p => {
+        const isOn = p.is_active !== false;
+        const { base, total } = calcGstBreakdown(p.price);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#94a3b8;font-size:.76rem;">${escapeHtml(p.description || '')}</span></td>
+            <td>${escapeHtml(p.category || '')}</td>
+            <td>${fmtINR(base)} <span style="color:#94a3b8;font-size:.74rem;">→ ${fmtINR(total)}</span></td>
+            <td><code>${escapeHtml(p.upi_id || '')}</code></td>
+            <td>
+              <label class="switch-wrap">
+                <input type="checkbox" class="switch-input" data-toggle-prod="${escapeHtml(p.id)}" ${isOn ? 'checked' : ''} />
+                <span class="switch-slider"></span>
+                <span class="switch-label">${isOn ? 'On' : 'Coming Soon'}</span>
+              </label>
+            </td>
+            <td>
+              <button type="button" class="btn-mini" data-preview-prod="${escapeHtml(p.id)}">Checkout QR</button>
+              <button type="button" class="btn-mini" data-edit-prod="${escapeHtml(p.id)}">Edit</button>
+              <button type="button" class="btn-mini btn-mini-danger" data-delete-prod="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name)}">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    const resetProductForm = () => {
+      productForm?.reset();
+      prodIdInput.value = '';
+      prodSubmitBtn.textContent = 'Add Product';
+      prodCancelEditBtn.style.display = 'none';
+      prodActiveCheckbox.checked = true;
+      syncProdActiveLabel();
+      adminUpiPreview.style.display = 'none';
+    };
+
+    prodCancelEditBtn?.addEventListener('click', resetProductForm);
+    document.getElementById('refresh-products-btn')?.addEventListener('click', loadAdminProducts);
+
+    productForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = prodIdInput.value.trim();
+      const payload = {
+        name: document.getElementById('prod-name').value.trim(),
+        category: document.getElementById('prod-category').value,
+        price: Number(document.getElementById('prod-price').value || 0),
+        billing_cycle: document.getElementById('prod-billing').value.trim() || 'one-time',
+        upi_id: document.getElementById('prod-upi-id').value.trim(),
+        description: document.getElementById('prod-desc').value.trim() || null,
+        is_active: prodActiveCheckbox.checked
+      };
+
+      if (!payload.upi_id.includes('@')) {
+        adminMsg.textContent = 'Please enter a valid UPI ID (e.g. merchant@bank).';
+        return;
+      }
+
+      if (id) {
+        const { error } = await supabase.from('products_services').update(payload).eq('id', id);
+        if (error) {
+          productsCache = productsCache.map(item => String(item.id) === id ? { ...item, ...payload } : item);
+          writeLocalProducts(productsCache);
+          adminMsg.textContent = 'Product updated locally (Supabase table pending).';
+        } else {
+          adminMsg.textContent = 'Product updated.';
+        }
+      } else {
+        const { error } = await supabase.from('products_services').insert(payload);
+        if (error) {
+          productsCache = [{ id: 'local-' + Date.now(), ...payload }, ...productsCache];
+          writeLocalProducts(productsCache);
+          adminMsg.textContent = 'Product added locally (Supabase table pending).';
+        } else {
+          adminMsg.textContent = 'Product added.';
+        }
+      }
+
+      resetProductForm();
+      loadAdminProducts();
+    });
+
+    adminProductsTbody?.addEventListener('change', async (e) => {
+      const toggle = e.target.closest('[data-toggle-prod]');
+      if (!toggle) return;
+      const id = toggle.dataset.toggleProd;
+      const nextActive = toggle.checked;
+      const { error } = await supabase.from('products_services').update({ is_active: nextActive }).eq('id', id);
+      if (error) {
+        productsCache = productsCache.map(item => String(item.id) === String(id) ? { ...item, is_active: nextActive } : item);
+        writeLocalProducts(productsCache);
+      }
+      adminMsg.textContent = nextActive ? 'Product enabled (Subscribe).' : 'Product switched Off (Coming Soon).';
+      loadAdminProducts();
+    });
+
+    adminProductsTbody?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.previewProd) {
+        const prod = productsCache.find(item => String(item.id) === String(btn.dataset.previewProd));
+        if (prod) openCheckoutModal(prod);
+      } else if (btn.dataset.editProd) {
+        const prod = productsCache.find(item => String(item.id) === String(btn.dataset.editProd));
+        if (!prod) return;
+        prodIdInput.value = prod.id;
+        document.getElementById('prod-name').value = prod.name || '';
+        document.getElementById('prod-category').value = prod.category || 'Research Subscription';
+        document.getElementById('prod-price').value = prod.price ?? '';
+        document.getElementById('prod-billing').value = prod.billing_cycle || '';
+        document.getElementById('prod-upi-id').value = prod.upi_id || '';
+        document.getElementById('prod-desc').value = prod.description || '';
+        prodActiveCheckbox.checked = prod.is_active !== false;
+        syncProdActiveLabel();
+        prodSubmitBtn.textContent = 'Save Changes';
+        prodCancelEditBtn.style.display = 'inline-block';
+        updateAdminUpiPreview();
+        productForm.scrollIntoView({ behavior: 'smooth' });
+      } else if (btn.dataset.deleteProd) {
+        if (!confirm(`Delete product "${btn.dataset.name}"?`)) return;
+        const id = btn.dataset.deleteProd;
+        const { error } = await supabase.from('products_services').delete().eq('id', id);
+        if (error) {
+          productsCache = productsCache.filter(item => String(item.id) !== id);
+          writeLocalProducts(productsCache);
+          adminMsg.textContent = 'Product removed locally (Supabase table pending).';
+        } else {
+          adminMsg.textContent = 'Product deleted.';
+        }
+        loadAdminProducts();
+      }
+    });
+
+    fetchProducts().then(renderPublicProducts);
+
+    // 1. Contact Us form -> Supabase REST endpoint
+    const contactForm = document.getElementById('contact-inquiry-form');
+    const contactStatus = document.getElementById('contact-status');
+    contactForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      contactStatus.textContent = 'Submitting inquiry...';
+      const payload = {
+        full_name: document.getElementById('full-name').value.trim(),
+        email: document.getElementById('email-address').value.trim(),
+        inquiry_type: document.getElementById('subject').value,
+        message: document.getElementById('contact-message').value.trim()
+      };
+      const res = await fetch(`${SUPABASE_REST_URL}contact_inquiries`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
       });
-      statObserver.disconnect();
+      if (!res.ok) {
+        contactStatus.textContent = 'Submission failed: ' + (await res.text() || res.statusText);
+        return;
+      }
+      contactForm.reset();
+      contactStatus.textContent = 'Thank you. Your inquiry has been recorded.';
+      if (document.getElementById('admin-controls')?.style.display === 'block') loadAdminLeads();
     });
-  }, {threshold:.4});
-  const stats = document.querySelector('.stats-banner');
-  if (stats) statObserver.observe(stats);
 
-  // Strategy meters animate when visible
-  const meterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.querySelectorAll('.strategy-card').forEach(card => {
-        const span = card.querySelector('.meter span');
-        if (span) span.style.width = (card.dataset.meter || 85) + '%';
+    // 2. Subscriber login
+    const subForm = document.getElementById('subscriber-login-form');
+    const subStatus = document.getElementById('subscriber-status');
+    const subRecs = document.getElementById('subscriber-recs');
+
+    subForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      subStatus.textContent = 'Verifying subscription...';
+      subRecs.innerHTML = '';
+
+      const { data, error } = await supabase.rpc('get_subscriber_recommendations', {
+        p_login_id: document.getElementById('sub-login-id').value.trim(),
+        p_password: document.getElementById('sub-password').value
       });
-      meterObserver.unobserve(entry.target);
+
+      if (error) {
+        subStatus.textContent = 'Invalid Login ID/password or subscription has expired.';
+        return;
+      }
+
+      const clientLabel = data[0]?.client_name ? ` for ${escapeHtml(data[0].client_name)}` : '';
+      subStatus.textContent = `Subscription active${clientLabel} · Valid until ${fmtIST(data[0]?.pass_expires_at)} IST`;
+
+      if (!data.length || !data[0].symbol) {
+        subRecs.innerHTML = '<p style="margin-top:1rem;">No active stock recommendations published yet.</p>';
+        return;
+      }
+
+      subRecs.innerHTML = `
+        <table class="recs-table">
+          <thead>
+            <tr><th>Stock</th><th>Action</th><th>Entry</th><th>Target (₹)</th><th>Stop Loss (₹)</th><th>Horizon</th><th>Rationale</th></tr>
+          </thead>
+          <tbody>
+            ${data.map(r => `
+              <tr>
+                <td><strong>${escapeHtml(r.symbol)}</strong> (${escapeHtml(r.exchange)})</td>
+                <td>${escapeHtml(r.action)}</td>
+                <td>${escapeHtml(r.entry_zone ?? '-')}</td>
+                <td>${r.target_price ?? '-'}</td>
+                <td>${r.stop_loss ?? '-'}</td>
+                <td>${escapeHtml(r.horizon ?? '-')}</td>
+                <td>${escapeHtml(r.rationale ?? '')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
     });
-  }, {threshold:.25});
-  const strategy = document.querySelector('.strategy-grid');
-  if (strategy) meterObserver.observe(strategy);
 
-  // Subtle cursor interaction on desktop
-  if (window.matchMedia('(pointer:fine)').matches) {
-    window.addEventListener('mousemove', e => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
-      glow.style.opacity = '.9';
-    }, {passive:true});
-  }
+    // 3. Single-file Admin Tab Mode (#admin, ?view=admin, or Ctrl+Shift+A)
+    const ADMIN_URL = `${location.pathname}#admin`;
+    const openAdminTab = () => window.open(ADMIN_URL, '_blank', 'noopener');
 
-  // Pause background videos when tab is hidden to reduce CPU/network use.
-  document.addEventListener('visibilitychange', () => {
-    document.querySelectorAll('video').forEach(v => {
-      if (document.hidden) v.pause();
-      else if (v.classList.contains('hero-video')) v.play().catch(() => {});
+    const adminControls = document.getElementById('admin-controls');
+    const usersTbody = document.getElementById('admin-users-tbody');
+    const recsTbody = document.getElementById('admin-recs-tbody');
+    const leadsTbody = document.getElementById('admin-leads-tbody');
+
+    const loadAdminUsers = async () => {
+      usersTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">Loading users...</td></tr>';
+      const { data, error } = await supabase
+        .from('subscriber_passes')
+        .select('id, login_id, client_name, tier, starts_at, expires_at, is_active, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        usersTbody.innerHTML = `<tr><td colspan="6" style="color:#fca5a5;">Error loading users: ${escapeHtml(error.message)}</td></tr>`;
+        return;
+      }
+      if (!data.length) {
+        usersTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">No subscriber passes created yet.</td></tr>';
+        return;
+      }
+
+      const now = Date.now();
+      usersTbody.innerHTML = data.map(u => {
+        const isExpired = new Date(u.expires_at).getTime() < now;
+        const statusHtml = !u.is_active
+          ? '<span class="admin-pill pill-revoked">Revoked</span>'
+          : isExpired
+            ? '<span class="admin-pill pill-expired">Expired</span>'
+            : '<span class="admin-pill pill-active">Active</span>';
+        return `
+          <tr>
+            <td>${escapeHtml(u.client_name || '—')}</td>
+            <td><code>${escapeHtml(u.login_id)}</code></td>
+            <td style="text-transform:uppercase;">${escapeHtml(u.tier)}</td>
+            <td>${fmtIST(u.expires_at)}</td>
+            <td>${statusHtml}</td>
+            <td>
+              <button class="btn-mini" data-extend-id="${u.id}" data-exp="${u.expires_at}">+30d</button>
+              <button class="btn-mini" data-extend-custom="${u.id}" data-exp="${u.expires_at}">Extend…</button>
+              <button class="btn-mini" data-toggle-user="${u.id}" data-active="${u.is_active}">${u.is_active ? 'Revoke' : 'Restore'}</button>
+              <button class="btn-mini btn-mini-danger" data-delete-user="${u.id}" data-login="${escapeHtml(u.login_id)}">Delete</button>
+            </td>
+          </tr>`;
+      }).join('');
+    };
+
+    const loadAdminRecs = async () => {
+      recsTbody.innerHTML = '<tr><td colspan="8" style="color:#94a3b8;">Loading recommendations...</td></tr>';
+      const { data, error } = await supabase
+        .from('stock_recommendations')
+        .select('id, symbol, exchange, action, tier, entry_zone, target_price, stop_loss, horizon, rationale, published_at, is_active')
+        .order('published_at', { ascending: false });
+
+      if (error) {
+        recsTbody.innerHTML = `<tr><td colspan="8" style="color:#fca5a5;">Error loading recommendations: ${escapeHtml(error.message)}</td></tr>`;
+        return;
+      }
+      if (!data.length) {
+        recsTbody.innerHTML = '<tr><td colspan="8" style="color:#94a3b8;">No recommendations published yet.</td></tr>';
+        return;
+      }
+
+      recsTbody.innerHTML = data.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.symbol)}</strong> (${escapeHtml(r.exchange)})</td>
+          <td>${escapeHtml(r.action)}</td>
+          <td style="text-transform:uppercase;">${escapeHtml(r.tier)}</td>
+          <td>${escapeHtml(r.entry_zone ?? '—')} / ₹${r.target_price ?? '—'} / ₹${r.stop_loss ?? '—'}</td>
+          <td>${escapeHtml(r.horizon ?? '—')}</td>
+          <td>${fmtIST(r.published_at)}</td>
+          <td><span class="admin-pill ${r.is_active ? 'pill-active' : 'pill-revoked'}">${r.is_active ? 'Live' : 'Hidden'}</span></td>
+          <td>
+            <button class="btn-mini" data-toggle-rec="${r.id}" data-active="${r.is_active}">${r.is_active ? 'Hide' : 'Show'}</button>
+            <button class="btn-mini btn-mini-danger" data-delete-rec="${r.id}" data-symbol="${escapeHtml(r.symbol)}">Delete</button>
+          </td>
+        </tr>`).join('');
+    };
+
+    const loadAdminLeads = async () => {
+      leadsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">Loading leads...</td></tr>';
+      const { data, error } = await supabase
+        .from('contact_inquiries')
+        .select('id, full_name, email, inquiry_type, message, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        leadsTbody.innerHTML = `<tr><td colspan="6" style="color:#fca5a5;">Error loading leads: ${escapeHtml(error.message)}</td></tr>`;
+        return;
+      }
+      if (!data.length) {
+        leadsTbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">No Contact Us leads recorded yet.</td></tr>';
+        return;
+      }
+
+      leadsTbody.innerHTML = data.map(l => `
+        <tr>
+          <td>${fmtIST(l.created_at)}</td>
+          <td><strong>${escapeHtml(l.full_name)}</strong></td>
+          <td><a href="mailto:${escapeHtml(l.email)}" style="color:var(--gold2);text-decoration:none;">${escapeHtml(l.email)}</a></td>
+          <td>${escapeHtml(l.inquiry_type)}</td>
+          <td style="max-width:340px;white-space:pre-wrap;">${escapeHtml(l.message)}</td>
+          <td>
+            <button class="btn-mini btn-mini-danger" data-delete-lead="${l.id}" data-name="${escapeHtml(l.full_name)}">Delete</button>
+          </td>
+        </tr>`).join('');
+    };
+
+    const extendUserPass = async (id, currentExpiresIso, extraDays) => {
+      const base = Math.max(Date.now(), new Date(currentExpiresIso).getTime());
+      const newExpiry = new Date(base + extraDays * 86400000).toISOString();
+      const { error } = await supabase
+        .from('subscriber_passes')
+        .update({ expires_at: newExpiry, is_active: true })
+        .eq('id', id);
+      adminMsg.textContent = error ? 'Extend failed: ' + error.message : `Access extended by ${extraDays} days (valid until ${fmtIST(newExpiry)} IST).`;
+      if (!error) loadAdminUsers();
+    };
+
+    usersTbody?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.extendId) {
+        await extendUserPass(btn.dataset.extendId, btn.dataset.exp, 30);
+      } else if (btn.dataset.extendCustom) {
+        const input = prompt('Enter number of days to extend access:', '15');
+        const days = parseInt(input, 10);
+        if (!days || days < 1) return;
+        await extendUserPass(btn.dataset.extendCustom, btn.dataset.exp, days);
+      } else if (btn.dataset.toggleUser) {
+        const nextActive = btn.dataset.active !== 'true';
+        const { error } = await supabase.from('subscriber_passes').update({ is_active: nextActive }).eq('id', btn.dataset.toggleUser);
+        adminMsg.textContent = error ? error.message : `User ${nextActive ? 'restored' : 'revoked'}.`;
+        if (!error) loadAdminUsers();
+      } else if (btn.dataset.deleteUser) {
+        if (!confirm(`Permanently delete user ${btn.dataset.login}?`)) return;
+        const { error } = await supabase.from('subscriber_passes').delete().eq('id', btn.dataset.deleteUser);
+        adminMsg.textContent = error ? error.message : `Deleted user ${btn.dataset.login}.`;
+        if (!error) loadAdminUsers();
+      }
     });
-  });
-})();
-</script>
 
-<script id="quantvest-video-fix">
-(function () {
-  function startVideos() {
-    document.querySelectorAll("video.hero-video").forEach(function (video) {
-      video.muted = true;
-      video.setAttribute("muted", "");
-      video.playsInline = true;
-      video.setAttribute("playsinline", "");
-      var promise = video.play();
-      if (promise && promise.catch) promise.catch(function () {});
+    recsTbody?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.toggleRec) {
+        const nextActive = btn.dataset.active !== 'true';
+        const { error } = await supabase.from('stock_recommendations').update({ is_active: nextActive }).eq('id', btn.dataset.toggleRec);
+        adminMsg.textContent = error ? error.message : `Recommendation ${nextActive ? 'shown to users' : 'hidden'}.`;
+        if (!error) loadAdminRecs();
+      } else if (btn.dataset.deleteRec) {
+        if (!confirm(`Delete recommendation for ${btn.dataset.symbol}?`)) return;
+        const { error } = await supabase.from('stock_recommendations').delete().eq('id', btn.dataset.deleteRec);
+        adminMsg.textContent = error ? error.message : `Deleted recommendation for ${btn.dataset.symbol}.`;
+        if (!error) loadAdminRecs();
+      }
     });
-  }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startVideos, {once:true});
-  } else {
-    startVideos();
-  }
-  window.addEventListener("load", startVideos);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) startVideos();
-  });
-  document.addEventListener("click", startVideos, {once:true});
-})();
-</script>
+    leadsTbody?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !btn.dataset.deleteLead) return;
+      if (!confirm(`Delete lead from ${btn.dataset.name}?`)) return;
+      const { error } = await supabase.from('contact_inquiries').delete().eq('id', btn.dataset.deleteLead);
+      adminMsg.textContent = error ? error.message : `Deleted lead from ${btn.dataset.name}.`;
+      if (!error) loadAdminLeads();
+    });
 
+    document.getElementById('refresh-users-btn')?.addEventListener('click', loadAdminUsers);
+    document.getElementById('refresh-recs-btn')?.addEventListener('click', loadAdminRecs);
+    document.getElementById('refresh-leads-btn')?.addEventListener('click', loadAdminLeads);
+
+    const syncAdminSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      adminControls.style.display = session ? 'block' : 'none';
+      if (session) {
+        await Promise.all([loadAdminOrders(), loadAdminProducts(), loadAdminUsers(), loadAdminRecs(), loadAdminLeads()]);
+      }
+    };
+
+    const syncViewMode = () => {
+      const params = new URLSearchParams(location.search);
+      const isAdminView =
+        location.hash === '#admin' ||
+        params.get('view') === 'admin' ||
+        params.get('admin') === '1';
+      document.body.classList.toggle('admin-mode', isAdminView);
+      if (isAdminView) {
+        window.scrollTo(0, 0);
+        syncAdminSession();
+      }
+    };
+
+    window.addEventListener('hashchange', syncViewMode);
+    syncViewMode();
+
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdminTab();
+      }
+    });
+
+    document.getElementById('admin-auth-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('admin-email').value.trim(),
+        password: document.getElementById('admin-password').value
+      });
+      adminMsg.textContent = error ? error.message : 'Admin authenticated.';
+      syncAdminSession();
+    });
+
+    document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      adminMsg.textContent = 'Signed out.';
+      syncAdminSession();
+    });
+
+    const randomCode = (len = 12) => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, b => chars[b % chars.length]).join('');
+    };
+
+    document.getElementById('generate-pass-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const loginId = 'QV-' + randomCode(6);
+      const tempPassword = randomCode(12);
+      const days = Number(document.getElementById('pass-days').value);
+      const clientName = document.getElementById('pass-client-name').value.trim();
+      const tier = document.getElementById('pass-tier').value;
+
+      const { data, error } = await supabase.rpc('create_subscriber_pass', {
+        p_login_id: loginId,
+        p_password: tempPassword,
+        p_client_name: clientName,
+        p_tier: tier,
+        p_duration_days: days
+      });
+
+      if (error) { adminMsg.textContent = error.message; return; }
+
+      const out = document.getElementById('generated-pass-output');
+      out.style.display = 'block';
+      out.innerHTML = `
+        <strong>Share once with client:</strong><br>
+        Login ID: <code>${escapeHtml(data[0].login_id)}</code><br>
+        Temporary Password: <code>${escapeHtml(tempPassword)}</code><br>
+        Valid Until: ${fmtIST(data[0].expires_at)} IST
+      `;
+      e.target.reset();
+      document.getElementById('pass-days').value = 30;
+      loadAdminUsers();
+    });
+
+    document.getElementById('publish-rec-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await supabase.from('stock_recommendations').insert({
+        symbol: document.getElementById('rec-symbol').value.trim().toUpperCase(),
+        action: document.getElementById('rec-action').value,
+        tier: document.getElementById('rec-tier').value,
+        entry_zone: document.getElementById('rec-entry').value.trim() || null,
+        target_price: document.getElementById('rec-target').value ? Number(document.getElementById('rec-target').value) : null,
+        stop_loss: document.getElementById('rec-sl').value ? Number(document.getElementById('rec-sl').value) : null,
+        horizon: document.getElementById('rec-horizon').value.trim() || null,
+        rationale: document.getElementById('rec-rationale').value.trim() || null
+      });
+      adminMsg.textContent = error ? error.message : 'Stock recommendation published.';
+      if (!error) { e.target.reset(); loadAdminRecs(); }
+    });
+  </script>
 </body>
 </html>
