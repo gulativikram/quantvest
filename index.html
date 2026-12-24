@@ -2018,14 +2018,22 @@
       if (delBtn) {
         const orderId = delBtn.dataset.deleteOrder;
         if (!confirm(`Delete order ${orderId} from the queue?`)) return;
+        const { data: deletedRows, error } = await supabase
+          .from('orders')
+          .delete()
+          .eq('order_id', orderId)
+          .select('order_id');
+        if (error || !deletedRows || deletedRows.length === 0) {
+          adminMsg.textContent =
+            `Supabase did NOT delete ${orderId} (blocked by RLS/policy or missing row). ` +
+            (error ? `Error: ${error.message}` : 'Check DELETE policy on public.orders.');
+          return;
+        }
         const deleted = Array.from(new Set([orderId, ...readDeletedOrders()]));
         writeDeletedOrders(deleted);
         ordersCache = ordersCache.filter(o => o.order_id !== orderId);
         writeLocalOrders(ordersCache);
-        const { error } = await supabase.from('orders').delete().eq('order_id', orderId);
-        adminMsg.textContent = error
-          ? `Order ${orderId} removed from queue locally (DB delete pending RLS/policy).`
-          : `Order ${orderId} deleted from queue.`;
+        adminMsg.textContent = `Order ${orderId} deleted from Supabase and queue.`;
         loadAdminOrders();
         return;
       }
