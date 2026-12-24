@@ -1401,27 +1401,6 @@
       return `QV-ORD-${stamp}-${rand}`;
     };
 
-    const postOrderRest = async (payload) => {
-      const res = await fetch(`${SUPABASE_REST_URL}orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-          'Prefer': 'return=representation'
-        },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        const text = await res.text().catch(() => res.statusText);
-        return { data: null, error: { message: text || res.statusText, status: res.status } };
-      }
-      const rows = await res.json().catch(() => []);
-      const row = Array.isArray(rows) ? rows[0] : rows;
-      return { data: row || payload, error: null };
-    };
-
-
     // Orders storage (Supabase table `orders` with localStorage fallback)
     const ORDERS_STORAGE_KEY = 'qv_orders_v1';
     const DELETED_ORDERS_KEY = 'qv_deleted_orders_v1';
@@ -1705,7 +1684,7 @@
         created_at: new Date().toISOString()
       };
 
-      const { error } = await postOrderRest(trialPayload);
+      const { error } = await supabase.from('orders').insert(trialPayload);
       if (error) {
         ordersCache = [trialPayload, ...ordersCache];
         writeLocalOrders(ordersCache);
@@ -1841,7 +1820,11 @@
       };
 
       let savedOrder = { ...orderPayload };
-      const { data: inserted, error: dbErr } = await postOrderRest(orderPayload);
+      const { data: inserted, error: dbErr } = await supabase
+        .from('orders')
+        .insert(orderPayload)
+        .select()
+        .single();
 
       if (!dbErr && inserted) {
         savedOrder = inserted;
@@ -1904,7 +1887,9 @@
         payment_submitted_at: new Date().toISOString()
       };
 
-      const { error } = await supabase.from('orders').update(updateFields).eq('order_id', activeOrder.order_id);
+      const matchCol = activeOrder.id ? 'id' : 'order_id';
+      const matchVal = activeOrder.id || activeOrder.order_id;
+      const { error } = await supabase.from('orders').update(updateFields).eq(matchCol, matchVal);
 
       if (error) {
         ordersCache = ordersCache.map(o => o.order_id === activeOrder.order_id ? { ...o, ...updateFields } : o);
@@ -1939,28 +1924,48 @@
     const adminMsg = document.getElementById('admin-msg');
 
     const fetchOrders = async () => {
+      const deletedSet = new Set(readDeletedOrders());
+      const localOrders = readLocalOrders().filter(o => !deletedSet.has(o.order_id));
+      const localMap = new Map(localOrders.map(o => [o.order_id, o]));
+
       const { data, error } = await supabase
         .from('orders')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) {
-        return { data: null, error };
+        ordersCache = localOrders;
+        return ordersCache;
       }
 
-      ordersCache = data || [];
+      const remote = (data || []).filter(ro => !deletedSet.has(ro.order_id));
+      const mergedMap = new Map();
+
+      for (const ro of remote) {
+        const lo = localMap.get(ro.order_id);
+        if (lo && lo.updated_at && (!ro.updated_at || new Date(lo.updated_at) > new Date(ro.updated_at))) {
+          mergedMap.set(ro.order_id, { ...ro, ...lo });
+        } else {
+          mergedMap.set(ro.order_id, { ...(lo || {}), ...ro });
+        }
+      }
+      for (const lo of localOrders) {
+        if (!mergedMap.has(lo.order_id)) {
+          mergedMap.set(lo.order_id, lo);
+        }
+      }
+
+      ordersCache = Array.from(mergedMap.values()).sort(
+        (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+      );
       writeLocalOrders(ordersCache);
-      return { data: ordersCache, error: null };
+      return ordersCache;
     };
 
     const loadAdminOrders = async () => {
       if (!ordersTbody) return;
       ordersTbody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">Loading orders...</td></tr>';
-      const { data: list, error } = await fetchOrders();
-      if (error) {
-        ordersTbody.innerHTML = `<tr><td colspan="7" style="color:#fca5a5;">Error loading orders: ${escapeHtml(error.message)}</td></tr>`;
-        return;
-      }
+      const list = await fetchOrders();
       if (!list.length) {
         ordersTbody.innerHTML = '<tr><td colspan="7" style="color:#94a3b8;">No orders in queue yet.</td></tr>';
         return;
@@ -2013,22 +2018,14 @@
       if (delBtn) {
         const orderId = delBtn.dataset.deleteOrder;
         if (!confirm(`Delete order ${orderId} from the queue?`)) return;
-        const { data: deletedRows, error } = await supabase
-          .from('orders')
-          .delete()
-          .eq('order_id', orderId)
-          .select('order_id');
-        if (error || !deletedRows || deletedRows.length === 0) {
-          adminMsg.textContent =
-            `Supabase did NOT delete ${orderId} (blocked by RLS/policy or missing row). ` +
-            (error ? `Error: ${error.message}` : 'Check DELETE policy on public.orders.');
-          return;
-        }
         const deleted = Array.from(new Set([orderId, ...readDeletedOrders()]));
         writeDeletedOrders(deleted);
         ordersCache = ordersCache.filter(o => o.order_id !== orderId);
         writeLocalOrders(ordersCache);
-        adminMsg.textContent = `Order ${orderId} deleted from Supabase and queue.`;
+        const { error } = await supabase.from('orders').delete().eq('order_id', orderId);
+        adminMsg.textContent = error
+          ? `Order ${orderId} removed from queue locally (DB delete pending RLS/policy).`
+          : `Order ${orderId} deleted from queue.`;
         loadAdminOrders();
         return;
       }
