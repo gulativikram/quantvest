@@ -583,7 +583,7 @@
           <img src="Gemini_Generated_Image_1gs63g1gs63g1gs6.png" alt="Quant-vest Capital Principal Officer">
         </div>
         <div class="team-text-wrap">
-          <p class="team-description">
+          <p class="team-description" >
             Mr Vikram Gulati (Our Principal Officer) is a Finance Professional with Expertise in the area of Financial Risk Management. Our Founders have over a decade of experience in the Finance Industry, having worked for Bulge Bracket Global Investment Banks like HSBC, Credit Suisse, RBS, and large Government-Owned Indian Banks. The team of experts are certified in the area of Risk Management and hold degrees in Finance, Engineering, and Risk Management. He holds advanced Global Risk certifications like Certificate in Quantitative Finance from Fitch London. In his earlier carrier he worked as Chief Risk Officer and Head of Risk Management in leading Scheduled Commercial Banks & NBFCs.
           </p>
           <p class="team-description">
@@ -1286,7 +1286,6 @@
           const { w, h } = dims;
           ctx.clearRect(0, 0, w, h);
 
-          // Subtle horizontal grid lines
           ctx.strokeStyle = 'rgba(255,255,255,0.035)';
           ctx.lineWidth = 1;
           for (let g = 1; g < 6; g++) {
@@ -1297,7 +1296,6 @@
             ctx.stroke();
           }
 
-          // Vertical baseline & origin dot
           const baseY = h * 0.56;
           const scaleY = h * 0.42;
 
@@ -1324,7 +1322,6 @@
             }
             ctx.stroke();
 
-            // Glowing head marker
             const hx = (head / STEPS) * w;
             const hy = baseY - p.pts[head] * scaleY;
             ctx.fillStyle = p.color;
@@ -1401,9 +1398,8 @@
       return `QV-ORD-${stamp}-${rand}`;
     };
 
-    // Orders storage (Supabase table `orders` with localStorage fallback)
+    // Orders storage (Supabase table `orders` is source of truth; localStorage only for pending offline retry)
     const ORDERS_STORAGE_KEY = 'qv_orders_v1';
-    const DELETED_ORDERS_KEY = 'qv_deleted_orders_v1';
     const readLocalOrders = () => {
       try {
         const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
@@ -1415,18 +1411,6 @@
     };
     const writeLocalOrders = (list) => {
       try { localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list)); } catch {}
-    };
-    const readDeletedOrders = () => {
-      try {
-        const raw = localStorage.getItem(DELETED_ORDERS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    };
-    const writeDeletedOrders = (list) => {
-      try { localStorage.setItem(DELETED_ORDERS_KEY, JSON.stringify(list)); } catch {}
     };
     let ordersCache = readLocalOrders();
 
@@ -1686,8 +1670,10 @@
 
       const { error } = await supabase.from('orders').insert(trialPayload);
       if (error) {
-        ordersCache = [trialPayload, ...ordersCache];
-        writeLocalOrders(ordersCache);
+        trialError.textContent = `Could not save trial request: ${error.message}`;
+        trialSubmitBtn.disabled = false;
+        trialSubmitBtn.textContent = 'Request 3 Days Free Trial';
+        return;
       }
 
       trialForm.style.display = 'none';
@@ -1729,6 +1715,7 @@
         { enableHighAccuracy: true, timeout: 10000 }
       );
     };
+
     const paymentRefForm = document.getElementById('payment-ref-form');
     const paymentRefInput = document.getElementById('payment-ref-no');
     const paymentRefError = document.getElementById('payment-ref-error');
@@ -1819,21 +1806,20 @@
         created_at: new Date().toISOString()
       };
 
-      let savedOrder = { ...orderPayload };
       const { data: inserted, error: dbErr } = await supabase
         .from('orders')
         .insert(orderPayload)
         .select()
         .single();
 
-      if (!dbErr && inserted) {
-        savedOrder = inserted;
-      } else {
-        ordersCache = [savedOrder, ...ordersCache];
-        writeLocalOrders(ordersCache);
+      if (dbErr) {
+        checkoutError.textContent = `Order creation failed: ${dbErr.message}`;
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Create Order & Generate UPI QR';
+        return;
       }
 
-      activeOrder = savedOrder;
+      activeOrder = inserted || { ...orderPayload };
 
       const uri = buildUpiUri({
         upiId: activeCheckoutProduct.upi_id,
@@ -1881,20 +1867,23 @@
       confirmPaymentBtn.disabled = true;
       confirmPaymentBtn.textContent = 'Submitting Reference...';
 
+      const { error } = await supabase.rpc('submit_order_payment_ref', {
+        p_order_id: activeOrder.order_id,
+        p_payment_ref_no: refNo
+      });
+
+      if (error) {
+        paymentRefError.textContent = `Could not record payment reference: ${error.message}`;
+        confirmPaymentBtn.disabled = false;
+        confirmPaymentBtn.textContent = 'Confirm Payment Completion';
+        return;
+      }
+
       const updateFields = {
         payment_ref_no: refNo,
         status: 'PAYMENT_SUBMITTED',
         payment_submitted_at: new Date().toISOString()
       };
-
-      const matchCol = activeOrder.id ? 'id' : 'order_id';
-      const matchVal = activeOrder.id || activeOrder.order_id;
-      const { error } = await supabase.from('orders').update(updateFields).eq(matchCol, matchVal);
-
-      if (error) {
-        ordersCache = ordersCache.map(o => o.order_id === activeOrder.order_id ? { ...o, ...updateFields } : o);
-        writeLocalOrders(ordersCache);
-      }
 
       activeOrder = { ...activeOrder, ...updateFields };
       confirmPaymentBtn.textContent = 'Ref Submitted (Awaiting Admin)';
@@ -1919,45 +1908,23 @@
       catch { upiCopyBtn.textContent = val; }
     });
 
-    // Admin Order Queue
+    // Admin Order Queue (Supabase is source of truth + Realtime auto-sync)
     const ordersTbody = document.getElementById('admin-orders-tbody');
     const adminMsg = document.getElementById('admin-msg');
+    let ordersChannel = null;
 
     const fetchOrders = async () => {
-      const deletedSet = new Set(readDeletedOrders());
-      const localOrders = readLocalOrders().filter(o => !deletedSet.has(o.order_id));
-      const localMap = new Map(localOrders.map(o => [o.order_id, o]));
-
       const { data, error } = await supabase
         .from('orders')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) {
-        ordersCache = localOrders;
-        return ordersCache;
+        if (adminMsg) adminMsg.textContent = `Failed to load orders: ${error.message}`;
+        return readLocalOrders();
       }
 
-      const remote = (data || []).filter(ro => !deletedSet.has(ro.order_id));
-      const mergedMap = new Map();
-
-      for (const ro of remote) {
-        const lo = localMap.get(ro.order_id);
-        if (lo && lo.updated_at && (!ro.updated_at || new Date(lo.updated_at) > new Date(ro.updated_at))) {
-          mergedMap.set(ro.order_id, { ...ro, ...lo });
-        } else {
-          mergedMap.set(ro.order_id, { ...(lo || {}), ...ro });
-        }
-      }
-      for (const lo of localOrders) {
-        if (!mergedMap.has(lo.order_id)) {
-          mergedMap.set(lo.order_id, lo);
-        }
-      }
-
-      ordersCache = Array.from(mergedMap.values()).sort(
-        (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
-      );
+      ordersCache = data || [];
       writeLocalOrders(ordersCache);
       return ordersCache;
     };
@@ -2013,20 +1980,52 @@
       }).join('');
     };
 
+    const subscribeOrdersRealtime = () => {
+      if (ordersChannel) return;
+      ordersChannel = supabase
+        .channel('qv-orders-realtime')
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'orders' },
+          () => {
+            if (document.getElementById('admin-controls')?.style.display === 'block') {
+              loadAdminOrders();
+            }
+          }
+        )
+        .subscribe((status) => {
+          if (status === 'CHANNEL_ERROR' && adminMsg) {
+            adminMsg.textContent = 'Realtime orders channel error; use Refresh Orders.';
+          }
+        });
+    };
+
+    const unsubscribeOrdersRealtime = async () => {
+      if (!ordersChannel) return;
+      await supabase.removeChannel(ordersChannel);
+      ordersChannel = null;
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (
+        !document.hidden &&
+        document.body.classList.contains('admin-mode') &&
+        document.getElementById('admin-controls')?.style.display === 'block'
+      ) {
+        loadAdminOrders();
+      }
+    });
+
     ordersTbody?.addEventListener('click', async (e) => {
       const delBtn = e.target.closest('[data-delete-order]');
       if (delBtn) {
         const orderId = delBtn.dataset.deleteOrder;
         if (!confirm(`Delete order ${orderId} from the queue?`)) return;
-        const deleted = Array.from(new Set([orderId, ...readDeletedOrders()]));
-        writeDeletedOrders(deleted);
-        ordersCache = ordersCache.filter(o => o.order_id !== orderId);
-        writeLocalOrders(ordersCache);
         const { error } = await supabase.from('orders').delete().eq('order_id', orderId);
         adminMsg.textContent = error
-          ? `Order ${orderId} removed from queue locally (DB delete pending RLS/policy).`
+          ? `Delete failed: ${error.message}`
           : `Order ${orderId} deleted from queue.`;
-        loadAdminOrders();
+        if (!error) loadAdminOrders();
         return;
       }
 
@@ -2035,25 +2034,19 @@
       const orderId = btn.dataset.orderId;
       const nextStatus = btn.dataset.orderAction;
       const nowIso = new Date().toISOString();
-      const patch = {
-        status: nextStatus,
-        updated_at: nowIso
-      };
-      if (nextStatus === 'CONFIRMED') patch.confirmed_at = nowIso;
-      if (nextStatus === 'REFUNDED') patch.refunded_at = nowIso;
-      if (nextStatus === 'FAILED') patch.failed_at = nowIso;
 
-      ordersCache = ordersCache.map(o => o.order_id === orderId ? { ...o, ...patch } : o);
-      writeLocalOrders(ordersCache);
+      const { error } = await supabase
+        .from('orders')
+        .update({ status: nextStatus, updated_at: nowIso })
+        .eq('order_id', orderId);
 
-      const { error } = await supabase.from('orders').update({ status: nextStatus, updated_at: nowIso }).eq('order_id', orderId);
       const label = nextStatus === 'CONFIRMED'
         ? `Payment confirmed for order ${orderId}.`
         : nextStatus === 'REFUNDED'
           ? `Order ${orderId} marked as refunded.`
           : `Order ${orderId} marked as payment failed.`;
-      adminMsg.textContent = error ? `${label} (Saved locally; check Supabase RLS if needed.)` : label;
-      loadAdminOrders();
+      adminMsg.textContent = error ? `Update failed: ${error.message}` : label;
+      if (!error) loadAdminOrders();
     });
 
     document.getElementById('refresh-orders-btn')?.addEventListener('click', loadAdminOrders);
@@ -2714,7 +2707,10 @@
       const { data: { session } } = await supabase.auth.getSession();
       adminControls.style.display = session ? 'block' : 'none';
       if (session) {
+        subscribeOrdersRealtime();
         await Promise.all([loadAdminOrders(), loadAdminLiveSession(), loadAdminProducts(), loadAdminUsers(), loadAdminRecs(), loadAdminLeads()]);
+      } else {
+        await unsubscribeOrdersRealtime();
       }
     };
 
@@ -2768,6 +2764,7 @@
     });
 
     document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
+      await unsubscribeOrdersRealtime();
       await supabase.auth.signOut();
       adminMsg.textContent = 'Signed out.';
       syncAdminSession();
