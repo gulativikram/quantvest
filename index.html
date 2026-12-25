@@ -1398,7 +1398,7 @@
       return `QV-ORD-${stamp}-${rand}`;
     };
 
-    // Orders storage (Supabase table `orders` is source of truth; localStorage only for pending offline retry)
+    // Orders storage (Supabase table `orders` is source of truth; localStorage only for cache)
     const ORDERS_STORAGE_KEY = 'qv_orders_v1';
     const readLocalOrders = () => {
       try {
@@ -1651,24 +1651,22 @@
       trialSubmitBtn.textContent = 'Submitting Trial Request...';
 
       const orderId = generateOrderId();
-      const trialPayload = {
-        order_id: orderId,
-        product_id: String(activeTrialProduct.id),
-        product_name: `${activeTrialProduct.name} (3-Day Free Trial)`,
-        customer_name: fullName,
-        customer_email: email,
-        mobile_number: mobile,
-        address: '3-Day Free Trial Request',
-        gps_coordinates: 'N/A',
-        base_amount: 0,
-        gst_amount: 0,
-        total_amount: 0,
-        upi_id: activeTrialProduct.upi_id || '',
-        status: 'TRIAL_REQUESTED',
-        created_at: new Date().toISOString()
-      };
+      const { error } = await supabase.rpc('create_order_checkout', {
+        p_order_id: orderId,
+        p_product_id: String(activeTrialProduct.id),
+        p_product_name: `${activeTrialProduct.name} (3-Day Free Trial)`,
+        p_customer_name: fullName,
+        p_customer_email: email,
+        p_mobile_number: mobile,
+        p_address: '3-Day Free Trial Request',
+        p_gps_coordinates: 'N/A',
+        p_base_amount: 0,
+        p_gst_amount: 0,
+        p_total_amount: 0,
+        p_upi_id: activeTrialProduct.upi_id || '',
+        p_status: 'TRIAL_REQUESTED'
+      });
 
-      const { error } = await supabase.from('orders').insert(trialPayload);
       if (error) {
         trialError.textContent = `Could not save trial request: ${error.message}`;
         trialSubmitBtn.disabled = false;
@@ -1789,7 +1787,30 @@
       const orderId = generateOrderId();
       const { base, gst, total } = calcGstBreakdown(activeCheckoutProduct.price);
 
-      const orderPayload = {
+      const { error: rpcErr } = await supabase.rpc('create_order_checkout', {
+        p_order_id: orderId,
+        p_product_id: String(activeCheckoutProduct.id),
+        p_product_name: activeCheckoutProduct.name,
+        p_customer_name: fullName,
+        p_customer_email: email,
+        p_mobile_number: mobile,
+        p_address: address,
+        p_gps_coordinates: gps,
+        p_base_amount: base,
+        p_gst_amount: gst,
+        p_total_amount: total,
+        p_upi_id: activeCheckoutProduct.upi_id || '',
+        p_status: 'PENDING_PAYMENT'
+      });
+
+      if (rpcErr) {
+        checkoutError.textContent = `Order creation failed: ${rpcErr.message}`;
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Create Order & Generate UPI QR';
+        return;
+      }
+
+      activeOrder = {
         order_id: orderId,
         product_id: String(activeCheckoutProduct.id),
         product_name: activeCheckoutProduct.name,
@@ -1802,24 +1823,8 @@
         gst_amount: gst,
         total_amount: total,
         upi_id: activeCheckoutProduct.upi_id || '',
-        status: 'PENDING_PAYMENT',
-        created_at: new Date().toISOString()
+        status: 'PENDING_PAYMENT'
       };
-
-      const { data: inserted, error: dbErr } = await supabase
-        .from('orders')
-        .insert(orderPayload)
-        .select()
-        .single();
-
-      if (dbErr) {
-        checkoutError.textContent = `Order creation failed: ${dbErr.message}`;
-        generateBtn.disabled = false;
-        generateBtn.textContent = 'Create Order & Generate UPI QR';
-        return;
-      }
-
-      activeOrder = inserted || { ...orderPayload };
 
       const uri = buildUpiUri({
         upiId: activeCheckoutProduct.upi_id,
